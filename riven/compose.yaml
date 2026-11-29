@@ -1,6 +1,6 @@
 services:
   riven:
-    image: ghcr.io/rivenmedia/riven-ts:main@sha256:5cd7adcefeb3be02aff870123f323750da5d24f97d83bef4b8fa84011e03d8ca
+    image: ghcr.io/rivenmedia/riven-ts:main@sha256:43cc47196a03f5b82347116b942415423efe0e01193434b48b47a5629f7e1fc5
     depends_on:
       postgres:
         condition: service_healthy
@@ -41,7 +41,7 @@ services:
           pids: 512
 
   riven-frontend:
-    image: ghcr.io/rivenmedia/riven-ts-frontend:main@sha256:dca13a87e0d0076f538bf5493719db01e104e8f2d3487353e26092cda3ae1571
+    image: ghcr.io/rivenmedia/riven-ts-frontend:main@sha256:07eda03644f6a11ccc0f64f3e7361205bf6b755f54254c83b7d3fe04112d9466
     depends_on:
       riven:
         condition: service_healthy

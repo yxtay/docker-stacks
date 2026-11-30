@@ -31,7 +31,7 @@ services:
     expose:
       - 3000
     healthcheck:
-      test: [CMD, wget, -qO-, "http://127.0.0.1:3000/api/auth/ok"]
+      test: [CMD, bash, -c, ":>/dev/tcp/localhost/3000"]
     restart: unless-stopped
     deploy:
       resources:

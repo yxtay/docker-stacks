@@ -1,6 +1,6 @@
 services:
   netalertx:
-    image: ghcr.io/netalertx/netalertx:26.11.0@sha256:e26973415ecf8168ac504a40ed31956c89fe556edefe74168ddacc16478165f5
+    image: ghcr.io/netalertx/netalertx:26.11.1@sha256:8d72d553b7995fee7f8685ad138c49f7aa743480fd4a420fbb127950ba3d230d
     environment:
       LISTEN_ADDR: ${LISTEN_ADDR:-0.0.0.0}
       PORT: ${PORT:-20211}

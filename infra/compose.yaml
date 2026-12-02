@@ -154,6 +154,8 @@ services:
     security_opt:
       - no-new-privileges:true
     read_only: true
+    tmpfs:
+      - /var/cache/nginx
     expose:
       - 80
     healthcheck:

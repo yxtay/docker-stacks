@@ -164,7 +164,7 @@ services:
     expose:
       - 80
     healthcheck:
-      test: [CMD, wget, -qO-, 'http://127.0.0.1']
+      test: [CMD, curl, -fsSL, 'http://localhost']
     restart: unless-stopped
     deploy:
       resources:

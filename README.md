@@ -67,6 +67,7 @@ Core infrastructure and utility services.
 - **tailscale** — Mesh VPN
 - **whoami** — Request echo (debugging)
 - **it-tools** — Developer utilities
+- **omni-tools** — Utility toolbox (image, video, text, data)
 
 ### DDNS Stack (`ddns/`)
 

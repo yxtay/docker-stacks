@@ -66,7 +66,7 @@ Core infrastructure and utility services.
 - **socket-proxy** — Docker socket proxy
 - **tailscale** — Mesh VPN
 - **whoami** — Request echo (debugging)
-- **librespeed** — Speed test
+- **it-tools** — Developer utilities
 
 ### DDNS Stack (`ddns/`)
 

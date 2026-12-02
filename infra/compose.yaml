@@ -177,7 +177,7 @@ services:
       caddy.import: reverse_proxy_auth it-tools it-tools:80
 
   omni-tools:
-    image: docker.io/iib0011/omni-tools:latest
+    image: docker.io/iib0011/omni-tools:0.7.0
     cap_add:
       - CHOWN
       - SETGID

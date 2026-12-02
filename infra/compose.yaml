@@ -149,6 +149,8 @@ services:
 
   it-tools:
     image: ghcr.io/corentinth/it-tools:latest
+    cap_add:
+      - CHOWN
     cap_drop:
       - ALL
     security_opt:

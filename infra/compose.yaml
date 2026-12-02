@@ -157,6 +157,7 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
+      - /run:exec
       - /var/cache/nginx
     expose:
       - 80

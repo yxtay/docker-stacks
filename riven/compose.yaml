@@ -1,6 +1,6 @@
 services:
   riven:
-    image: ghcr.io/rivenmedia/riven-ts:main@sha256:dfb65b01eecefdd82762c8578299578fb49ebe3a202d7ee416f2b04d212b4e64
+    image: ghcr.io/rivenmedia/riven-ts:main@sha256:3f910c31218b7350641f806d4c89021b732c2ebd45a4df4ea6bd23d96de0682f
     depends_on:
       postgres:
         condition: service_healthy

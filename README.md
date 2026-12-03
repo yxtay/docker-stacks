@@ -18,9 +18,8 @@ for setup and usage.
 
 Stacks run on two hosts, each with its own reverse proxy and authentication:
 
-- **Home (Proxmox LXC)** — Caddy for reverse proxy. [TinyAuth] provides
-  forward authentication via OAuth (GitHub/Google) for protected services. See
-  the [Proxy Stack](#proxy-stack-proxy).
+- **Home (Proxmox LXC)** — Caddy and TinyAuth for reverse proxy and
+  authentication. See the [Proxy Stack](#proxy-stack-proxy).
 - **Oracle VPS (OCI)** — Pangolin for reverse proxy, tunnelling and SSO
   authentication. See the [Pangolin Stack](#pangolin-stack-pangolin).
 
@@ -29,8 +28,6 @@ Web services join the `proxy` external network and carry both `caddy.*` and
 
 All services have deploy resource limits (1 CPU, 4 GB memory, 512 PIDs) for
 isolation and stability.
-
-[TinyAuth]: https://tinyauth.app
 
 ### Arcane Stack (`arcane/`)
 

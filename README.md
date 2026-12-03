@@ -1,7 +1,7 @@
 # docker-stacks
 
-Docker Compose stacks, Ansible provisioning and host automation for a
-two-host homelab.
+Docker Compose stacks, provisioning and host automation for a small
+multi-host homelab.
 
 ## OCI Resource Manager
 
@@ -17,37 +17,38 @@ for setup and usage.
 
 ## Docker Stacks
 
-Stacks run on two hosts, each with its own reverse proxy and authentication:
+Stacks run on more than one host, each with its own reverse proxy and
+authentication layer:
 
-- **Home (Proxmox LXC)** — Caddy and TinyAuth for reverse proxy and
-  authentication. See the [Proxy Stack](#proxy-stack-proxy).
-- **Oracle VPS (OCI)** — Pangolin for reverse proxy, tunnelling and SSO
+- **Home host** — Caddy for reverse proxy, TinyAuth for authentication. See
+  the [Proxy Stack](#proxy-stack-proxy).
+- **Public VPS** — Pangolin for reverse proxy, tunnelling and SSO
   authentication. See the [Pangolin Stack](#pangolin-stack-pangolin).
 
-Web services join the `proxy` external network. Most also carry both `caddy.*`
-and `pangolin.*` labels, so the same stack can be deployed behind either proxy;
-services that only make sense on the home host carry `caddy.*` labels alone.
+Web services join a shared external network. Most stacks carry proxy labels for
+both hosts, so the same stack can be deployed behind either; services that only
+make sense locally carry local labels alone.
 
-Every service sets `deploy.resources.limits`. Most use 1 CPU, 4 GB memory and
-512 PIDs; individual services override it in their compose file where needed.
+Every service sets deploy resource limits. The baseline is modest, with
+individual services raising CPU or memory where the workload needs it.
 
 ### Arcane Stack (`arcane/`)
 
-Docker management UI that also performs the GitOps sync for the other stacks:
-it polls this repo and restages changed projects. The `arcane-up` timer keeps
-the Arcane container itself on the latest `main`.
+Docker management UI that also drives deployment: it tracks this repository and
+restages changed projects. A scheduled job keeps the Arcane container itself up
+to date.
 
-- **arcane** — Docker management dashboard and GitOps driver
+- **arcane** — Docker management dashboard and deployment driver
 
 ### Infra Stack (`infra/`)
 
 Core infrastructure and shared utilities.
 
-- **socket-proxy** — Docker API proxy with a restricted endpoint allowlist,
-  bound to `127.0.0.1:2375` (shared by caddy, dozzle, tinyauth, crowdsec)
-- **tailscale** — Tailscale node in userspace mode, optional subnet routes
-- **geoipupdate** — MaxMind GeoIP database refresh into `/apps/geoip` for
-  caddy and pangolin
+- **socket-proxy** — Docker API proxy exposing a restricted subset of endpoints
+  to trusted services
+- **tailscale** — Tailscale node for mesh access, optionally advertising
+  subnet routes
+- **geoipupdate** — MaxMind GeoIP database refresh, shared with the proxies
 - **whoami** — Request echo (debugging)
 - **it-tools** — Developer and conversion utilities
 - **omni-tools** — Client-side image, video, PDF, text and data tools
@@ -56,109 +57,105 @@ Core infrastructure and shared utilities.
 
 Container and host monitoring.
 
-- **gomplate** — One-shot job rendering dozzle notification config
-- **dozzle** — Real-time container log viewer with actions, via socket-proxy
-- **beszel** — Server monitoring hub with history, Docker stats and alerts
+- **gomplate** — One-shot job rendering notification config
+- **dozzle** — Real-time container log viewer with container actions
+- **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)
 
 ### Backup Stack (`backup/`)
 
-Encrypted backups of `/apps` using restic, orchestrated by resticprofile.
-Snapshots land in a local repository at `/backups/restic` and are copied to
-Dropbox through rclone. Retention: 7 daily, 4 weekly, 3 monthly, with prune.
-Failures are sent to ntfy.sh. The stack also provides one-way sync of `/apps`
-to `/data/apps` for local redundancy.
+Encrypted backups of application data using restic, orchestrated by
+resticprofile. Snapshots go to a local repository and are copied to remote
+storage through rclone. Retention keeps a ladder of daily, weekly and monthly
+snapshots, with prune. Failures are pushed to a notification topic. The stack
+also provides one-way sync of application data for local redundancy.
 
-- **resticprofile** — Scheduled backup, retention, copy and check via crond
-- **rsync** — Hourly archive copy with hardlinks, ACLs and xattrs to
-  `/data/apps`
-- **rclone** — One-way sync alternative to rsync for the `/apps` → `/data/apps`
-  copy (the restic copy uses resticprofile's bundled rclone, configured from
-  `/apps/rclone/rclone.conf`)
+- **resticprofile** — Scheduled backup, retention, copy and verification
+- **rsync** — Archive copy preserving hardlinks, ACLs and xattrs
+- **rclone** — Alternative one-way sync, and the remote repository backend
 
 ### DDNS Stack (`ddns/`)
 
-- **duckdns** — Keeps the DuckDNS A record for `DOMAIN` current (also used by
-  Caddy and Traefik for the ACME DNS challenge)
+- **duckdns** — Keeps a DuckDNS hostname current, and provides the credentials
+  the proxies use for certificate issuance
 
 ### DNS Stack (`dns/`)
 
-- **adguard** — LAN DNS server with ad/tracker blocklists; DoH served through
-  Caddy at `/dns-query`
+- **adguard** — LAN DNS server with ad and tracker blocking; DNS-over-HTTPS
+  served through the reverse proxy
 
 ### Network Stack (`network/`)
 
 - **netalertx** — Network device discovery and change alerting (host network
-  by default, configurable)
+  by default)
 
 ### Proxy Stack (`proxy/`)
 
 Reverse proxy and authentication gateway for the home host.
 
-- **caddy** — Reverse proxy with automatic HTTPS. Custom image bundling
-  DuckDNS ACME, CrowdSec, GeoIP and Docker label discovery
-- **tinyauth** — Forward-auth server (OIDC) protecting Caddy routes, with
-  GitHub and Google OAuth
+- **caddy** — Reverse proxy with automatic HTTPS, from a custom image bundling
+  dynamic DNS, intrusion prevention, geo data and container label discovery
+- **tinyauth** — Forward-auth server protecting proxied routes, with OAuth
+  providers
 
-Caddy supports optional per-deployment reverse proxy configs via
-`/apps/caddy/extras/*.caddy` (glob import, safe when empty).
+Caddy supports optional per-deployment reverse proxy configs via an import
+glob, which is safe when empty.
 
 ### Pangolin Stack (`pangolin/`)
 
-Self-hosted tunnelling and reverse proxy gateway with SSO, for the Oracle VPS.
+Self-hosted tunnelling and reverse proxy gateway with SSO, for the public VPS.
 
-- **gomplate** — One-shot job rendering pangolin and traefik config
+- **gomplate** — One-shot job rendering gateway and proxy config
 - **pangolin** — Tunnel server, resource manager and SSO control plane
-- **gerbil** — WireGuard tunnel endpoint; publishes host ports 80, 443 and
-  UDP 51820, 21820
-- **traefik** — Edge reverse proxy with Let's Encrypt and a CrowdSec bouncer
-  plugin; shares gerbil's network namespace and routes traffic from Pangolin
+- **gerbil** — WireGuard tunnel endpoint; owns the public-facing ports
+- **traefik** — Edge reverse proxy with automatic certificates and an
+  intrusion-prevention plugin; shares gerbil's network namespace and routes
+  traffic arriving through the tunnel
 
 ### Security Stack (`security/`)
 
 Intrusion prevention and web application firewall.
 
-- **crowdsec** — Detection engine with AppSec WAF (virtual patching, generic
-  rules)
-- **crowdsec-firewall-bouncer** — Enforces decisions as host iptables rules
+- **crowdsec** — Detection engine with an AppSec WAF (virtual patching,
+  generic rules)
+- **crowdsec-firewall-bouncer** — Enforces decisions as host firewall rules
   (host network)
 
-CrowdSec reads Caddy and Traefik container logs, syslog, auth and kernel logs;
-acquisition configs live in `acquis.d/`. The AppSec engine listens on 7422 and
-is called by Caddy's `appsec_url`; Traefik enforces decisions through its
-bouncer plugin.
+CrowdSec reads proxy container logs, syslog, auth and kernel logs, with
+acquisition configs kept alongside the stack. The AppSec engine inspects
+requests inline, and the public proxy enforces decisions through a bouncer
+plugin.
 
 ### Agent Stack (`agent/`)
 
-Autonomous AI agent and the services it uses.
+An autonomous AI agent and the services it relies on.
 
 - **hermes** — Autonomous AI agent with persistent memory and tool use
-- **socket-proxy** — Dedicated Docker socket proxy for hermes (untrusted code
-  execution environment)
-- **bifrost** — OpenAI-compatible AI gateway. Routes model aliases (`auto`,
-  `multimodal`) to provider chains with automatic fallbacks, and logs
-  requests to SQLite
-- **camofox** — Stealth browser server for AI agents, powered by Camoufox
-  (also exposes a VNC view)
+- **socket-proxy** — Dedicated Docker API proxy for the agent, which executes
+  untrusted code
+- **bifrost** — OpenAI-compatible AI gateway. Resolves model aliases to
+  provider chains with ordered fallbacks, and logs requests for inspection
+- **camofox** — Stealth browser server for AI agents, powered by Camoufox,
+  with an optional remote view
 - **fastcrw** — Scrape, crawl, map, search and extract API returning markdown
-  or JSON; Firecrawl-compatible routes, with a renderer ladder of HTTP →
-  lightpanda → chrome
-- **gomplate** — One-shot job rendering searxng settings
+  or JSON, compatible with the Firecrawl API; escalates from a plain HTTP fetch
+  to headless browsers when a page needs rendering
+- **gomplate** — One-shot job rendering search engine config
 - **searxng** — Self-hosted meta-search engine for agent web search
-- **lightpanda** — Lightweight headless browser, first CDP renderer tier
-- **chrome** — Headless Chrome shell, final CDP renderer tier for fastcrw
+- **lightpanda** — Lightweight headless browser, the cheap render tier
+- **chrome** — Full headless browser, the fallback render tier
 
 ### Home Assistant Stack (`homeassistant/`)
 
-Home automation. Home Assistant, music-assistant and tesserae use host
-networking for mDNS discovery and MQTT access.
+Home automation. Most services here need host networking for device discovery
+or to reach a broker on the host.
 
 - **homeassistant** — Home automation platform
 - **mosquitto** — MQTT broker with password authentication
-- **music-assistant** — Music server with player/provider integrations (mounts
-  SMB shares when enabled)
-- **tesserae** — Dashboard server for e-ink panels: compose tiles in a
-  browser, render headless, push to panels over MQTT or HTTP
+- **music-assistant** — Music server with player and provider integrations,
+  optionally mounting network shares
+- **tesserae** — Dashboard server for e-ink displays: compose tiles in a
+  browser, render headless, push frames to panels over a local protocol
 
 ### Immich Stack (`immich/`)
 
@@ -168,9 +165,9 @@ Self-hosted photo and video management.
 - **immich-machine-learning** — ML inference for face detection and smart
   search
 - **redis** — Valkey cache
-- **database** — PostgreSQL with VectorChord for vector search
+- **database** — PostgreSQL with a vector search extension
 - **gphotos2immich** — Syncs Google Photos shared albums into Immich, with
-  optional upload of new Immich assets back to Google Photos; config via web UI
+  optional upload of new assets back to Google Photos
 - **immich-kiosk** — Kiosk-style slideshow frontend for Immich albums
 
 ### Riven Stack (`riven/`)
@@ -178,8 +175,8 @@ Self-hosted photo and video management.
 Debrid media automation.
 
 - **riven** — Orchestrator that scrapes content sources, streams from debrid
-  and exposes the result as a FUSE virtual filesystem for Plex/Jellyfin; web
-  UI included in the same `riven-ts` image
+  providers and exposes the result as a FUSE virtual filesystem for media
+  servers; web UI included in the same image
 - **postgres** — PostgreSQL database
 - **redis** — Valkey job queue and cache
 
@@ -188,8 +185,8 @@ Debrid media automation.
 Usenet streaming.
 
 - **streamnzb** — Single place to configure Usenet providers, indexers and
-  ranking rules; streams releases on demand and serves a Stremio addon plus a
-  Newznab API for Sonarr/Radarr
+  ranking rules; streams releases on demand and serves both a Stremio addon
+  and a Newznab API for the *arr apps
 - **aiostreams** — Stremio addon aggregator: merges addon, debrid and Usenet
   sources into one filtered, sorted stream list
 
@@ -197,16 +194,16 @@ Usenet streaming.
 
 Torrent streaming and indexing.
 
-- **trawl** — Self-hosted scraping service that solves Cloudflare and CAPTCHA
-  challenges; FlareSolverr-compatible `/v1` API, so Prowlarr can use it
-  as a FlareSolverr replacement
-- **prowlarr** — Indexer manager shared by the *arr apps (Usenet and torrents)
-- **decypharr** — Debrid/Usenet gateway: mock qBittorrent and SABnzbd APIs for
-  the *arr apps, with remote content mounted through FUSE/WebDAV
+- **trawl** — Self-hosted scraping service that solves browser challenges and
+  CAPTCHAs; drop-in replacement for FlareSolverr, so indexers can use it
+- **prowlarr** — Indexer manager shared by the *arr apps, for Usenet and
+  torrents
+- **decypharr** — Debrid and Usenet gateway: mock torrent and NZB client APIs
+  for the *arr apps, with remote content mounted locally
 - **radarr** — Movie manager
 - **sonarr** — TV show manager
 - **profilarr** — Version-controls, tests and syncs quality profiles and
-  custom formats to Radarr/Sonarr, built on TRaSH Guides and other databases
+  custom formats to Radarr and Sonarr, built from community databases
 
 ## Systemd Timers
 
@@ -214,15 +211,15 @@ Scheduled tasks via systemd user timers (`systemd/`). Install with
 `bin/setup-systemd.sh`.
 
 | Timer              | Schedule    | Purpose                      |
-|--------------------|-------------|------------------------------|
-| `arcane-up`        | Every 5 min | Redeploy Arcane from `main`  |
-| `rsync-apps`       | Hourly      | `/apps` → `/data/apps` sync  |
-| `logrotate`        | Hourly      | App log rotation, size-based |
+| ------------------ | ----------- | ---------------------------- |
+| `arcane-up`        | Every 5 min | Update and redeploy Arcane   |
+| `rsync-apps`       | Hourly      | Local data mirror            |
+| `logrotate`        | Hourly      | Application log rotation     |
 | `cleanup-symlinks` | Daily       | Remove broken mount symlinks |
 
 ## Unison
 
 Bidirectional file sync (`unison/`). Profiles:
 
-- **apps.prf** — Local /apps ↔ /data/apps (prefers /apps)
-- **homelab.prf** — Workstation ↔ primary server over SSH (newest wins)
+- **apps.prf** — Local data mirror pair, preferring one side
+- **homelab.prf** — Workstation ↔ server over SSH, newest wins

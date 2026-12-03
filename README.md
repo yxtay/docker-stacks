@@ -171,8 +171,8 @@ intended to replace the Torrent stack. Riven mounts its FUSE filesystem at
 
 - **riven** — Single image running the media orchestrator, virtual filesystem
   and web UI (UI on port 9000, behind forward auth). The GraphQL API requires
-  `RIVEN_SETTING__apiKey` and is bound to loopback; never expose it outside
-  the stack.
+  an API key (auto-generated per start unless `RIVEN_SETTING__apiKey` is set)
+  and is bound to loopback; never expose it outside the stack.
 - **postgres** — PostgreSQL (stack-internal `default` network only)
 - **redis** — Valkey job queue (stack-internal `default` network only)
 

@@ -214,7 +214,7 @@ Scheduled tasks via systemd user timers (`systemd/`). Install with
 `bin/setup-systemd.sh`.
 
 | Timer              | Schedule    | Purpose                      |
-| ------------------ | ----------- | ---------------------------- |
+|--------------------|-------------|------------------------------|
 | `arcane-up`        | Every 5 min | Redeploy Arcane from `main`  |
 | `rsync-apps`       | Hourly      | `/apps` → `/data/apps` sync  |
 | `logrotate`        | Hourly      | App log rotation, size-based |

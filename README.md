@@ -167,13 +167,11 @@ Torrent streaming and indexing.
 
 Debrid streaming via [Riven TS](https://riven.tv/docs/getting-started);
 intended to replace the Torrent stack. Riven mounts its FUSE filesystem at
-`/mnt/remote/riven`. Config is via `RIVEN_SETTING__*` environment variables.
+`/mnt/remote/riven`.
 
-- **riven** — Single image running the media orchestrator, virtual filesystem
-  and web UI (UI on port 9000, behind forward auth). The GraphQL API is bound
-  to loopback; never expose it outside the stack.
-- **postgres** — PostgreSQL (stack-internal `default` network only)
-- **redis** — Valkey job queue (stack-internal `default` network only)
+- **riven** — Media orchestrator, virtual filesystem and web UI in one image
+- **postgres** — PostgreSQL database
+- **redis** — Valkey job queue
 
 ## Systemd Timers
 

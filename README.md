@@ -21,8 +21,8 @@ Stacks run on two hosts, each with its own reverse proxy and authentication:
 - **Home (Proxmox LXC)** — Caddy with automatic HTTPS. [TinyAuth] provides
   forward authentication via OAuth (GitHub/Google) for protected services. See
   the [Proxy Stack](#proxy-stack-proxy).
-- **Oracle VPS (OCI)** — Pangolin for reverse proxy, tunnelling and SSO
-  authentication. See the [Pangolin Stack](#pangolin-stack-pangolin).
+- **Oracle VPS (OCI)** — Pangolin (with Traefik) for reverse proxy, automatic
+  HTTPS, tunnelling and SSO authentication. See the [Pangolin Stack](#pangolin-stack-pangolin).
 
 Web services join the `proxy` external network and carry both `caddy.*` and
 `pangolin.*` labels, so a stack can run behind either proxy.

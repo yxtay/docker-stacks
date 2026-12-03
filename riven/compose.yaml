@@ -7,7 +7,6 @@ services:
       redis:
         condition: service_healthy
     environment:
-      RIVEN_SETTING__host: 0.0.0.0
       RIVEN_SETTING__databaseUrl: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       RIVEN_SETTING__redisUrl: redis://redis:6379
       RIVEN_SETTING__rankingConfigPath: /app/data/riven-ranking-config.json
@@ -28,10 +27,13 @@ services:
       - /apps/riven/data:/app/data
       - /apps/riven/logs:/app/logs
       - /mnt/remote:/mnt/remote:rshared
+    tmpfs:
+      - /app/frontend/apps/frontend/.next/cache
     expose:
-      - 3000
-    healthcheck:
-      test: [CMD, bash, -c, ":>/dev/tcp/localhost/3000"]
+      - 9000
+    networks:
+      - default
+      - proxy
     restart: unless-stopped
     deploy:
       resources:
@@ -39,40 +41,9 @@ services:
           cpus: 2
           memory: 4g
           pids: 512
-
-  riven-frontend:
-    image: ghcr.io/rivenmedia/riven-ts-frontend:main@sha256:717503faecc7a88297a7f0d3245c90de88fc6c11aa41a650bf7bbddf3e6a2235
-    depends_on:
-      riven:
-        condition: service_healthy
-    environment:
-      ORIGIN: https://riven.${DOMAIN:?}
-      BACKEND_URL: http://riven:3000
-      BACKEND_API_KEY: ${RIVEN_SETTING__apiKey:?}
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    tmpfs:
-      - /app/apps/frontend/.next/cache
-    expose:
-      - 9000
-    networks:
-      - default
-      - proxy
-    healthcheck:
-      test: [CMD, bash, -c, ":>/dev/tcp/localhost/9000"]
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4g
-          pids: 512
     labels:
       caddy: "*.{$$DOMAIN}"
-      caddy.import: reverse_proxy_auth riven riven-frontend:9000
+      caddy.import: reverse_proxy_auth riven riven:9000
       tinyauth.apps.riven.path.allow: \/api\/auth
       pangolin.public-resources.riven.name: riven
       pangolin.public-resources.riven.mode: http
@@ -82,7 +53,7 @@ services:
       pangolin.public-resources.riven.rules[0].match: path
       pangolin.public-resources.riven.rules[0].value: /api/auth/*
       pangolin.public-resources.riven.rules[0].enabled: true
-      pangolin.public-resources.riven.targets[0].hostname: riven-frontend
+      pangolin.public-resources.riven.targets[0].hostname: riven
       pangolin.public-resources.riven.targets[0].port: 9000
       pangolin.public-resources.riven.targets[0].method: http
 

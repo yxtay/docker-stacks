@@ -36,17 +36,18 @@ Container management UI. GitOps via systemd timer (every 5 minutes).
 
 Core infrastructure and utility services.
 
-- **socket-proxy** — Docker socket proxy
+- **socket-proxy** — Docker socket proxy (restricted API access)
 - **tailscale** — Mesh VPN
+- **geoipupdate** — MaxMind GeoIP database updater (used by caddy)
 - **whoami** — Request echo (debugging)
 - **it-tools** — Developer utilities
 - **omni-tools** — Utility toolbox (image, video, text, data)
 
 ### Monitoring Stack (`monitoring/`)
 
-Monitoring and container maintenance.
+Monitoring and log viewing.
 
-- **autoheal** — Restart unhealthy containers
+- **gomplate** — Config templating job for dozzle notifications
 - **dozzle** — Real-time container log viewer
 - **beszel** — Server monitoring hub
 - **beszel-agent** — Monitoring agent (host network)
@@ -95,24 +96,27 @@ Caddy supports optional per-deployment reverse proxy configs via
 
 Self-hosted tunneling and reverse proxy gateway with SSO.
 
+- **gomplate** — Config templating job for pangolin and traefik
 - **pangolin** — Tunnel server and resource manager
 - **gerbil** — WireGuard tunnel endpoint
 - **traefik** — Reverse proxy (network mode via gerbil)
 
 ### Security Stack (`security/`)
 
-Intrusion detection and web application firewall.
+Intrusion prevention and web application firewall.
 
 - **crowdsec** — IDS/IPS with AppSec WAF (virtual patching, generic rules)
+- **crowdsec-firewall-bouncer** — Enforces CrowdSec decisions as host firewall
+  rules (host network)
 
-CrowdSec monitors Caddy access logs, syslog, and kernel logs. The AppSec
+CrowdSec monitors Caddy and Traefik logs, syslog, auth, and kernel logs. The AppSec
 engine (port 7422) inspects HTTP requests via Caddy's `appsec_url` directive.
 Acquisition configs live in `acquis.d/`.
 
 ### Home Assistant Stack (`homeassistant/`)
 
-Home automation and related services. All services use host networking for
-mDNS/device discovery.
+Home automation and related services. Home Assistant, music-assistant and
+tesserae use host networking for mDNS/device discovery.
 
 - **homeassistant** — Home automation platform
 - **mosquitto** — MQTT broker
@@ -126,7 +130,7 @@ Self-hosted photo and video management.
 - **immich-server** — Main Immich server
 - **immich-machine-learning** — ML inference (face detection, search)
 - **redis** — Valkey cache
-- **database** — PostgreSQL with pgvecto.rs
+- **database** — PostgreSQL with VectorChord
 - **gphotos2immich** — Google Photos import bridge
 - **immich-kiosk** — Photo slideshow display
 
@@ -141,6 +145,7 @@ Autonomous AI agent stack.
   fallbacks, and request/response logging
 - **camofox** — Anti-detection browser server for AI agents, powered by Camoufox
 - **fastcrw** — Firecrawl-compatible web scrape/crawl/search API
+- **gomplate** — Config templating job for searxng
 - **searxng** — Self-hosted meta-search engine for agent web search
 - **lightpanda** — Lightweight headless browser with CDP endpoint for agent automation
 - **chrome** — Headless Chrome renderer for fastcrw via direct CDP on :9222

@@ -9,7 +9,6 @@ services:
     environment:
       RIVEN_SETTING__databaseUrl: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       RIVEN_SETTING__redisUrl: redis://redis:6379
-      RIVEN_SETTING__rankingConfigPath: /app/data/riven-ranking-config.json
       RIVEN_FRONTEND_SETTING__origin: https://riven.${DOMAIN:?}
       RIVEN_FRONTEND_SETTING__passkeyRpId: riven.${DOMAIN:?}
     env_file:
@@ -24,7 +23,6 @@ services:
       - /dev/fuse:/dev/fuse:rwm
     read_only: true
     volumes:
-      - /apps/riven/data:/app/data
       - /apps/riven/logs:/app/logs
       - /mnt/remote:/mnt/remote:rshared
     tmpfs:

@@ -26,6 +26,43 @@ isolation and stability.
 
 [TinyAuth]: https://tinyauth.app
 
+### Arcane Stack (`arcane/`)
+
+Container management UI. GitOps via systemd timer (every 5 minutes).
+
+- **arcane** — Docker container management dashboard
+
+### Infra Stack (`infra/`)
+
+Core infrastructure and utility services.
+
+- **socket-proxy** — Docker socket proxy
+- **tailscale** — Mesh VPN
+- **whoami** — Request echo (debugging)
+- **it-tools** — Developer utilities
+- **omni-tools** — Utility toolbox (image, video, text, data)
+
+### Monitoring Stack (`monitoring/`)
+
+Monitoring and container maintenance.
+
+- **autoheal** — Restart unhealthy containers
+- **dozzle** — Real-time container log viewer
+- **beszel** — Server monitoring hub
+- **beszel-agent** — Monitoring agent (host network)
+
+### Backup Stack (`backup/`)
+
+Encrypted backups of `/apps` using restic with resticprofile orchestration.
+Local repository copied to Google Drive via rclone backend.
+Retention: 7 daily, 4 weekly, 3 monthly snapshots.
+Failure notifications sent to ntfy.sh.
+Also provides one-way sync of `/apps` to `/data/apps` for local redundancy.
+
+- **resticprofile** — Scheduled restic backups via crond
+- **rsync** — Archive copy with hardlinks, ACLs, xattrs to `/data/apps`
+- **rclone** — Alternative one-way sync to `/data/apps`
+
 ### DDNS Stack (`ddns/`)
 
 Dynamic DNS updates.
@@ -71,43 +108,6 @@ Intrusion detection and web application firewall.
 CrowdSec monitors Caddy access logs, syslog, and kernel logs. The AppSec
 engine (port 7422) inspects HTTP requests via Caddy's `appsec_url` directive.
 Acquisition configs live in `acquis.d/`.
-
-### Arcane Stack (`arcane/`)
-
-Container management UI. GitOps via systemd timer (every 5 minutes).
-
-- **arcane** — Docker container management dashboard
-
-### Infra Stack (`infra/`)
-
-Core infrastructure and utility services.
-
-- **socket-proxy** — Docker socket proxy
-- **tailscale** — Mesh VPN
-- **whoami** — Request echo (debugging)
-- **it-tools** — Developer utilities
-- **omni-tools** — Utility toolbox (image, video, text, data)
-
-### Monitoring Stack (`monitoring/`)
-
-Monitoring and container maintenance.
-
-- **autoheal** — Restart unhealthy containers
-- **dozzle** — Real-time container log viewer
-- **beszel** — Server monitoring hub
-- **beszel-agent** — Monitoring agent (host network)
-
-### Backup Stack (`backup/`)
-
-Encrypted backups of `/apps` using restic with resticprofile orchestration.
-Local repository copied to Google Drive via rclone backend.
-Retention: 7 daily, 4 weekly, 3 monthly snapshots.
-Failure notifications sent to ntfy.sh.
-Also provides one-way sync of `/apps` to `/data/apps` for local redundancy.
-
-- **resticprofile** — Scheduled restic backups via crond
-- **rsync** — Archive copy with hardlinks, ACLs, xattrs to `/data/apps`
-- **rclone** — Alternative one-way sync to `/data/apps`
 
 ### Home Assistant Stack (`homeassistant/`)
 

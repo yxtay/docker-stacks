@@ -1,6 +1,6 @@
 services:
   trawl:
-    image: ghcr.io/germondai/trawl:1.12.0@sha256:da3f25e18d6c5884c5db51d7d05c2dc5a197818b25f03d3dfbb8c3994177cf41
+    image: ghcr.io/germondai/trawl:1.13.0@sha256:00a6f2e8f8c566b437ce78f2df3ee0d29f01ba10a88df7e80474101e33969562
     cap_drop:
       - ALL
     security_opt:

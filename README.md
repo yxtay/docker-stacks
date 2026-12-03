@@ -18,8 +18,8 @@ for setup and usage.
 
 Stacks run on two hosts, each with its own reverse proxy and authentication:
 
-- **Home (Proxmox LXC)** — Caddy with automatic HTTPS via DuckDNS, serving
-  wildcard subdomains (`*.DOMAIN`). [TinyAuth] provides forward authentication
+- **Home (Proxmox LXC)** — Caddy with automatic HTTPS, serving wildcard
+  subdomains (`*.DOMAIN`). [TinyAuth] provides forward authentication
   via OAuth (GitHub/Google) for protected services. See the
   [Proxy Stack](#proxy-stack-proxy).
 - **Oracle VPS (OCI)** — Pangolin for reverse proxy, tunnelling and SSO

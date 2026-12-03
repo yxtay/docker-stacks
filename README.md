@@ -116,6 +116,22 @@ CrowdSec monitors Caddy and Traefik logs, syslog, auth, and kernel logs. The App
 engine (port 7422) inspects HTTP requests via Caddy's `appsec_url` directive.
 Acquisition configs live in `acquis.d/`.
 
+### Agent Stack (`agent/`)
+
+Autonomous AI agent stack.
+
+- **hermes** — Autonomous AI agent with persistent memory and tool use
+- **socket-proxy** — Dedicated Docker socket proxy for hermes
+  (untrusted code execution environment)
+- **bifrost** — High-performance AI gateway with complexity-based routing,
+  fallbacks, and request/response logging
+- **camofox** — Anti-detection browser server for AI agents, powered by Camoufox
+- **fastcrw** — Firecrawl-compatible web scrape/crawl/search API
+- **gomplate** — Config templating job for searxng
+- **searxng** — Self-hosted meta-search engine for agent web search
+- **lightpanda** — Lightweight headless browser with CDP endpoint for agent automation
+- **chrome** — Headless Chrome renderer for fastcrw via direct CDP on :9222
+
 ### Home Assistant Stack (`homeassistant/`)
 
 Home automation and related services. Home Assistant, music-assistant and
@@ -137,21 +153,13 @@ Self-hosted photo and video management.
 - **gphotos2immich** — Google Photos import bridge
 - **immich-kiosk** — Photo slideshow display
 
-### Agent Stack (`agent/`)
+### Riven Stack (`riven/`)
 
-Autonomous AI agent stack.
+Debrid streaming via [Riven TS](https://riven.tv/docs/getting-started).
 
-- **hermes** — Autonomous AI agent with persistent memory and tool use
-- **socket-proxy** — Dedicated Docker socket proxy for hermes
-  (untrusted code execution environment)
-- **bifrost** — High-performance AI gateway with complexity-based routing,
-  fallbacks, and request/response logging
-- **camofox** — Anti-detection browser server for AI agents, powered by Camoufox
-- **fastcrw** — Firecrawl-compatible web scrape/crawl/search API
-- **gomplate** — Config templating job for searxng
-- **searxng** — Self-hosted meta-search engine for agent web search
-- **lightpanda** — Lightweight headless browser with CDP endpoint for agent automation
-- **chrome** — Headless Chrome renderer for fastcrw via direct CDP on :9222
+- **riven** — Media orchestrator, virtual filesystem and web UI in one image
+- **postgres** — PostgreSQL database
+- **redis** — Valkey job queue
 
 ### Usenet Stack (`usenet/`)
 
@@ -171,23 +179,13 @@ Torrent streaming and indexing.
 - **sonarr** — TV show manager
 - **profilarr** — ARR profile manager
 
-### Riven Stack (`riven/`)
-
-Debrid streaming via [Riven TS](https://riven.tv/docs/getting-started);
-intended to replace the Torrent stack. Riven mounts its FUSE filesystem at
-`/mnt/remote/riven`.
-
-- **riven** — Media orchestrator, virtual filesystem and web UI in one image
-- **postgres** — PostgreSQL database
-- **redis** — Valkey job queue
-
 ## Systemd Timers
 
 Scheduled tasks via systemd user timers (`systemd/`). Install with
 `bin/setup-systemd.sh`.
 
 | Timer              | Schedule    | Purpose                            |
-|--------------------|-------------|------------------------------------|
+| ------------------ | ----------- | ---------------------------------- |
 | `arcane-up`        | Every 5 min | GitOps stack sync                  |
 | `rsync-apps`       | Hourly      | Local /apps → /data/apps sync      |
 | `logrotate`        | Hourly      | App log rotation                   |

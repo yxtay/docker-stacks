@@ -155,7 +155,7 @@ Self-hosted photo and video management.
 
 ### Riven Stack (`riven/`)
 
-Debrid streaming via [Riven TS](https://riven.tv/docs/getting-started).
+Debrid streaming and indexing.
 
 - **riven** — Media orchestrator, virtual filesystem and web UI in one image
 - **postgres** — PostgreSQL database

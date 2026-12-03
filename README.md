@@ -26,20 +26,23 @@ isolation and stability.
 
 [TinyAuth]: https://tinyauth.app
 
-### Agent Stack (`agent/`)
+### DDNS Stack (`ddns/`)
 
-Autonomous AI agent stack.
+Dynamic DNS updates.
 
-- **hermes** — Autonomous AI agent with persistent memory and tool use
-- **socket-proxy** — Dedicated Docker socket proxy for hermes
-  (untrusted code execution environment)
-- **bifrost** — High-performance AI gateway with complexity-based routing,
-  fallbacks, and request/response logging
-- **camofox** — Anti-detection browser server for AI agents, powered by Camoufox
-- **fastcrw** — Firecrawl-compatible web scrape/crawl/search API
-- **searxng** — Self-hosted meta-search engine for agent web search
-- **lightpanda** — Lightweight headless browser with CDP endpoint for agent automation
-- **chrome** — Headless Chrome renderer for fastcrw via direct CDP on :9222
+- **duckdns** — DuckDNS dynamic DNS client
+
+### DNS Stack (`dns/`)
+
+Network-wide DNS filtering.
+
+- **adguard** — DNS server with ad/tracker blocking
+
+### Network Stack (`network/`)
+
+Network monitoring and device discovery.
+
+- **netalertx** — Network device scanner and alerting (host network)
 
 ### Proxy Stack (`proxy/`)
 
@@ -59,28 +62,6 @@ Self-hosted tunneling and reverse proxy gateway with SSO.
 - **gerbil** — WireGuard tunnel endpoint
 - **traefik** — Reverse proxy (network mode via gerbil)
 
-### Infra Stack (`infra/`)
-
-Core infrastructure and utility services.
-
-- **socket-proxy** — Docker socket proxy
-- **tailscale** — Mesh VPN
-- **whoami** — Request echo (debugging)
-- **it-tools** — Developer utilities
-- **omni-tools** — Utility toolbox (image, video, text, data)
-
-### DDNS Stack (`ddns/`)
-
-Dynamic DNS updates.
-
-- **duckdns** — DuckDNS dynamic DNS client
-
-### DNS Stack (`dns/`)
-
-Network-wide DNS filtering.
-
-- **adguard** — DNS server with ad/tracker blocking
-
 ### Security Stack (`security/`)
 
 Intrusion detection and web application firewall.
@@ -91,6 +72,22 @@ CrowdSec monitors Caddy access logs, syslog, and kernel logs. The AppSec
 engine (port 7422) inspects HTTP requests via Caddy's `appsec_url` directive.
 Acquisition configs live in `acquis.d/`.
 
+### Arcane Stack (`arcane/`)
+
+Container management UI. GitOps via systemd timer (every 5 minutes).
+
+- **arcane** — Docker container management dashboard
+
+### Infra Stack (`infra/`)
+
+Core infrastructure and utility services.
+
+- **socket-proxy** — Docker socket proxy
+- **tailscale** — Mesh VPN
+- **whoami** — Request echo (debugging)
+- **it-tools** — Developer utilities
+- **omni-tools** — Utility toolbox (image, video, text, data)
+
 ### Monitoring Stack (`monitoring/`)
 
 Monitoring and container maintenance.
@@ -99,12 +96,6 @@ Monitoring and container maintenance.
 - **dozzle** — Real-time container log viewer
 - **beszel** — Server monitoring hub
 - **beszel-agent** — Monitoring agent (host network)
-
-### Arcane Stack (`arcane/`)
-
-Container management UI. GitOps via systemd timer (every 5 minutes).
-
-- **arcane** — Docker container management dashboard
 
 ### Backup Stack (`backup/`)
 
@@ -117,12 +108,6 @@ Also provides one-way sync of `/apps` to `/data/apps` for local redundancy.
 - **resticprofile** — Scheduled restic backups via crond
 - **rsync** — Archive copy with hardlinks, ACLs, xattrs to `/data/apps`
 - **rclone** — Alternative one-way sync to `/data/apps`
-
-### Network Stack (`network/`)
-
-Network monitoring and device discovery.
-
-- **netalertx** — Network device scanner and alerting (host network)
 
 ### Home Assistant Stack (`homeassistant/`)
 
@@ -144,6 +129,21 @@ Self-hosted photo and video management.
 - **database** — PostgreSQL with pgvecto.rs
 - **gphotos2immich** — Google Photos import bridge
 - **immich-kiosk** — Photo slideshow display
+
+### Agent Stack (`agent/`)
+
+Autonomous AI agent stack.
+
+- **hermes** — Autonomous AI agent with persistent memory and tool use
+- **socket-proxy** — Dedicated Docker socket proxy for hermes
+  (untrusted code execution environment)
+- **bifrost** — High-performance AI gateway with complexity-based routing,
+  fallbacks, and request/response logging
+- **camofox** — Anti-detection browser server for AI agents, powered by Camoufox
+- **fastcrw** — Firecrawl-compatible web scrape/crawl/search API
+- **searxng** — Self-hosted meta-search engine for agent web search
+- **lightpanda** — Lightweight headless browser with CDP endpoint for agent automation
+- **chrome** — Headless Chrome renderer for fastcrw via direct CDP on :9222
 
 ### Usenet Stack (`usenet/`)
 

@@ -16,10 +16,17 @@ for setup and usage.
 
 ## Docker Stacks
 
-All stacks join the `proxy` external network and use Caddy for reverse proxy
-with automatic HTTPS via DuckDNS. Services are exposed via wildcard subdomains
-(`*.DOMAIN`). [TinyAuth] provides forward authentication via OAuth
-(GitHub/Google) for protected services.
+Stacks run on two hosts, each with its own reverse proxy and authentication:
+
+- **Home (Proxmox LXC)** — Caddy with automatic HTTPS via DuckDNS, serving
+  wildcard subdomains (`*.DOMAIN`). [TinyAuth] provides forward authentication
+  via OAuth (GitHub/Google) for protected services. See the
+  [Proxy Stack](#proxy-stack-proxy).
+- **Oracle VPS (OCI)** — Pangolin for reverse proxy, tunnelling and SSO
+  authentication. See the [Pangolin Stack](#pangolin-stack-pangolin).
+
+Web services join the `proxy` external network and carry both `caddy.*` and
+`pangolin.*` labels, so a stack can run behind either proxy.
 
 All services have deploy resource limits (1 CPU, 4 GB memory, 512 PIDs) for
 isolation and stability.
@@ -84,7 +91,7 @@ Network monitoring and device discovery.
 
 ### Proxy Stack (`proxy/`)
 
-Reverse proxy and authentication gateway.
+Reverse proxy and authentication gateway for the home host.
 
 - **caddy** — Reverse proxy, automatic HTTPS
 - **tinyauth** — OAuth forward auth
@@ -94,7 +101,7 @@ Caddy supports optional per-deployment reverse proxy configs via
 
 ### Pangolin Stack (`pangolin/`)
 
-Self-hosted tunneling and reverse proxy gateway with SSO.
+Self-hosted tunneling and reverse proxy gateway with SSO, for the Oracle VPS.
 
 - **gomplate** — Config templating job for pangolin and traefik
 - **pangolin** — Tunnel server and resource manager

@@ -79,11 +79,6 @@ also provides one-way sync of application data for local redundancy.
 - **duckdns** — Keeps a DuckDNS hostname current, and provides the credentials
   the proxies use for certificate issuance
 
-### DNS Stack (`dns/`)
-
-- **adguard** — LAN DNS server with ad and tracker blocking; DNS-over-HTTPS
-  served through the reverse proxy
-
 ### Network Stack (`network/`)
 
 - **netalertx** — Network device discovery and change alerting (host network

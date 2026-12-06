@@ -1,6 +1,6 @@
 services:
   resticprofile:
-    image: creativeprojects/resticprofile:0.35.0@sha256:188ba0f18cf710459de0f2780bcf1df9d454689f69de479ffb79f7f4ff8c7569
+    image: creativeprojects/resticprofile:0.35.0@sha256:682ae9765697317e40553ac92c3097160ff4bfa07b77db783a18490223e41722
     entrypoint: [sh]
     command: >-
       -c "resticprofile schedule --all && exec crond -f -L /dev/stdout"

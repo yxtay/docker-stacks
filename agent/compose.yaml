@@ -280,7 +280,7 @@ services:
       caddy.import: "reverse_proxy_auth lightpanda lightpanda:9222"
 
   chrome:
-    image: chromedp/headless-shell:latest@sha256:61b560cea3966a0a935563cc1c4a17b92541bde7b75901301aef75576644d496
+    image: chromedp/headless-shell:latest@sha256:fe9b51771f64909f53ecc9386f2b459ffc671a829f780d8d55ae2b898ab2291f
     command:
       - --remote-allow-origins=*
       - --ignore-certificate-errors

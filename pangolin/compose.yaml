@@ -26,7 +26,7 @@ services:
           pids: 512
 
   pangolin:
-    image: ghcr.io/fosrl/pangolin:1.27.2@sha256:c239b2f2e84a444f67ff0f61671fe6955308fda8212a2a8009f462f44cd34796
+    image: ghcr.io/fosrl/pangolin:1.28.0@sha256:73805dd3c563a01d85a3194968613b17fe2c65e3877fa232e5cd8f0e61279ebe
     depends_on:
       gomplate:
         condition: service_completed_successfully
@@ -95,7 +95,7 @@ services:
           pids: 512
 
   traefik:
-    image: ghcr.io/traefik/traefik:v3.8.0@sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098
+    image: ghcr.io/traefik/traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a
     container_name: traefik
     depends_on:
       gomplate:

@@ -1,6 +1,6 @@
 services:
   streamnzb:
-    image: ghcr.io/gaisberg/streamnzb:v6.5.0@sha256:0ebc8792117e414ba676a512acdedad989695ddc792599923468eed48ab41c30
+    image: ghcr.io/gaisberg/streamnzb:v6.6.0@sha256:7f2bb7fa55301247df193ae6a8eceb6dfd3012b58f3e34e3e8ded0dc4e269527
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

@@ -50,7 +50,7 @@ services:
       pangolin.public-resources.streamnzb.rules[2].enabled: true
 
   aiostreams:
-    image: ghcr.io/viren070/aiostreams:v2.38.1@sha256:1b90bc2fda70f365dff2ce98fc311a24708cca9841efe09aefe309cd4da1fb2c
+    image: ghcr.io/viren070/aiostreams:v2.39.0@sha256:2fe5173129c489f665079d823e7cd3d765ace4c8048187d341bce0bbce8c3ce6
     environment:
       BASE_URL: "https://aiostreams.${DOMAIN:?}"
       SECRET_KEY: ${AIOSTREAMS_SECRET_KEY:?}

@@ -26,7 +26,7 @@ services:
           pids: 512
 
   pangolin:
-    image: ghcr.io/fosrl/pangolin:1.28.1@sha256:4f691692e1a6cf2a488bc3e62de9a13bc19ad9281b55e3c475454b62342ff4cd
+    image: ghcr.io/fosrl/pangolin:1.28.2@sha256:3f6f057c912f0527c5082e415749e633b3e32f0135233acaa4ab703d6885610f
     depends_on:
       gomplate:
         condition: service_completed_successfully

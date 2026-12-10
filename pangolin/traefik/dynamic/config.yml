@@ -51,6 +51,7 @@ http:
           Server: ""
           X-Powered-By: ""
           X-Forwarded-Proto: https
+          # script-src: 'unsafe-inline' required for pangolin
           Content-Security-Policy: >-
             default-src 'self';
             connect-src 'self' https:;

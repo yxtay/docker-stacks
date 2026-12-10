@@ -25,8 +25,12 @@ services:
     volumes:
       - /apps/riven/logs:/app/logs
       - /mnt/remote:/mnt/remote:rshared
-    tmpfs:
-      - /app/frontend/apps/frontend/.next/cache
+      - type: tmpfs
+        target: /app/frontend/apps/frontend/.next/cache
+        tmpfs:
+          mode: 0o755
+          uid: 1000
+          gid: 1000
     expose:
       - 9000
     networks:

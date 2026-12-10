@@ -56,7 +56,7 @@ http:
             default-src 'self';
             connect-src 'self' https:;
             font-src 'self' https:;
-            img-src 'self' data: blob: https:
+            img-src 'self' data: blob: https:;
             object-src 'none';
             script-src 'self' 'unsafe-inline' https:;
             style-src 'self' https:;

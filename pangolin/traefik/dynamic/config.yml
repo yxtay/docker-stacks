@@ -50,7 +50,6 @@ http:
         customResponseHeaders:
           Server: ""
           X-Powered-By: ""
-          Access-Control-Allow-Origin: "*"
           # script-src: 'unsafe-inline' required for pangolin
           Content-Security-Policy: >-
             default-src 'self';

@@ -41,7 +41,6 @@
 	header {
 		# https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 
-		?Access-Control-Allow-Origin "*"
 		# Restrictive baseline CSP
 		# script-src: 'unsafe-inline' required for pangolin
 		?Content-Security-Policy <<EOF

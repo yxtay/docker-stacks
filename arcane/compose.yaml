@@ -1,6 +1,6 @@
 services:
   arcane:
-    image: ghcr.io/getarcaneapp/manager:v3.2.1@sha256:6901d20e2467685f152f649d0cccd3e6dd48ae1e44578b75139c4ac7920620f6
+    image: ghcr.io/getarcaneapp/manager:v3.3.0@sha256:1abfbf09dc2b9bfc911039e495715463a10a59f67dc9c32c4aa7b579c4617465
     environment:
       ARCANE_APP_URL: ${ARCANE_APP_URL:-http://localhost:3552}
       PUID: ${PUID:-}

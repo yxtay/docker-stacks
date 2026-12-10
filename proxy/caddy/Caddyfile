@@ -47,9 +47,9 @@
 			default-src 'self';
 			connect-src 'self' https:;
 			font-src 'self' https:;
-			img-src 'self' data: https:;
+			img-src 'self' data: blob: https:;
 			object-src 'none';
-			script-src 'self' 'unsafe-inline' https:;
+			script-src 'self' 'unsafe-eval' 'unsafe-inline' https:;
 			style-src 'self' https:;
 			base-uri 'self';
 			form-action 'self';

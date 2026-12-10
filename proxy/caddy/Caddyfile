@@ -42,6 +42,7 @@
 		# https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 
 		# Restrictive baseline CSP
+		# script-src: 'unsafe-inline' required for pangolin
 		?Content-Security-Policy <<EOF
 			default-src 'self';
 			connect-src 'self' https:;

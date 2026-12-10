@@ -42,20 +42,17 @@
 		# https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 
 		# Restrictive baseline CSP
-		# 'unsafe-inline' needed for LibreSpeed
-		# 'unsafe-eval' needed for Immich and Immich Kiosk
-		# frame-src and frame-ancestors needed for Tesserae to embed Immich Kiosk
 		?Content-Security-Policy <<EOF
 			default-src 'self';
+			connect-src 'self' https:;
 			font-src 'self' https:;
-			frame-src 'self' https://*.{$DOMAIN};
 			img-src 'self' data: https:;
 			object-src 'none';
-			script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;
-			style-src 'self' 'unsafe-inline' https:;
+			script-src 'self' https:;
+			style-src 'self' https:;
 			base-uri 'self';
 			form-action 'self';
-			frame-ancestors 'self' https://*.{$DOMAIN};
+			frame-ancestors 'self';
 			upgrade-insecure-requests
 			EOF
 		# Process-Isolate documents to prevent others from access in pop-up window

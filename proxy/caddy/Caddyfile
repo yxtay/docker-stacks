@@ -41,13 +41,14 @@
 	header {
 		# https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
 
+		?Access-Control-Allow-Origin "*"
 		# Restrictive baseline CSP
 		# script-src: 'unsafe-inline' required for pangolin
 		?Content-Security-Policy <<EOF
 			default-src 'self';
 			connect-src 'self' https:;
 			font-src 'self' https:;
-			img-src 'self' data: https:;
+			img-src 'self' data: blob: https:;
 			object-src 'none';
 			script-src 'self' 'unsafe-inline' https:;
 			style-src 'self' https:;

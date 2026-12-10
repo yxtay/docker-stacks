@@ -57,7 +57,7 @@ http:
             font-src 'self' https:;
             img-src 'self' data: https:;
             object-src 'none';
-            script-src 'self' https:;
+            script-src 'self' 'unsafe-inline' https:;
             style-src 'self' https:;
             base-uri 'self';
             form-action 'self';

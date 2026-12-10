@@ -28,9 +28,7 @@ services:
       - type: tmpfs
         target: /app/frontend/apps/frontend/.next/cache
         tmpfs:
-          mode: 0o755
-          uid: 1000
-          gid: 1000
+          mode: 0o1777
     expose:
       - 9000
     networks:

@@ -44,6 +44,7 @@
 		# Restrictive baseline CSP
 		?Content-Security-Policy <<EOF
 			default-src 'self';
+			connect-src 'self' https:;
 			font-src 'self' https:;
 			img-src 'self' data: https:;
 			object-src 'none';

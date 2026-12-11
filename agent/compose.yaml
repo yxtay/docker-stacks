@@ -231,7 +231,7 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      - /apps/searxng/settings.yml:/etc/searxng/settings.yml:ro
+      - /apps/searxng:/etc/searxng
       - /apps/searxng/cache:/var/cache/searxng
     expose:
       - 8080

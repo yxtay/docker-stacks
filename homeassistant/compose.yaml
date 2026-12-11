@@ -54,6 +54,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
+      - /apps/mosquitto/config:/mosquitto/config:ro
       - /apps/mosquitto/data:/mosquitto/data
       - /apps/mosquitto/log:/mosquitto/log
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf

@@ -69,7 +69,7 @@ services:
           pids: 512
 
   music-assistant:
-    image: ghcr.io/music-assistant/server:2.10.15@sha256:cb79972cb4b0ee5bc34430fdfc068d0b28cf839922a5999cb8e22166c9a56cb8
+    image: ghcr.io/music-assistant/server:2.10.16@sha256:438e425a7490754c6319e7fbacbbd409680922e22a10a991c6b4425101f9c3f6
     # Additional caps needed to mount smb folders within the container:
     # cap_add: [SYS_ADMIN, DAC_READ_SEARCH]
     # security_opt: [apparmor:unconfined]

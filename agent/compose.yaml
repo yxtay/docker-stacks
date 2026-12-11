@@ -60,6 +60,9 @@ services:
       pangolin.public-resources.hermes.targets[0].hostname: hermes
       pangolin.public-resources.hermes.targets[0].port: 9119
       pangolin.public-resources.hermes.targets[0].method: http
+      pangolin.public-resources.hermes.rules[0].action: allow
+      pangolin.public-resources.hermes.rules[0].match: cidr
+      pangolin.public-resources.hermes.rules[0].value: "${ALLOWLIST_CIDR:?}"
 
   socket-proxy:
     image: ghcr.io/linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2

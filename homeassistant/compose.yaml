@@ -1,6 +1,6 @@
 services:
   homeassistant:
-    image: lscr.io/linuxserver/homeassistant:2026.12.1@sha256:2e6c9d063879197fdfff22b020b6664a4000da9ee7ea60b0013853c88f06b49c
+    image: lscr.io/linuxserver/homeassistant:2026.12.2@sha256:8a8008c0fc9a133f9ccd8390c5ffc4270e32c7deae8c7f62508afd2f8b4b16d7
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}

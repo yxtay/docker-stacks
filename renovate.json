@@ -29,7 +29,7 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "90 days"
+      "minimumReleaseAge": "30 days"
     },
     {
       "matchDepNames": ["gitleaks/gitleaks"],

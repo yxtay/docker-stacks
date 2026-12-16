@@ -21,7 +21,7 @@ services:
           pids: 512
 
   prowlarr:
-    image: ghcr.io/linuxserver/prowlarr:3.1.0@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
+    image: ghcr.io/linuxserver/prowlarr:3.1.0@sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -111,7 +111,7 @@ services:
       pangolin.public-resources.decypharr.targets[0].method: http
 
   radarr:
-    image: ghcr.io/linuxserver/radarr:7.0.3@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
+    image: ghcr.io/linuxserver/radarr:7.0.3@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

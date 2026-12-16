@@ -96,7 +96,7 @@ services:
           pids: 512
 
   bifrost:
-    image: maximhq/bifrost:v2.8.0@sha256:0aabbad1f76822d03071470fc1fdd05957392f5568080b74410f5a852123afc5
+    image: maximhq/bifrost:v2.9.0@sha256:39bd5dd8eb9c827e23521d8814b7b620e68b6a85e5ba6c6f49f59180893870f5
     working_dir: /app/data
     env_file:
       - .env
@@ -168,7 +168,7 @@ services:
       pangolin.public-resources.camofox.targets[0].method: http
 
   fastcrw:
-    image: ghcr.io/us/crw:0.55.4@sha256:c735204444b0af68de81e65f97c7f1af4c5689eeece4e5979f0028d24fff5e1c
+    image: ghcr.io/us/crw:0.56.3@sha256:44d9a7779d73a688f203dd88ae0ad0aaa423616ff268531edc5f4690cb40ecff
     environment:
       CRW_CONFIG: config.docker
     cap_drop:

@@ -194,7 +194,7 @@ services:
       caddy.import: "reverse_proxy_auth fastcrw fastcrw:3000"
 
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:716680a0820738cb67e7c59d59f5ca5ceabdfc1b764f882932717cda1fcd6d0f
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:8323980b6bc5d728a6af9ec56cd380956fd30bfec576ef97573a8e247f6a13fa
     command:
       - --file=/input/settings.template.yml
       - --out=/output/settings.yml
@@ -281,7 +281,7 @@ services:
       caddy.import: "reverse_proxy_auth lightpanda lightpanda:9222"
 
   chrome:
-    image: chromedp/headless-shell:latest@sha256:d37e2e4618c3c2616e71c17a22df2689c5c22ce526972fb759b60d009251832b
+    image: chromedp/headless-shell:latest@sha256:4e0b5aa7371da0f37d5aec4287254ee074753ad220a25206332a11459ae2e0b0
     command:
       - --remote-allow-origins=*
       - --ignore-certificate-errors

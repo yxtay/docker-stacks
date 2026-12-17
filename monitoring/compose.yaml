@@ -1,6 +1,6 @@
 services:
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:716680a0820738cb67e7c59d59f5ca5ceabdfc1b764f882932717cda1fcd6d0f
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:8323980b6bc5d728a6af9ec56cd380956fd30bfec576ef97573a8e247f6a13fa
     command:
       - --file=/input/notifications.template.yml
       - --out=/output/notifications.yml

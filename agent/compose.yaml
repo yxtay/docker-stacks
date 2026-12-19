@@ -168,7 +168,7 @@ services:
       pangolin.public-resources.camofox.targets[0].method: http
 
   fastcrw:
-    image: ghcr.io/us/crw:0.58.0@sha256:ef422ce3f7f3604ee6f8eb9500c9081798b3e7cf82a39c354d204ad006c1d0e4
+    image: ghcr.io/us/crw:0.59.0@sha256:75cee665f6b26ea3e2dc4e8e93d10e8d4a988508baaaf573593e38901bbb2c0d
     environment:
       CRW_CONFIG: config.docker
     cap_drop:

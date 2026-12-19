@@ -168,7 +168,7 @@ services:
       pangolin.public-resources.camofox.targets[0].method: http
 
   fastcrw:
-    image: ghcr.io/us/crw:0.57.0@sha256:bba6321e3011134ca1d0d57be8f49a5f9777e3231cf0f70eba06cd8b3710c307
+    image: ghcr.io/us/crw:0.58.0@sha256:ef422ce3f7f3604ee6f8eb9500c9081798b3e7cf82a39c354d204ad006c1d0e4
     environment:
       CRW_CONFIG: config.docker
     cap_drop:
@@ -256,7 +256,7 @@ services:
       pangolin.public-resources.searxng.targets[0].method: http
 
   lightpanda:
-    image: lightpanda/browser:1.0.7@sha256:7572ed0f6b9e40082bccdc9b7a5d70958f2fb4ab84741419271e1d45919fbc28
+    image: lightpanda/browser:1.0.8@sha256:a47a0e3695c09c692db41b5c2e269b61db30480e4b8ffd75f9cd6876101e44d1
     command: [lightpanda, serve, --host, 0.0.0.0, --advertise-host, lightpanda]
     cap_drop:
       - ALL

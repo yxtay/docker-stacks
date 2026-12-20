@@ -199,6 +199,8 @@ Torrent streaming and indexing.
 - **sonarr** — TV show manager
 - **profilarr** — Version-controls, tests and syncs quality profiles and
   custom formats to Radarr and Sonarr, built from community databases
+- **holyarrs** — All-in-one replacement for the *arr apps, subtitles,
+  requests and downloads in one container
 
 ## Systemd Timers
 

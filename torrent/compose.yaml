@@ -235,6 +235,7 @@ services:
       PUID: 911
       PGID: 911
       HOLYARRS_ALLOWED_HOSTS: "holyarrs.${DOMAIN:?}"
+      HOLYARRS_FOLLOW_LINKS: 1
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

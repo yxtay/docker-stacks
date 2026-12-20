@@ -236,6 +236,7 @@ services:
       PGID: 911
       HOLYARRS_ALLOWED_HOSTS: "holyarrs.${DOMAIN:?}"
       HOLYARRS_FOLLOW_LINKS: 1
+      HOLYARRS_SAVE_PARH: /mnt/torrent/downloads
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

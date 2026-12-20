@@ -234,6 +234,7 @@ services:
     environment:
       PUID: 911
       PGID: 911
+      HOLYARRS_ALLOWED_HOSTS: "holyarrs.${DOMAIN:?}"
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

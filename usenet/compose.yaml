@@ -12,7 +12,7 @@ services:
     volumes:
       - /apps/streamnzb:/app/data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     expose:
       - 7000
       - 119
@@ -63,7 +63,7 @@ services:
     volumes:
       - /apps/aiostreams:/app/data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     expose:
       - 3000
     extra_hosts:

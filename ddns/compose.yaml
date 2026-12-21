@@ -17,7 +17,7 @@ services:
     volumes:
       - /apps/duckdns:/config
     tmpfs:
-      - /run:exec
+      - /run:exec,size=1g
     restart: unless-stopped
     deploy:
       resources:

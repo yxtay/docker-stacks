@@ -19,7 +19,7 @@ services:
       - /apps/netalertx/data:/data
       - /etc/localtime:/etc/localtime:ro
     tmpfs:
-      - /tmp:uid=${NETALERTX_UID:-20211},gid=${NETALERTX_GID:-20211},mode=1700,rw,noexec,nosuid,nodev,async,noatime,nodiratime
+      - /tmp:uid=${NETALERTX_UID:-20211},gid=${NETALERTX_GID:-20211},mode=1700,rw,noexec,nosuid,nodev,async,noatime,nodiratime,size=1g
     expose:
       - 20211
       - 20212

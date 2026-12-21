@@ -25,7 +25,7 @@ services:
       - /apps/arcane/cache:/builds
       - /var/run/docker.sock:/var/run/docker.sock
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     ports:
       - 3552:3552
     healthcheck:

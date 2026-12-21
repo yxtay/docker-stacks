@@ -108,7 +108,7 @@ services:
       - /apps:/apps:ro
       - /data/apps:/data/apps
     tmpfs:
-      - /root
+      - /root:size=1g
     restart: no
     deploy:
       resources:

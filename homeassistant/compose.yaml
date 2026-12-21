@@ -85,7 +85,7 @@ services:
     volumes:
       - /apps/music-assistant:/data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     # Network mode must be set to host for MA to work correctly
     network_mode: host
     healthcheck:
@@ -125,7 +125,7 @@ services:
     volumes:
       - /apps/tesserae:/app/data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     # Host network needed for MQTT broker (1883) and mDNS
     network_mode: host
     healthcheck:

@@ -63,7 +63,7 @@ services:
     volumes:
       - /apps/immich/model/cache:/cache
     tmpfs:
-      - /root
+      - /root:size=1g
     expose:
       - 3003
     healthcheck:
@@ -121,8 +121,8 @@ services:
     volumes:
       - ${DB_DATA_LOCATION:?}:/var/lib/postgresql
     tmpfs:
-      - /etc/postgresql
-      - /run
+      - /etc/postgresql:size=1g
+      - /run:size=1g
     healthcheck:
       test: [CMD, pg_isready]
     restart: unless-stopped
@@ -189,7 +189,7 @@ services:
     volumes:
       - /apps/immich-kiosk:/config
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     ports:
       - 3000:3000
     networks:

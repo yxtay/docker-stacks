@@ -128,8 +128,6 @@ An autonomous AI agent and the services it relies on.
 - **hermes** — Autonomous AI agent with persistent memory and tool use
 - **socket-proxy** — Dedicated Docker API proxy for the agent, which executes
   untrusted code
-- **bifrost** — OpenAI-compatible AI gateway. Resolves model aliases to
-  provider chains with ordered fallbacks, and logs requests for inspection
 - **camofox** — Stealth browser server for AI agents, powered by Camoufox,
   with an optional remote view
 - **fastcrw** — Scrape, crawl, map, search and extract API returning markdown

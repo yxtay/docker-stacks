@@ -1,6 +1,6 @@
 services:
   hermes:
-    image: nousresearch/hermes-agent:v1.0.3@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761
+    image: nousresearch/hermes-agent:v1.0.4@sha256:d4d5a7ccb8970eb225a094b96e310c3ab72f7ce271d79e9c54e91b5e7bf2bd7b
     command: gateway run
     working_dir: /opt/data
     environment:
@@ -223,7 +223,7 @@ services:
       pangolin.public-resources.searxng.targets[0].method: http
 
   lightpanda:
-    image: lightpanda/browser:1.0.8@sha256:a47a0e3695c09c692db41b5c2e269b61db30480e4b8ffd75f9cd6876101e44d1
+    image: lightpanda/browser:1.0.9@sha256:fcb78f955450b80cf8cdf4fbf8687bfebd8fcc4ace6b887805b1fdd0502e1b3d
     command: [lightpanda, serve, --host, 0.0.0.0, --advertise-host, lightpanda]
     cap_drop:
       - ALL

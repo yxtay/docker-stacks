@@ -41,7 +41,7 @@ services:
       - /apps/pangolin/cache:/app/.next/cache
       - /apps/geoip:/usr/share/GeoIP:ro
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     environment:
       SERVER_SECRET: ${SERVER_SECRET:?}
     expose:
@@ -115,7 +115,7 @@ services:
       - /apps/traefik/letsencrypt:/letsencrypt
       - /apps/traefik/plugins:/plugins-storage
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     environment:
       DOMAIN: ${DOMAIN:?}
       PANGOLIN_DOMAIN: ${PANGOLIN_DOMAIN:-pangolin.${DOMAIN}}

@@ -72,9 +72,10 @@ submitting changes.
     - FUSE mounts: `CHOWN, DAC_OVERRIDE, SYS_ADMIN` with
       `security_opt: [apparmor:unconfined]` and
       `devices: [/dev/fuse:/dev/fuse:rwm]`
-  - Add `read_only: true` with `tmpfs: [/run:exec]`. Only add `/tmp`
-    to tmpfs if the service actually writes temp files (test first).
-    Mount writable paths as volumes.
+  - Add `read_only: true` with `tmpfs: [/run:exec:size=1g]`. Size every
+    tmpfs mount to `size=1g`; unsized mounts default to 50% of host
+    RAM. Only add `/tmp` to tmpfs if the service actually writes temp
+    files (test first). Mount writable paths as volumes.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.

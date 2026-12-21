@@ -64,7 +64,7 @@ services:
     volumes:
       - /apps/beszel/hub:/beszel_data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     ports:
       - 127.0.0.1:8090:8090
     healthcheck:

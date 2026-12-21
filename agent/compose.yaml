@@ -33,8 +33,8 @@ services:
       - /apps/hermes/profile.d/hermes-path.sh:/etc/profile.d/hermes-path.sh:ro
       - /apps/:/apps:ro
     tmpfs:
-      - /run:exec
-      - /tmp:exec
+      - /run:exec,size=1g
+      - /tmp:exec,size=1g
     expose:
       - 8642
       - 9119
@@ -82,7 +82,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     tmpfs:
-      - /run
+      - /run:size=1g
     networks:
       - socket
     healthcheck:
@@ -177,7 +177,7 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     expose:
       - 3000
     healthcheck:
@@ -264,7 +264,7 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /home/lightpanda:mode=1777
+      - /home/lightpanda:mode=1777,size=1g
     expose:
       - 9222
     healthcheck:
@@ -293,7 +293,7 @@ services:
       - no-new-privileges:true
     shm_size: 4g
     tmpfs:
-      - /tmp:size=512m
+      - /tmp:size=1g
     expose:
       - 9222
     healthcheck:

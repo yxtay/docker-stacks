@@ -26,7 +26,7 @@ services:
       - /apps/riven/logs:/app/logs
       - /mnt/remote:/mnt/remote:rshared
     tmpfs:
-      - /app/frontend/apps/frontend/.next/cache:uid=1000,gid=1000,mode=755
+      - /app/frontend/apps/frontend/.next/cache:uid=1000,gid=1000,mode=755,size=1g
     expose:
       - 9000
     networks:
@@ -77,8 +77,8 @@ services:
     volumes:
       - /apps/riven/db:/var/lib/postgresql
     tmpfs:
-      - /etc/postgresql
-      - /run
+      - /etc/postgresql:size=1g
+      - /run:size=1g
     healthcheck:
       test: [CMD, pg_isready]
     restart: unless-stopped

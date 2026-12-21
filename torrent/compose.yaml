@@ -249,7 +249,6 @@ services:
     read_only: true
     volumes:
       - /apps/holyarrs:/config
-      - /mnt/holyarrs:/mnt/holyarrs
       - /mnt/torrent:/mnt/torrent
       - /mnt/remote:/mnt/remote:rslave
     tmpfs:

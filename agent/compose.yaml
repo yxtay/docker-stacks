@@ -95,39 +95,6 @@ services:
           memory: 4g
           pids: 512
 
-  bifrost:
-    image: maximhq/bifrost:v2.9.1@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac
-    working_dir: /app/data
-    env_file:
-      - .env
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      - ./bifrost/config.json:/app/data/config.json:ro
-      - /apps/bifrost:/app/data
-    expose:
-      - 8080
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4g
-          pids: 512
-    labels:
-      caddy: "*.{$$DOMAIN}"
-      caddy.import: "reverse_proxy_auth bifrost bifrost:8080"
-      pangolin.public-resources.bifrost.name: bifrost
-      pangolin.public-resources.bifrost.mode: http
-      pangolin.public-resources.bifrost.full-domain: "bifrost.${DOMAIN:?}"
-      pangolin.public-resources.bifrost.auth.sso-enabled: true
-      pangolin.public-resources.bifrost.targets[0].hostname: bifrost
-      pangolin.public-resources.bifrost.targets[0].port: 8080
-      pangolin.public-resources.bifrost.targets[0].method: http
-
   camofox:
     image: ghcr.io/jo-inc/camofox-browser:1.19.0@sha256:49f8e02f9fb0e191b406845482745efc72f835db06789e3a34e77a6ff1497046
     environment:

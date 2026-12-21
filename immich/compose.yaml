@@ -175,7 +175,7 @@ services:
       pangolin.public-resources.gphotos2immich.targets[0].method: http
 
   immich-kiosk:
-    image: ghcr.io/damongolding/immich-kiosk:0.54.0@sha256:138c691695b3c759f70d15a8baea6636b5f4e55ae8fbf5272de1e124a4a7ae65
+    image: ghcr.io/damongolding/immich-kiosk:0.48.1@sha256:1ab6dde5900d73a71e5385f1d9b970d77dd3e96015d0a22ddd078b4b292122a1
     depends_on:
       immich-server:
         condition: service_healthy

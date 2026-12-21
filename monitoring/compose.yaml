@@ -1,6 +1,6 @@
 services:
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:f6c2a607bc340dedf2925194a528770a69d7e55c75458cadf14bced2c1518079
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:1a589ac7c66d9b5c4820e5e6e7989c2a8c82eb83d67c0c5a3dcbd7467c887059
     command:
       - --file=/input/notifications.template.yml
       - --out=/output/notifications.yml
@@ -64,7 +64,7 @@ services:
     volumes:
       - /apps/beszel/hub:/beszel_data
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     ports:
       - 127.0.0.1:8090:8090
     healthcheck:

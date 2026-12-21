@@ -1,6 +1,6 @@
 services:
   socket-proxy:
-    image: ghcr.io/linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2
+    image: ghcr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
     environment:
       POST: 0
 
@@ -52,7 +52,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     tmpfs:
-      - /run
+      - /run:size=1g
     ports:
       - 127.0.0.1:2375:2375
     networks:
@@ -91,8 +91,8 @@ services:
     volumes:
       - /apps/tailscale:/var/lib/tailscale
     tmpfs:
-      - /run
-      - /tmp
+      - /run:size=1g
+      - /tmp:size=1g
     healthcheck:
       test: [CMD, wget, -nv, -O-, "http://localhost:9002/healthz"]
     restart: unless-stopped
@@ -118,7 +118,7 @@ services:
     volumes:
       - /apps/geoip:/usr/share/GeoIP
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     restart: unless-stopped
     deploy:
       resources:
@@ -159,8 +159,8 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /run:exec
-      - /var/cache/nginx
+      - /run:exec,size=1g
+      - /var/cache/nginx:size=1g
     expose:
       - 80
     healthcheck:
@@ -188,8 +188,8 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /run:exec
-      - /var/cache/nginx
+      - /run:exec,size=1g
+      - /var/cache/nginx:size=1g
     expose:
       - 80
     healthcheck:

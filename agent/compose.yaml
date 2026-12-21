@@ -33,8 +33,8 @@ services:
       - /apps/hermes/profile.d/hermes-path.sh:/etc/profile.d/hermes-path.sh:ro
       - /apps/:/apps:ro
     tmpfs:
-      - /run:exec
-      - /tmp:exec
+      - /run:exec,size=1g
+      - /tmp:exec,size=1g
     expose:
       - 8642
       - 9119
@@ -65,7 +65,7 @@ services:
       pangolin.public-resources.hermes.rules[0].value: /api/ws
 
   socket-proxy:
-    image: ghcr.io/linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2
+    image: ghcr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
     environment:
       ALLOW_LOGS: 1
       ALLOW_TOP: 1
@@ -82,7 +82,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     tmpfs:
-      - /run
+      - /run:size=1g
     networks:
       - socket
     healthcheck:
@@ -168,7 +168,7 @@ services:
       pangolin.public-resources.camofox.targets[0].method: http
 
   fastcrw:
-    image: ghcr.io/us/crw:0.59.0@sha256:75cee665f6b26ea3e2dc4e8e93d10e8d4a988508baaaf573593e38901bbb2c0d
+    image: ghcr.io/us/crw:0.60.1@sha256:9af7b93821702ec7d9324baa8ced91dbcaa087ad9b66b60a8b2abe11419e4fd5
     environment:
       CRW_CONFIG: config.docker
     cap_drop:
@@ -177,7 +177,7 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /tmp
+      - /tmp:size=1g
     expose:
       - 3000
     healthcheck:
@@ -194,7 +194,7 @@ services:
       caddy.import: "reverse_proxy_auth fastcrw fastcrw:3000"
 
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:f6c2a607bc340dedf2925194a528770a69d7e55c75458cadf14bced2c1518079
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:1a589ac7c66d9b5c4820e5e6e7989c2a8c82eb83d67c0c5a3dcbd7467c887059
     command:
       - --file=/input/settings.template.yml
       - --out=/output/settings.yml
@@ -264,7 +264,7 @@ services:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /home/lightpanda:mode=1777
+      - /home/lightpanda:mode=1777,size=1g
     expose:
       - 9222
     healthcheck:
@@ -293,7 +293,7 @@ services:
       - no-new-privileges:true
     shm_size: 4g
     tmpfs:
-      - /tmp:size=512m
+      - /tmp:size=1g
     expose:
       - 9222
     healthcheck:

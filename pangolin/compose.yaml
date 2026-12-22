@@ -1,6 +1,6 @@
 services:
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:1cb3a39815a294a0fa19bbc0b5f163cfae8ff44eba96e149666d24f983ca2873
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:c2ce18444501e89a1bbfe6b70d3b0728d742748b8a2a69d5263e41b8d57de35e
     command:
       - --file=/input/pangolin/config.template.yml
       - --out=/pangolin/config.yml

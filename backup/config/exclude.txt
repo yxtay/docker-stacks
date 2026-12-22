@@ -19,6 +19,8 @@ node_modules/**
 # App-specific paths
 artwork/**
 MediaCover/**
+aiostreams/engine/usenet/releases/**
+crowdsec/data/GeoLite2-*.mmdb
 decypharr/hearsay/feeds/**
 decypharr/hearsay/swarm/**
 esphome/.esphome/**

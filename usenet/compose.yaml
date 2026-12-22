@@ -103,6 +103,93 @@ services:
       pangolin.public-resources.aiostreams.rules[3].value: "*/usenet/*"
       pangolin.public-resources.aiostreams.rules[3].enabled: true
 
+  decypharr:
+    image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
+    environment:
+      PUID: 911
+      PGID: 911
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+      - SYS_ADMIN
+    cap_drop:
+      - ALL
+    security_opt:
+      - apparmor:unconfined
+    devices:
+      - /dev/fuse:/dev/fuse:rwm
+    volumes:
+      - /apps/decypharr:/app
+      - /apps/decypharr/cache:/cache
+      - /mnt/torrent:/mnt/torrent
+      - /mnt/remote:/mnt/remote:rshared
+    expose:
+      - 8282
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth decypharr decypharr:8282
+      pangolin.public-resources.decypharr.name: decypharr
+      pangolin.public-resources.decypharr.mode: http
+      pangolin.public-resources.decypharr.full-domain: "decypharr.${DOMAIN:?}"
+      pangolin.public-resources.decypharr.auth.sso-enabled: true
+      pangolin.public-resources.decypharr.targets[0].hostname: decypharr
+      pangolin.public-resources.decypharr.targets[0].port: 8282
+      pangolin.public-resources.decypharr.targets[0].method: http
+
+  holyarrs:
+    image: holyarrs/holyarrs:1.4.10@sha256:0671bfae070ef5cb5c2b0f2644112be543d74a9af6411081d5fa719e621e040b
+    environment:
+      PUID: 911
+      PGID: 911
+      HOLYARRS_ALLOWED_HOSTS: "holyarrs.${DOMAIN:?}"
+      HOLYARRS_FOLLOW_LINKS: 1
+      HOLYARRS_SAVE_PATH: /mnt/torrent/downloads
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/holyarrs:/config
+      - /mnt/torrent:/mnt/torrent
+      - /mnt/remote:/mnt/remote:rslave
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 6262
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth holyarrs holyarrs:6262
+      pangolin.public-resources.holyarrs.name: holyarrs
+      pangolin.public-resources.holyarrs.mode: http
+      pangolin.public-resources.holyarrs.full-domain: "holyarrs.${DOMAIN:?}"
+      pangolin.public-resources.holyarrs.auth.sso-enabled: true
+      pangolin.public-resources.holyarrs.targets[0].hostname: holyarrs
+      pangolin.public-resources.holyarrs.targets[0].port: 6262
+      pangolin.public-resources.holyarrs.targets[0].method: http
+
 networks:
   default:
     name: proxy

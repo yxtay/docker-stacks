@@ -182,6 +182,10 @@ Usenet streaming.
   and a Newznab API for the *arr apps
 - **aiostreams** — Stremio addon aggregator: merges addon, debrid and Usenet
   sources into one filtered, sorted stream list
+- **decypharr** — Debrid and Usenet gateway: mock torrent and NZB client APIs
+  for the *arr apps, with remote content mounted locally
+- **holyarrs** — All-in-one replacement for the *arr apps, subtitles,
+  requests and downloads in one container
 
 ### Torrent Stack (`torrent/`)
 
@@ -191,14 +195,10 @@ Torrent streaming and indexing.
   CAPTCHAs; drop-in replacement for FlareSolverr, so indexers can use it
 - **prowlarr** — Indexer manager shared by the *arr apps, for Usenet and
   torrents
-- **decypharr** — Debrid and Usenet gateway: mock torrent and NZB client APIs
-  for the *arr apps, with remote content mounted locally
 - **radarr** — Movie manager
 - **sonarr** — TV show manager
 - **profilarr** — Version-controls, tests and syncs quality profiles and
   custom formats to Radarr and Sonarr, built from community databases
-- **holyarrs** — All-in-one replacement for the *arr apps, subtitles,
-  requests and downloads in one container
 
 ## Systemd Timers
 

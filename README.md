@@ -173,9 +173,9 @@ Debrid media automation.
 - **postgres** — PostgreSQL database
 - **redis** — Valkey job queue and cache
 
-### Usenet Stack (`usenet/`)
+### Media Stack (`media/`)
 
-Usenet streaming.
+Media streaming and automation.
 
 - **streamnzb** — Single place to configure Usenet providers, indexers and
   ranking rules; streams releases on demand and serves both a Stremio addon

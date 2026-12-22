@@ -17,6 +17,7 @@ node_modules/**
 .venv/**
 
 # App-specific paths
+artwork/**
 MediaCover/**
 decypharr/hearsay/feeds/**
 decypharr/hearsay/swarm/**

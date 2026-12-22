@@ -19,7 +19,7 @@ node_modules/**
 # App-specific paths
 artwork/**
 MediaCover/**
-aiostreams/engine/usenet/releases/**
+aiostreams/engine
 crowdsec/data/GeoLite2-*.mmdb
 decypharr/hearsay/feeds/**
 decypharr/hearsay/swarm/**

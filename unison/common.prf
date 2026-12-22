@@ -21,6 +21,8 @@ ignore = Name {node_modules,venv}
 
 ignore = Name artwork
 ignore = Name MediaCover
+ignore = BelowPath aiostreams/engine
+ignore = Path crowdsec/data/GeoLite2-*.mmdb
 ignore = BelowPath decypharr/hearsay/{feeds,swarm}
 ignore = BelowPath esphome/.esphome
 ignore = BelowPath geoip

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo find /mnt/torrent -xdev -xtype l -delete
+mountpoint -q /mnt/remote/decypharr || exit 0
+
+sudo find /mnt -xdev -xtype l -delete

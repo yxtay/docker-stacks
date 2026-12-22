@@ -19,9 +19,10 @@ ignore = Name *.{bak,DS_Store,lock,pid,pyc,sock}
 ignore = Name {,.,*.,*-,*_}{cache,tmp}
 ignore = Name {node_modules,venv}
 
+ignore = Name artwork
 ignore = Name MediaCover
 ignore = BelowPath aiostreams/engine
-ignore = Name crowdsec/data/GeoLite2-*.mmdb
+ignore = Path crowdsec/data/GeoLite2-*.mmdb
 ignore = BelowPath decypharr/hearsay/{feeds,swarm}
 ignore = BelowPath esphome/.esphome
 ignore = BelowPath geoip

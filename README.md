@@ -126,6 +126,8 @@ plugin.
 An autonomous AI agent and the services it relies on.
 
 - **hermes** — Autonomous AI agent with persistent memory and tool use
+- **hindsight** — Self-hosted memory service for the agent, with a control plane
+  UI backed by an embedded PostgreSQL database
 - **socket-proxy** — Dedicated Docker API proxy for the agent, which executes
   untrusted code
 - **camofox** — Stealth browser server for AI agents, powered by Camoufox,
@@ -137,8 +139,6 @@ An autonomous AI agent and the services it relies on.
 - **searxng** — Self-hosted meta-search engine for agent web search
 - **lightpanda** — Lightweight headless browser, the cheap render tier
 - **chrome** — Full headless browser, the fallback render tier
-- **hindsight** — Self-hosted memory service for the agent, with a control plane
-  UI backed by an embedded PostgreSQL database
 
 ### Home Assistant Stack (`homeassistant/`)
 
@@ -181,12 +181,12 @@ Media streaming and automation.
 
 - **streamnzb** — Single place to configure Usenet providers, indexers and
   ranking rules; streams releases on demand and serves both a Stremio addon
-  and a Newznab API for the *arr apps
+  and a Newznab API for the \*arr apps
 - **aiostreams** — Stremio addon aggregator: merges addon, debrid and Usenet
   sources into one filtered, sorted stream list
 - **decypharr** — Debrid and Usenet gateway: mock torrent and NZB client APIs
-  for the *arr apps, with remote content mounted locally
-- **holyarrs** — All-in-one replacement for the *arr apps, subtitles,
+  for the \*arr apps, with remote content mounted locally
+- **holyarrs** — All-in-one replacement for the \*arr apps, subtitles,
   requests and downloads in one container
 
 ### Torrent Stack (`torrent/`)
@@ -195,7 +195,7 @@ Torrent streaming and indexing.
 
 - **trawl** — Self-hosted scraping service that solves browser challenges and
   CAPTCHAs; drop-in replacement for FlareSolverr, so indexers can use it
-- **prowlarr** — Indexer manager shared by the *arr apps, for Usenet and
+- **prowlarr** — Indexer manager shared by the \*arr apps, for Usenet and
   torrents
 - **radarr** — Movie manager
 - **sonarr** — TV show manager
@@ -208,7 +208,7 @@ Scheduled tasks via systemd user timers (`systemd/`). Install with
 `bin/setup-systemd.sh`.
 
 | Timer              | Schedule    | Purpose                      |
-|--------------------|-------------|------------------------------|
+| ------------------ | ----------- | ---------------------------- |
 | `arcane-up`        | Every 5 min | Update and redeploy Arcane   |
 | `rsync-apps`       | Hourly      | Local data mirror            |
 | `logrotate`        | Hourly      | Application log rotation     |

@@ -67,13 +67,13 @@ services:
   hindsight:
     image: ghcr.io/vectorize-io/hindsight:1.4.1
     environment:
-      HINDSIGHT_API_SESSION_THOUGHTS: true
-      HINDSIGHT_API_RECALL_PREFER_OBSERVATIONS: true
-      HINDSIGHT_API_WORKER_ID: hindsight
       HINDSIGHT_API_LLM_API_KEY: ${LLM_API_KEY:?}
       HINDSIGHT_API_LLM_BASE_URL: ${LLM_BASE_URL:?}
       HINDSIGHT_API_LLM_MODEL: ${LLM_MODEL:?}
       HINDSIGHT_API_LLM_REASONING_EFFORT: low
+      HINDSIGHT_API_RECALL_PREFER_OBSERVATIONS: true
+      HINDSIGHT_API_SESSION_THOUGHTS: true
+      HINDSIGHT_API_WORKER_ID: hindsight
     cap_drop:
       - ALL
     security_opt:

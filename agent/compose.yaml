@@ -5,12 +5,6 @@ services:
     working_dir: /opt/data
     environment:
       HERMES_WRITE_SAFE_ROOT: /opt/data:/tmp
-      MNEMOSYNE_CROSS_SESSION: 1
-      MNEMOSYNE_DEFAULT_SCOPE: global
-      MNEMOSYNE_LLM_ENABLED: 1
-      MNEMOSYNE_HOST_LLM_ENABLED: 1
-      MNEMOSYNE_HOST_LLM_TIMEOUT: 120
-      MNEMOSYNE_MODEL_CACHE_DIR: /tmp/mnemosyne/models
       DOCKER_HOST: tcp://socket-proxy:2375
       PATH: /opt/data/home/.local/bin:/opt/data/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       OBSIDIAN_VAULT_PATH: /opt/data/wiki

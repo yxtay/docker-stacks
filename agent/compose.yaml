@@ -1,6 +1,6 @@
 services:
   hermes:
-    image: nousresearch/hermes-agent:v1.0.4@sha256:d4d5a7ccb8970eb225a094b96e310c3ab72f7ce271d79e9c54e91b5e7bf2bd7b
+    image: nousresearch/hermes-agent:v1.0.5@sha256:26b503759c276c8cfee55026e47d3153226f9c82ee6d5eec9c6be4ec4e79588a
     command: gateway run
     working_dir: /opt/data
     environment:
@@ -173,7 +173,7 @@ services:
       pangolin.public-resources.camofox.targets[0].method: http
 
   fastcrw:
-    image: ghcr.io/us/crw:0.60.1@sha256:9af7b93821702ec7d9324baa8ced91dbcaa087ad9b66b60a8b2abe11419e4fd5
+    image: ghcr.io/us/crw:0.61.0@sha256:9054f11631ffdf3db3d438b9eaffc67136495d6ed11ff204c499d74340d38023
     environment:
       CRW_CONFIG: config.docker
     cap_drop:

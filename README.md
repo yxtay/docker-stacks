@@ -137,6 +137,8 @@ An autonomous AI agent and the services it relies on.
 - **searxng** — Self-hosted meta-search engine for agent web search
 - **lightpanda** — Lightweight headless browser, the cheap render tier
 - **chrome** — Full headless browser, the fallback render tier
+- **hindsight** — Self-hosted memory service for the agent, with a control plane
+  UI backed by an embedded PostgreSQL database
 
 ### Home Assistant Stack (`homeassistant/`)
 

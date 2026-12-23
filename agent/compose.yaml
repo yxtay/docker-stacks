@@ -99,6 +99,13 @@ services:
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth hindsight hindsight:9999
+      pangolin.public-resources.hindsight.name: hindsight
+      pangolin.public-resources.hindsight.mode: http
+      pangolin.public-resources.hindsight.full-domain: "hindsight.${DOMAIN:?}"
+      pangolin.public-resources.hindsight.auth.sso-enabled: true
+      pangolin.public-resources.hindsight.targets[0].hostname: hindsight
+      pangolin.public-resources.hindsight.targets[0].port: 9999
+      pangolin.public-resources.hindsight.targets[0].method: http
 
   socket-proxy:
     image: ghcr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd

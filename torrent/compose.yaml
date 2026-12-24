@@ -67,6 +67,49 @@ services:
       pangolin.public-resources.prowlarr.rules[1].value: "*/search/*"
       pangolin.public-resources.prowlarr.rules[1].enabled: true
 
+  decypharr:
+    image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
+    environment:
+      PUID: 911
+      PGID: 911
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+      - SYS_ADMIN
+    cap_drop:
+      - ALL
+    security_opt:
+      - apparmor:unconfined
+    devices:
+      - /dev/fuse:/dev/fuse:rwm
+    volumes:
+      - /apps/decypharr:/app
+      - /apps/decypharr/cache:/cache
+      - /mnt/torrent:/mnt/torrent
+      - /mnt/remote:/mnt/remote:rshared
+    expose:
+      - 8282
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth decypharr decypharr:8282
+      pangolin.public-resources.decypharr.name: decypharr
+      pangolin.public-resources.decypharr.mode: http
+      pangolin.public-resources.decypharr.full-domain: "decypharr.${DOMAIN:?}"
+      pangolin.public-resources.decypharr.auth.sso-enabled: true
+      pangolin.public-resources.decypharr.targets[0].hostname: decypharr
+      pangolin.public-resources.decypharr.targets[0].port: 8282
+      pangolin.public-resources.decypharr.targets[0].method: http
+
   radarr:
     image: ghcr.io/linuxserver/radarr:7.1.2@sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d
     cap_add:

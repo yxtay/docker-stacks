@@ -129,7 +129,7 @@ An autonomous AI agent and the services it relies on.
 - **hindsight** — Self-hosted memory service for the agent, with a control plane
   UI backed by an embedded PostgreSQL database; embeddings and reranking are
   served by the TEI sidecars
-- **hindsight-tei-embedding**, **hindsight-tei-reranker** — Text Embeddings
+- **tei-embeddings**, **tei-reranker** — Text Embeddings
   Inference sidecars serving Hindsight's `hs-embed-1` and `hs-rerank-1` models
 - **socket-proxy** — Dedicated Docker API proxy for the agent, which executes
   untrusted code

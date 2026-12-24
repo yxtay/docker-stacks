@@ -59,7 +59,7 @@ submitting changes.
   - Images must support `linux/arm64`. Prefer version tags if they are
     still maintained (release within 3 months compared to `latest` tag).
     Otherwise, use `latest` tag. Digests will be added by Renovate bot.
-    Exception: the `hindsight-tei-*` sidecars use the TEI CPU image, which is
+    Exception: the `tei-*` sidecars use the TEI CPU image, which is
     published for `linux/amd64` only.
 
 - Security hardening (apply to all services where possible):

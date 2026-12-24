@@ -61,14 +61,14 @@ services:
   hindsight:
     image: ghcr.io/vectorize-io/hindsight:1.4.1-slim@sha256:3a5bb2e759240270e4ee789cdefe452d0207a13be58cc14eaf93dbed3a58e679
     depends_on:
-      hindsight-tei-embedding:
+      tei-embeddings:
         condition: service_healthy
-      hindsight-tei-reranker:
+      tei-reranker:
         condition: service_healthy
     environment:
       HINDSIGHT_API_EMBEDDINGS_PROVIDER: tei
       HINDSIGHT_API_EMBEDDINGS_TEI_BATCH_SIZE: 8
-      HINDSIGHT_API_EMBEDDINGS_TEI_URL: http://hindsight-tei-embedding:8080
+      HINDSIGHT_API_EMBEDDINGS_TEI_URL: http://tei-embeddings:8080
       HINDSIGHT_API_KB_EMBEDDINGS_PROVIDER: text
       HINDSIGHT_API_LLM_API_KEY: ${LLM_API_KEY:?}
       HINDSIGHT_API_LLM_BASE_URL: ${LLM_BASE_URL:?}
@@ -82,7 +82,7 @@ services:
       HINDSIGHT_API_RERANKER_MAX_TOKENS_PER_CANDIDATE: 512
       HINDSIGHT_API_RERANKER_TEI_BATCH_SIZE: 8
       HINDSIGHT_API_RERANKER_TEI_HTTP_TIMEOUT: 300
-      HINDSIGHT_API_RERANKER_TEI_URL: http://hindsight-tei-reranker:8080
+      HINDSIGHT_API_RERANKER_TEI_URL: http://tei-reranker:8080
       HINDSIGHT_API_SESSION_DROP_SAVED_TURNS: true
       HINDSIGHT_API_SESSION_THOUGHTS: true
       HINDSIGHT_API_WORKER_ID: hindsight
@@ -120,7 +120,7 @@ services:
       pangolin.public-resources.hindsight.targets[0].port: 9999
       pangolin.public-resources.hindsight.targets[0].method: http
 
-  hindsight-tei-embedding:
+  tei-embeddings:
     image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
     command:
       - --model-id
@@ -141,7 +141,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/hindsight-tei-embedding:/data
+      - /apps/tei-embeddings:/data
     tmpfs:
       - /tmp:size=1g
     expose:
@@ -156,7 +156,7 @@ services:
           memory: 4g
           pids: 512
 
-  hindsight-tei-reranker:
+  tei-reranker:
     image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
     command:
       - --model-id
@@ -177,7 +177,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/hindsight-tei-reranker:/data
+      - /apps/tei-reranker:/data
     tmpfs:
       - /tmp:size=1g
     expose:

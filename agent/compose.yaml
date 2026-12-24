@@ -124,13 +124,13 @@ services:
     image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
     command:
       - --model-id
-      - hindsight-ai/hs-embed-1
+      - ${EMBEDDINGS_MODEL:-hindsight-ai/hs-embed-1}
       - --max-client-batch-size
       - "8"
       - --max-batch-tokens
       - "4096"
       - --max-concurrent-requests
-      - "8"
+      - "64"
     environment:
       PORT: "8080"
       RAYON_NUM_THREADS: "1"
@@ -159,13 +159,13 @@ services:
     image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
     command:
       - --model-id
-      - hindsight-ai/hs-rerank-1
+      - ${RERANKER_MODEL:-hindsight-ai/hs-rerank-1}
       - --max-client-batch-size
       - "8"
       - --max-batch-tokens
       - "4096"
       - --max-concurrent-requests
-      - "8"
+      - "64"
     environment:
       PORT: "8080"
       RAYON_NUM_THREADS: "2"

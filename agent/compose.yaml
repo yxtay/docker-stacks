@@ -124,13 +124,10 @@ services:
     command:
       - --model-id
       - ${EMBEDDINGS_MODEL:-hindsight-ai/hs-embed-1}
-      - --max-client-batch-size
-      - "8"
       - --max-batch-tokens
       - "4096"
     environment:
       PORT: "8080"
-      RAYON_NUM_THREADS: "1"
     cap_drop:
       - ALL
     security_opt:
@@ -157,13 +154,10 @@ services:
     command:
       - --model-id
       - ${RERANKER_MODEL:-hindsight-ai/hs-rerank-1}
-      - --max-client-batch-size
-      - "8"
       - --max-batch-tokens
       - "4096"
     environment:
       PORT: "8080"
-      RAYON_NUM_THREADS: "3"
     cap_drop:
       - ALL
     security_opt:

@@ -169,7 +169,7 @@ services:
       - "8"
     environment:
       PORT: "8080"
-      RAYON_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "2"
     cap_drop:
       - ALL
     security_opt:
@@ -187,7 +187,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: 1
+          cpus: 2
           memory: 4g
           pids: 512
 

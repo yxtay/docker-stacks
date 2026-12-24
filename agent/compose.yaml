@@ -125,7 +125,6 @@ services:
     command:
       - --model-id
       - hindsight-ai/hs-embed-1
-      - --auto-truncate
       - --max-client-batch-size
       - "8"
       - --max-batch-tokens
@@ -161,7 +160,6 @@ services:
     command:
       - --model-id
       - hindsight-ai/hs-rerank-1
-      - --auto-truncate
       - --max-client-batch-size
       - "8"
       - --max-batch-tokens

@@ -126,7 +126,7 @@ services:
       - --model-id
       - ${EMBEDDINGS_MODEL:-hindsight-ai/hs-embed-1}
       - --max-batch-tokens
-      - "4096"
+      - "2048"
     environment:
       PORT: "8080"
     cap_drop:
@@ -156,7 +156,7 @@ services:
       - --model-id
       - ${RERANKER_MODEL:-hindsight-ai/hs-rerank-1}
       - --max-batch-tokens
-      - "4096"
+      - "2048"
     environment:
       PORT: "8080"
     cap_drop:

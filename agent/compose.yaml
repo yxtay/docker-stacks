@@ -67,7 +67,7 @@ services:
         condition: service_healthy
     environment:
       HINDSIGHT_API_EMBEDDINGS_PROVIDER: tei
-      HINDSIGHT_API_EMBEDDINGS_TEI_BATCH_SIZE: 32
+      HINDSIGHT_API_EMBEDDINGS_TEI_BATCH_SIZE: 8
       HINDSIGHT_API_EMBEDDINGS_TEI_URL: http://hindsight-tei-embedding:8080
       HINDSIGHT_API_KB_EMBEDDINGS_PROVIDER: text
       HINDSIGHT_API_LLM_API_KEY: ${LLM_API_KEY:?}
@@ -79,7 +79,8 @@ services:
       HINDSIGHT_API_RECALL_PREFER_OBSERVATIONS: true
       HINDSIGHT_API_REFLECT_LLM_REASONING_EFFORT: high
       HINDSIGHT_API_RERANKER_PROVIDER: tei
-      HINDSIGHT_API_RERANKER_TEI_BATCH_SIZE: 128
+      HINDSIGHT_API_RERANKER_MAX_TOKENS_PER_CANDIDATE: 400
+      HINDSIGHT_API_RERANKER_TEI_BATCH_SIZE: 8
       HINDSIGHT_API_RERANKER_TEI_HTTP_TIMEOUT: 300
       HINDSIGHT_API_RERANKER_TEI_URL: http://hindsight-tei-reranker:8080
       HINDSIGHT_API_SESSION_DROP_SAVED_TURNS: true
@@ -126,9 +127,9 @@ services:
       - hindsight-ai/hs-embed-1
       - --auto-truncate
       - --max-client-batch-size
-      - "32"
+      - "8"
       - --max-batch-tokens
-      - "16384"
+      - "4096"
       - --max-concurrent-requests
       - "8"
     environment:
@@ -162,9 +163,9 @@ services:
       - hindsight-ai/hs-rerank-1
       - --auto-truncate
       - --max-client-batch-size
-      - "128"
+      - "8"
       - --max-batch-tokens
-      - "32768"
+      - "4096"
       - --max-concurrent-requests
       - "8"
     environment:

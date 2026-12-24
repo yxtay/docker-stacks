@@ -175,7 +175,7 @@ Debrid media automation.
 - **postgres** — PostgreSQL database
 - **redis** — Valkey job queue and cache
 
-### Media Stack (`media/`)
+### Usenet Stack (`usenet/`)
 
 Usenet streaming.
 

@@ -59,9 +59,16 @@ services:
       pangolin.public-resources.hermes.rules[0].value: /api/ws
 
   hindsight:
-    image: ghcr.io/vectorize-io/hindsight:1.4.1@sha256:d0d945aebef83315ed7e6347a2472849b28fb0107987dc80eef6d35dc74d3c8a
+    image: ghcr.io/vectorize-io/hindsight:1.4.1-slim@sha256:3a5bb2e759240270e4ee789cdefe452d0207a13be58cc14eaf93dbed3a58e679
+    depends_on:
+      hindsight-tei-embedding:
+        condition: service_healthy
+      hindsight-tei-reranker:
+        condition: service_healthy
     environment:
-      HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL: hindsight-ai/hs-embed-1
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: tei
+      HINDSIGHT_API_EMBEDDINGS_TEI_BATCH_SIZE: 32
+      HINDSIGHT_API_EMBEDDINGS_TEI_URL: http://hindsight-tei-embedding:8080
       HINDSIGHT_API_KB_EMBEDDINGS_PROVIDER: text
       HINDSIGHT_API_LLM_API_KEY: ${LLM_API_KEY:?}
       HINDSIGHT_API_LLM_BASE_URL: ${LLM_BASE_URL:?}
@@ -71,6 +78,10 @@ services:
       HINDSIGHT_API_OPERATION_RETENTION_DAYS: 7
       HINDSIGHT_API_RECALL_PREFER_OBSERVATIONS: true
       HINDSIGHT_API_REFLECT_LLM_REASONING_EFFORT: high
+      HINDSIGHT_API_RERANKER_PROVIDER: tei
+      HINDSIGHT_API_RERANKER_TEI_BATCH_SIZE: 128
+      HINDSIGHT_API_RERANKER_TEI_HTTP_TIMEOUT: 300
+      HINDSIGHT_API_RERANKER_TEI_URL: http://hindsight-tei-reranker:8080
       HINDSIGHT_API_SESSION_DROP_SAVED_TURNS: true
       HINDSIGHT_API_SESSION_THOUGHTS: true
       HINDSIGHT_API_WORKER_ID: hindsight
@@ -93,8 +104,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: 2
-          memory: 8g
+          cpus: 1
+          memory: 3g
           pids: 512
     stop_grace_period: 75s
     labels:
@@ -107,6 +118,78 @@ services:
       pangolin.public-resources.hindsight.targets[0].hostname: hindsight
       pangolin.public-resources.hindsight.targets[0].port: 9999
       pangolin.public-resources.hindsight.targets[0].method: http
+
+  hindsight-tei-embedding:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
+    command:
+      - --model-id
+      - hindsight-ai/hs-embed-1
+      - --auto-truncate
+      - --max-client-batch-size
+      - "32"
+      - --max-batch-tokens
+      - "16384"
+      - --max-concurrent-requests
+      - "8"
+    environment:
+      PORT: "8080"
+      RAYON_NUM_THREADS: "1"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/hindsight-tei-embedding:/data
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 8080
+    healthcheck:
+      test: [CMD, curl, -fsSL, "http://localhost:8080/health"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 1g
+          pids: 512
+
+  hindsight-tei-reranker:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.3
+    command:
+      - --model-id
+      - hindsight-ai/hs-rerank-1
+      - --auto-truncate
+      - --max-client-batch-size
+      - "128"
+      - --max-batch-tokens
+      - "32768"
+      - --max-concurrent-requests
+      - "8"
+    environment:
+      PORT: "8080"
+      RAYON_NUM_THREADS: "2"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/hindsight-tei-reranker:/data
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 8080
+    healthcheck:
+      test: [CMD, curl, -fsSL, "http://localhost:8080/health"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 2
+          memory: 2g
+          pids: 512
 
   socket-proxy:
     image: ghcr.io/linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd

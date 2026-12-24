@@ -9,6 +9,7 @@ services:
       PATH: /opt/data/home/.local/bin:/opt/data/bin:/opt/hermes/.venv/bin:/opt/hermes/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       OBSIDIAN_VAULT_PATH: /opt/data/wiki
       WIKI_PATH: /opt/data/wiki
+      UV_CACHE_DIR: /opt/data/cache/uv
     env_file:
       - .env
     cap_add:

@@ -140,7 +140,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/tei:/data
+      - /apps/tei/cache:/data
     tmpfs:
       - /tmp:size=1g
     expose:
@@ -175,7 +175,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/tei:/data
+      - /apps/tei/cache:/data
     tmpfs:
       - /tmp:size=1g
     expose:

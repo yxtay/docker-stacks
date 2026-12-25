@@ -149,7 +149,8 @@ An autonomous AI agent and the services it relies on.
 Home automation. Most services here need host networking for device discovery
 or to reach a broker on the host.
 
-- **homeassistant** — Home automation platform
+- **homeassistant** — Home automation platform; bypasses the LinuxServer
+  init and runs Python directly so the root filesystem can be read-only
 - **mosquitto** — MQTT broker with password authentication
 - **music-assistant** — Music server with player and provider integrations,
   optionally mounting network shares
@@ -185,7 +186,9 @@ Usenet streaming.
 
 - **streamnzb** — Single place to configure Usenet providers, indexers and
   ranking rules; streams releases on demand and serves both a Stremio addon
-  and a Newznab API for the \*arr apps
+  and a Newznab API for the \*arr apps. Its embedded `ffprobe` is cached at
+  `/apps/streamnzb/ffprobe`; the host file must exist before starting the
+  stack
 - **aiostreams** — Stremio addon aggregator: merges addon, debrid and Usenet
   sources into one filtered, sorted stream list
 

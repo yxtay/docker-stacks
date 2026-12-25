@@ -226,9 +226,15 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # no read_only: Camoufox browser hangs on launch with a read-only rootfs
+    read_only: true
     volumes:
       - /apps/camofox:/root/.camofox
+    # runtime state dirs under HOME and addons downloaded on launch
+    tmpfs:
+      - /tmp:size=1g
+      - /root/.camoufox:size=1g
+      - /root/camoufox:size=1g
+      - /root/.cache/camoufox/addons:size=1g
     expose:
       - 6080
       - 9377

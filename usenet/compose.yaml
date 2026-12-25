@@ -8,8 +8,10 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # no read_only: streamnzb writes its embedded ffprobe to /app/ffprobe
+    read_only: true
     volumes:
+      # embedded ffprobe is written here on startup
+      - /apps/streamnzb/ffprobe:/app/ffprobe
       - /apps/streamnzb:/app/data
     tmpfs:
       - /tmp:size=1g

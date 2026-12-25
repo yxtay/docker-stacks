@@ -10,11 +10,13 @@ services:
         crowdsecurity/linux
         crowdsecurity/traefik
       DOCKER_HOST: tcp://socket-proxy:2375
+      # cscli hub upgrade writes through /staging symlinks
+      NO_HUB_UPGRADE: true
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # no read_only: cscli hub upgrade writes through /staging symlinks
+    read_only: true
     uts: host
     volumes:
       - /apps/crowdsec/config:/etc/crowdsec

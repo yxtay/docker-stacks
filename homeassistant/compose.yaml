@@ -15,7 +15,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # read_only cannot be enabled: LinuxServer init renames python3.14.bak and runs usermod
+    # no read_only: LinuxServer init renames python3.14.bak and runs usermod
     # devices:
     #   - /dev/ttyUSB0:/dev/ttyUSB0
     #   - /dev/ttyACM0:/dev/ttyACM0

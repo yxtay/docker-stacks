@@ -226,7 +226,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # read_only cannot be enabled: Camoufox browser hangs on launch with a read-only rootfs
+    # no read_only: Camoufox browser hangs on launch with a read-only rootfs
     volumes:
       - /apps/camofox:/root/.camofox
     expose:
@@ -346,13 +346,15 @@ services:
   lightpanda:
     image: lightpanda/browser:1.0.9@sha256:fcb78f955450b80cf8cdf4fbf8687bfebd8fcc4ace6b887805b1fdd0502e1b3d
     command: [lightpanda, serve, --host, 0.0.0.0, --advertise-host, lightpanda]
+    environment:
+      XDG_DATA_HOME: /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     read_only: true
     tmpfs:
-      - /home/lightpanda:mode=1777,size=1g
+      - /tmp:size=1g
     expose:
       - 9222
     healthcheck:

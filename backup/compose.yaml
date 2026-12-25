@@ -28,7 +28,6 @@ services:
       - /backups/restic:/backup
       - /apps/resticprofile/cache:/var/cache/restic
     tmpfs:
-      - /run:exec,size=1g
       - /tmp:size=1g
       - /etc/crontabs:size=1g
     healthcheck:

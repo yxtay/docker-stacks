@@ -99,7 +99,6 @@ services:
       - /mnt/torrent:/mnt/torrent
       - /mnt/remote:/mnt/remote:rshared
     tmpfs:
-      - /run:exec,size=1g
       - /tmp:size=1g
     expose:
       - 8282

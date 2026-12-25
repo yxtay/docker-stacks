@@ -13,6 +13,8 @@ profiles:
     initialize: true
     cache-dir: /var/cache/restic
     cleanup-cache: true
+    # clear stale repository locks (older than restic-stale-lock-age)
+    force-inactive-lock: true
 
     backup:
       send-after-fail: &send-after-fail

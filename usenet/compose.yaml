@@ -8,7 +8,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    read_only: true
+    # read_only cannot be enabled: streamnzb writes its embedded ffprobe to /app/ffprobe
     volumes:
       - /apps/streamnzb:/app/data
     tmpfs:

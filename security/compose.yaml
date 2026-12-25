@@ -14,6 +14,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    # read_only cannot be enabled: cscli hub upgrade writes through /staging symlinks
     uts: host
     volumes:
       - /apps/crowdsec/config:/etc/crowdsec

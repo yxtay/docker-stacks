@@ -5,7 +5,10 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     shm_size: 1gb
+    tmpfs:
+      - /tmp:size=1g
     expose:
       - 8191
     networks:
@@ -69,9 +72,13 @@ services:
 
   decypharr:
     image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
+    # Bypass entrypoint: adduser writes /etc with read_only, and id -un fails for uid 911
+    entrypoint: [/usr/bin/decypharr]
+    command: [--config, /app]
+    user: 911:911
     environment:
-      PUID: 911
-      PGID: 911
+      HOME: /app
+      USER: appuser
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -83,6 +90,7 @@ services:
       - ALL
     security_opt:
       - apparmor:unconfined
+    read_only: true
     devices:
       - /dev/fuse:/dev/fuse:rwm
     volumes:
@@ -90,6 +98,9 @@ services:
       - /apps/decypharr/cache:/cache
       - /mnt/torrent:/mnt/torrent
       - /mnt/remote:/mnt/remote:rshared
+    tmpfs:
+      - /run:exec,size=1g
+      - /tmp:size=1g
     expose:
       - 8282
     restart: unless-stopped
@@ -205,8 +216,11 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     volumes:
       - /apps/profilarr:/config
+    tmpfs:
+      - /tmp:size=1g
     expose:
       - 6868
     healthcheck:

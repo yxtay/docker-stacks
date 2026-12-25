@@ -74,10 +74,20 @@ submitting changes.
     - FUSE mounts: `CHOWN, DAC_OVERRIDE, SYS_ADMIN` with
       `security_opt: [apparmor:unconfined]` and
       `devices: [/dev/fuse:/dev/fuse:rwm]`
-  - Add `read_only: true` with `tmpfs: [/run:exec:size=1g]`. Size every
-    tmpfs mount to `size=1g`; unsized mounts default to 50% of host
-    RAM. Only add `/tmp` to tmpfs if the service actually writes temp
-    files (test first). Mount writable paths as volumes.
+  - Add `read_only: true`. Size every tmpfs mount to `size=1g` (unsized
+    mounts default to 50% of host RAM); mount persistent writable paths
+    as volumes.
+  - Prefer `/tmp:size=1g` for scratch and cache writes. Add
+    `/run:exec,size=1g` only when the app writes runtime sockets/pids
+    there; verify by testing without it. Only add `/tmp` if the service
+    actually writes there.
+  - Before adding a non-`/tmp` tmpfs path, try an env override to `/tmp`
+    and verify it in a disposable `docker run --read-only` replica. Use
+    standard XDG names: `XDG_DATA_HOME=/tmp` for `~/.local/share` writes
+    (lightpanda `iid`), `XDG_CACHE_HOME=/tmp` for `~/.cache` writes
+    (chrome fontconfig). `XDG_CACHE_DIR` is not standard and is ignored.
+    Hardcoded paths (e.g. resticprofile `/etc/crontabs`, postgres
+    `/etc/postgresql`, nginx `/var/cache/nginx`) still need tmpfs.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.

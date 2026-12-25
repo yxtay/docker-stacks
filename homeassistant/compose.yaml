@@ -1,16 +1,9 @@
 services:
   homeassistant:
     image: lscr.io/linuxserver/homeassistant:2026.12.3@sha256:7d0ba607727132abef9c2c8b5292885d9a1c0b382d6543aff0b019e00d26d9f4
-    # Bypass LinuxServer init: it renames python3.14.bak and runs usermod with read_only rootfs
-    entrypoint: [/usr/local/bin/python3.14]
-    command: [-m, homeassistant, -c, /config]
-    user: "${PUID:-1000}:${PGID:-1000}"
     environment:
-      HOME: /config
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
-      PYTHONPATH: /usr/local/lib/python3.14.bak:/usr/local/lib/python3.14.bak/lib-dynload:/usr/local/lib/python3.14.bak/site-packages
-      PYTHONDONTWRITEBYTECODE: "1"
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -22,15 +15,13 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    read_only: true
+    # no read_only: LinuxServer init renames python3.14.bak and runs usermod
     # devices:
     #   - /dev/ttyUSB0:/dev/ttyUSB0
     #   - /dev/ttyACM0:/dev/ttyACM0
     volumes:
       - /apps/homeassistant:/config
       - /run/dbus:/run/dbus:ro
-    tmpfs:
-      - /tmp:size=1g
     network_mode: host
     healthcheck:
       test: [CMD, curl, -fsSL, "http://localhost:8123"]

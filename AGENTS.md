@@ -92,12 +92,8 @@ submitting changes.
     on the service naming the concrete blocker, e.g.
     `# no read_only: <reason>`.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
-    `read_only: true` when the image init runs (container runs as UID
-    911). Images handle ownership of volumes mounted to `/config`
-    automatically. If init cannot run read-only (e.g. homeassistant
-    renames `python3.14.bak` and runs `usermod`), bypass the entrypoint
-    and set `user` to match the host volume owner, plus the env/path
-    overrides the app needs.
+    `read_only: true` (container runs as UID 911). Images handle
+    ownership of volumes mounted to `/config` automatically.
   - Where an app writes a file under a read-only rootfs, bind-mount a
     pre-created host file over it (e.g.
     `/apps/streamnzb/ffprobe:/app/ffprobe`); a missing bind source is

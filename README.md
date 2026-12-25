@@ -120,7 +120,9 @@ Intrusion prevention and web application firewall.
 CrowdSec reads proxy container logs, syslog, auth and kernel logs, with
 acquisition configs kept alongside the stack. The AppSec engine inspects
 requests inline, and the public proxy enforces decisions through a bouncer
-plugin.
+plugin. Hub data files in `/apps/crowdsec/data` must be real files, not
+`/staging` symlinks, so startup hub upgrades can update them under a
+read-only root filesystem.
 
 ### Agent Stack (`agent/`)
 
@@ -149,8 +151,7 @@ An autonomous AI agent and the services it relies on.
 Home automation. Most services here need host networking for device discovery
 or to reach a broker on the host.
 
-- **homeassistant** — Home automation platform; bypasses the LinuxServer
-  init and runs Python directly so the root filesystem can be read-only
+- **homeassistant** — Home automation platform
 - **mosquitto** — MQTT broker with password authentication
 - **music-assistant** — Music server with player and provider integrations,
   optionally mounting network shares

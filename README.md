@@ -120,7 +120,9 @@ Intrusion prevention and web application firewall.
 CrowdSec reads proxy container logs, syslog, auth and kernel logs, with
 acquisition configs kept alongside the stack. The AppSec engine inspects
 requests inline, and the public proxy enforces decisions through a bouncer
-plugin.
+plugin. Hub data files in `/apps/crowdsec/data` must be real files, not
+`/staging` symlinks, so startup hub upgrades can update them under a
+read-only root filesystem.
 
 ### Agent Stack (`agent/`)
 
@@ -185,7 +187,9 @@ Usenet streaming.
 
 - **streamnzb** — Single place to configure Usenet providers, indexers and
   ranking rules; streams releases on demand and serves both a Stremio addon
-  and a Newznab API for the \*arr apps
+  and a Newznab API for the \*arr apps. Its embedded `ffprobe` is cached at
+  `/apps/streamnzb/ffprobe`; the host file must exist before starting the
+  stack
 - **aiostreams** — Stremio addon aggregator: merges addon, debrid and Usenet
   sources into one filtered, sorted stream list
 

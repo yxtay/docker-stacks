@@ -94,6 +94,10 @@ submitting changes.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.
+  - Where an app writes a file under a read-only rootfs, bind-mount a
+    pre-created host file over it (e.g.
+    `/apps/streamnzb/ffprobe:/app/ffprobe`); a missing bind source is
+    created as a directory by Compose.
   - Add resource limits to every service:
 
     ```yaml

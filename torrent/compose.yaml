@@ -5,7 +5,10 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     shm_size: 1gb
+    tmpfs:
+      - /tmp:size=1g
     expose:
       - 8191
     networks:
@@ -83,6 +86,7 @@ services:
       - ALL
     security_opt:
       - apparmor:unconfined
+    # read_only cannot be enabled: creates the PUID/PGID user in /etc and /home
     devices:
       - /dev/fuse:/dev/fuse:rwm
     volumes:
@@ -205,8 +209,11 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     volumes:
       - /apps/profilarr:/config
+    tmpfs:
+      - /tmp:size=1g
     expose:
       - 6868
     healthcheck:

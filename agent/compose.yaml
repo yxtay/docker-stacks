@@ -226,6 +226,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    # read_only cannot be enabled: Camoufox browser hangs on launch with a read-only rootfs
     volumes:
       - /apps/camofox:/root/.camofox
     expose:
@@ -314,9 +315,12 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     volumes:
       - /apps/searxng:/etc/searxng
       - /apps/searxng/cache:/var/cache/searxng
+    tmpfs:
+      - /tmp:size=1g
     expose:
       - 8080
     healthcheck:
@@ -371,10 +375,13 @@ services:
       - --ignore-certificate-errors
       - --disable-http2
       - --disable-blink-features=AutomationControlled
+    environment:
+      XDG_CACHE_HOME: /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     shm_size: 4g
     tmpfs:
       - /tmp:size=1g

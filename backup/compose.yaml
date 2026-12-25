@@ -3,7 +3,7 @@ services:
     image: creativeprojects/resticprofile:0.35.0@sha256:682ae9765697317e40553ac92c3097160ff4bfa07b77db783a18490223e41722
     entrypoint: [sh]
     command: >-
-      -c "resticprofile schedule --all && exec crond -f -L /dev/stdout"
+      -c "mkdir -p /etc/crontabs && touch /etc/crontabs/root && resticprofile schedule --all && exec crond -f -L /dev/stdout"
     environment:
       TZ: ${TZ:-}
       RESTIC_PASSWORD: ${RESTIC_PASSWORD:?}
@@ -19,6 +19,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    read_only: true
     uts: host
     volumes:
       - ./config:/resticprofile:ro
@@ -26,6 +27,10 @@ services:
       - /apps:/apps:ro
       - /backups/restic:/backup
       - /apps/resticprofile/cache:/var/cache/restic
+    tmpfs:
+      - /run:exec,size=1g
+      - /tmp:size=1g
+      - /etc/crontabs:size=1g
     healthcheck:
       test: [CMD, resticprofile, snapshots]
     restart: unless-stopped

@@ -85,9 +85,9 @@ submitting changes.
     and verify it in a disposable `docker run --read-only` replica. Use
     standard XDG names: `XDG_DATA_HOME=/tmp` for `~/.local/share` writes
     (lightpanda `iid`), `XDG_CACHE_HOME=/tmp` for `~/.cache` writes
-    (chrome fontconfig). `XDG_CACHE_DIR` is not standard and is ignored.
-    Hardcoded paths (e.g. resticprofile `/etc/crontabs`, postgres
-    `/etc/postgresql`, nginx `/var/cache/nginx`) still need tmpfs.
+    (chrome fontconfig). Hardcoded paths (e.g. resticprofile
+    `/etc/crontabs`, postgres `/etc/postgresql`, nginx
+    `/var/cache/nginx`) still need tmpfs.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.

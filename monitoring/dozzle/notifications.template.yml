@@ -31,26 +31,26 @@ subscriptions:
     dispatcherId: 1
     logExpression: ""
     containerExpression: "true"
-    eventExpression: attributes["health_status"] in ["unhealthy"]
+    eventExpression: name == "health_status" && attributes["healthStatus"] == "unhealthy"
     cooldown: 300
   - id: 5
     name: Error
     enabled: true
     dispatcherId: 2
     logExpression: >-
-      level in ["error"] &&
-      message matches "(?i)(auth(e|o)|cred|login|memory|timed|unavail)"
+      level in ["error","fatal"] &&
+      message matches "(?i)(failed to authenticate|authentication failed|invalid (credentials?|password|token)|unauthori[sz]ed|permission denied|timed out|connection refused|out of memory|cannot allocate memory|no such host|is unavailable|service unavailable)"
     containerExpression: "true"
+    cooldown: 1800
   - id: 6
     name: Warning
     enabled: true
     dispatcherId: 1
     logExpression: >-
-      level in ["warn","error"] && (
-        message matches "(?i)(den(i|y)|expire|fatal|forbid|identity|kill)" ||
-        message matches "(?i)(password|permit|refuse|signature|unauth|unknown|verif(i|y))"
-      )
+      level in ["warn","error","fatal"] &&
+      message matches "(?i)(failed to authenticate|authentication failed|unauthori[sz]ed|403[. ]?forbidden|permission denied|timed out|connection refused|out of memory|no such host|is unavailable|service unavailable)"
     containerExpression: "true"
+    cooldown: 1800
 dispatchers:
   - id: 1
     name: ntfy.sh
@@ -59,6 +59,7 @@ dispatchers:
     template: |-
       host: {{ "{{ .Container.HostName }}" }}
       container: {{ "{{ .Container.Name }}" }}
+      alert: {{ "{{ .Subscription.Name }}" }}
 
       {{ "{{ .Detail }}" }}
   - id: 2
@@ -68,6 +69,7 @@ dispatchers:
     template: |-
       host: {{ "{{ .Container.HostName }}" }}
       container: {{ "{{ .Container.Name }}" }}
+      alert: {{ "{{ .Subscription.Name }}" }}
 
       {{ "{{ .Detail }}" }}
     headers:

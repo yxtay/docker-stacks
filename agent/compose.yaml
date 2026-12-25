@@ -226,7 +226,7 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # read_only cannot be enabled: Camoufox browser hangs on launch with a read-only rootfs
+    # no read_only: Camoufox browser hangs on launch with a read-only rootfs
     volumes:
       - /apps/camofox:/root/.camofox
     expose:

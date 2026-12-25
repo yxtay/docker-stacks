@@ -90,7 +90,7 @@ submitting changes.
     `/var/cache/nginx`) still need tmpfs.
   - Where `read_only: true` cannot be enabled, leave an inline comment
     on the service naming the concrete blocker, e.g.
-    `# read_only cannot be enabled: <reason>`.
+    `# no read_only: <reason>`.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.

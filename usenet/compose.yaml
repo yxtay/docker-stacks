@@ -10,9 +10,9 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
+      - /apps/streamnzb:/app/data
       # embedded ffprobe is written here on startup
       - /apps/streamnzb/ffprobe:/app/ffprobe
-      - /apps/streamnzb:/app/data
     tmpfs:
       - /tmp:size=1g
     expose:

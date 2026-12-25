@@ -67,8 +67,9 @@ Container and host monitoring.
 Encrypted backups of application data using restic, orchestrated by
 resticprofile. Snapshots go to a local repository and are copied to remote
 storage through rclone. Retention keeps a ladder of daily, weekly and monthly
-snapshots, with prune. Failures are pushed to a notification topic. The stack
-also provides one-way sync of application data for local redundancy.
+snapshots, with prune. Stale repository locks are cleared automatically.
+Failures are pushed to a notification topic. The stack also provides
+one-way sync of application data for local redundancy.
 
 - **resticprofile** — Scheduled backup, retention, copy and verification
 - **rsync** — Archive copy preserving hardlinks, ACLs and xattrs

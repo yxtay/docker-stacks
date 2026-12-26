@@ -12,7 +12,6 @@ receivers:
 
   host_metrics:
     root_path: /hostfs
-    collection_interval: 30s
     scrapers:
       cpu: {}
       disk: {}
@@ -24,8 +23,6 @@ receivers:
 
   docker_stats:
     endpoint: tcp://socket-proxy:2375
-    collection_interval: 30s
-    timeout: 10s
 
 processors:
   memory_limiter:

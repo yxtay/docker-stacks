@@ -110,7 +110,7 @@ services:
       pangolin.public-resources.music-assistant.targets[0].method: http
 
   tesserae:
-    image: ghcr.io/dmellok/tesserae:0.579.0@sha256:c663b3a4aae193eae2c70cec81da3f0229d3489d3e5480832651a5d837d03c38
+    image: ghcr.io/dmellok/tesserae:0.580.0@sha256:35bcf01b644986f69dd82fc7b45ee851ef3135a2842f6f3c832bc16fde7aba43
     environment:
       TZ: ${TZ:-UTC}
       TESSERAE_IN_DOCKER: 1

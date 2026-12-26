@@ -30,7 +30,7 @@ receivers:
 processors:
   memory_limiter:
     check_interval: 1s
-    limit_mib: 256
+    limit_mib: 1024
     spike_limit_mib: 64
 
 exporters:

@@ -1,6 +1,7 @@
 # OpenTelemetry Collector gateway for the monitoring stack.
-# Emits host and Docker container metrics to VictoriaMetrics over OTLP/HTTP.
-# The container is memory-limited (512m) and the limiter below stays under it.
+# Rendered by gomplate from config.template.yaml; scrape targets marked below
+# depend on OTEL_SCRAPE_PROFILE. Emits host, Docker container and Prometheus
+# metrics to VictoriaMetrics over OTLP/HTTP.
 
 receivers:
   otlp:
@@ -36,6 +37,39 @@ receivers:
           static_configs:
             - targets:
                 - victoriametrics:8428
+        - job_name: crowdsec
+          static_configs:
+            - targets:
+                - crowdsec:6060
+        # {{ if eq .Env.OTEL_SCRAPE_PROFILE "homelab" }}
+        - job_name: tei-embeddings
+          static_configs:
+            - targets:
+                - tei-embeddings:8080
+        - job_name: tei-reranker
+          static_configs:
+            - targets:
+                - tei-reranker:8080
+        - job_name: hindsight
+          static_configs:
+            - targets:
+                - hindsight:8888
+        - job_name: fastcrw
+          static_configs:
+            - targets:
+                - fastcrw:3000
+        # {{ else if eq .Env.OTEL_SCRAPE_PROFILE "vps" }}
+        - job_name: gerbil
+          static_configs:
+            - targets:
+                - gerbil:3004
+        - job_name: trawl
+          static_configs:
+            - targets:
+                - trawl:8191
+                # {{ else }}
+                # {{ fail (printf "unknown OTEL_SCRAPE_PROFILE %q" .Env.OTEL_SCRAPE_PROFILE) }}
+                # {{ end }}
 
 processors:
   memory_limiter:

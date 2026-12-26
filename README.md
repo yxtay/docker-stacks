@@ -57,7 +57,7 @@ Core infrastructure and shared utilities.
 
 Container and host monitoring.
 
-- **gomplate** — One-shot job rendering notification config
+- **gomplate** — One-shot job rendering dozzle and OpenTelemetry Collector configs
 - **dozzle** — Real-time container log viewer with container actions
 - **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)

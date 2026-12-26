@@ -20,9 +20,22 @@ receivers:
       memory: {}
       network: {}
       paging: {}
+      processes: {}
 
   docker_stats:
     endpoint: tcp://socket-proxy:2375
+
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: otel-collector
+          static_configs:
+            - targets:
+                - localhost:8888
+        - job_name: victoriametrics
+          static_configs:
+            - targets:
+                - victoriametrics:8428
 
 processors:
   memory_limiter:
@@ -51,6 +64,7 @@ service:
         - otlp
         - host_metrics
         - docker_stats
+        - prometheus
       processors:
         - memory_limiter
       exporters:

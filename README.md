@@ -62,7 +62,7 @@ Container and host monitoring.
 - **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)
 - **otel-collector** — OpenTelemetry Collector gateway exposing OTLP and scraping
-  host and Docker container metrics
+  host, Docker container, and Prometheus metrics
 - **victoriametrics** — Metrics store with 31-day default retention and built-in
   vmui UI
 

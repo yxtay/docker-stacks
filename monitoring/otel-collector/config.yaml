@@ -36,6 +36,10 @@ receivers:
           static_configs:
             - targets:
                 - victoriametrics:8428
+        - job_name: crowdsec
+          static_configs:
+            - targets:
+                - crowdsec:6060
 
 processors:
   memory_limiter:

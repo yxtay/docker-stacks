@@ -1,0 +1,60 @@
+# OpenTelemetry Collector gateway for the monitoring stack.
+# Emits host and Docker container metrics to VictoriaMetrics over OTLP/HTTP.
+# The container is memory-limited (512m) and the limiter below stays under it.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  host_metrics:
+    root_path: /hostfs
+    collection_interval: 30s
+    scrapers:
+      cpu: {}
+      disk: {}
+      filesystem: {}
+      load: {}
+      memory: {}
+      network: {}
+      paging: {}
+
+  docker_stats:
+    endpoint: tcp://socket-proxy:2375
+    collection_interval: 30s
+    timeout: 10s
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+    spike_limit_mib: 64
+
+exporters:
+  otlp_http/victoriametrics:
+    metrics_endpoint: http://victoriametrics:8428/opentelemetry/v1/metrics
+    sending_queue:
+      enabled: true
+      batch:
+        enabled: true
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions:
+    - health_check
+  pipelines:
+    metrics:
+      receivers:
+        - otlp
+        - host_metrics
+        - docker_stats
+      processors:
+        - memory_limiter
+      exporters:
+        - otlp_http/victoriametrics

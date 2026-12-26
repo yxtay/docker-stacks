@@ -61,6 +61,9 @@ Container and host monitoring.
 - **dozzle** — Real-time container log viewer with container actions
 - **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)
+- **otel-collector** — OpenTelemetry Collector gateway exposing OTLP and scraping
+  host and Docker container metrics
+- **victoriametrics** — Metrics store with 14-day retention and built-in vmui UI
 
 ### Backup Stack (`backup/`)
 

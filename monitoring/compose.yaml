@@ -106,6 +106,65 @@ services:
           memory: 4g
           pids: 512
 
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0
+    depends_on:
+      victoriametrics:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - ./otel-collector:/etc/otelcol-contrib:ro
+      - /:/hostfs:ro
+    expose:
+      - 4317
+      - 4318
+      - 13133
+    networks:
+      - default
+      - socket-proxy
+    healthcheck:
+      # scratch image has no shell or curl; validate checks the config, live probe is the health_check extension
+      test: [CMD, /otelcol-contrib, validate, --config=/etc/otelcol-contrib/config.yaml]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 512m
+          pids: 512
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.159.0
+    command:
+      - -storageDataPath=/data
+      - -retentionPeriod=14d
+      - -maxIngestionRate=1000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/victoriametrics:/data
+    expose:
+      - 8428
+    healthcheck:
+      test: [CMD, /victoria-metrics-prod, -healthcheck]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 1g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth victoriametrics victoriametrics:8428
+
 networks:
   default:
     name: proxy

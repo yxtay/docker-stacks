@@ -134,7 +134,7 @@ services:
       resources:
         limits:
           cpus: 1
-          memory: 512m
+          memory: 4g
           pids: 512
 
   victoriametrics:
@@ -159,7 +159,7 @@ services:
       resources:
         limits:
           cpus: 1
-          memory: 1g
+          memory: 4g
           pids: 512
     labels:
       caddy: "*.{$$DOMAIN}"

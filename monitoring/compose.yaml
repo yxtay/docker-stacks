@@ -2,18 +2,22 @@ services:
   gomplate:
     image: ghcr.io/hairyhenderson/gomplate:latest@sha256:2793b424897baea7729dcc0a9ed4ed1598c2b9b4fb9bc6a4d274ae07a1448b74
     command:
-      - --file=/input/notifications.template.yml
+      - --file=/input/dozzle/notifications.template.yml
       - --out=/output/notifications.yml
+      - --file=/input/otel-collector/config.template.yaml
+      - --out=/otel/config.yaml
     environment:
       NTFY_TOPIC_PREFIX: ${NTFY_TOPIC_PREFIX:?}
+      OTEL_SCRAPE_PROFILE: ${OTEL_SCRAPE_PROFILE:?}
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - ./dozzle:/input:ro
+      - ./:/input:ro
       - /apps/dozzle:/output
+      - /apps/otel-collector:/otel
     deploy:
       resources:
         limits:
@@ -109,6 +113,8 @@ services:
   otel-collector:
     image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0
     depends_on:
+      gomplate:
+        condition: service_completed_successfully
       victoriametrics:
         condition: service_healthy
     cap_drop:
@@ -117,7 +123,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - ./otel-collector:/etc/otelcol-contrib:ro
+      - /apps/otel-collector:/etc/otelcol-contrib:ro
       - /:/hostfs:ro
     expose:
       - 4317

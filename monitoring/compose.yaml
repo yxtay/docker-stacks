@@ -141,8 +141,6 @@ services:
     image: victoriametrics/victoria-metrics:v1.159.0
     command:
       - -storageDataPath=/data
-      - -retentionPeriod=14d
-      - -maxIngestionRate=1000
     cap_drop:
       - ALL
     security_opt:

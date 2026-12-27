@@ -220,6 +220,8 @@ services:
       ENABLE_VNC: 1
       VNC_BIND: 0.0.0.0
       VNC_PASSWORD: ${CAMOFOX_VNC_PASSWORD:-}
+      # image default /opt/camoufox-cache is read-only under read_only: true
+      XDG_CACHE_HOME: /tmp
       # Image CMD defaults to a 128 MB V8 heap, which aborts on restore of a
       # large persisted storage-state. 4096 stays below the 8g cgroup limit.
       MAX_OLD_SPACE_SIZE: 4096
@@ -229,13 +231,11 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/camofox:/root/.camofox
-    # runtime state dirs under HOME and addons downloaded on launch
+      - /apps/camofox:/home/camofox/.camofox
+    # 1.20 runs as uid 1000 with HOME=/home/camofox; tmpfs HOME holds its runtime dirs
     tmpfs:
       - /tmp:size=1g
-      - /root/.camoufox:size=1g
-      - /root/camoufox:size=1g
-      - /root/.cache/camoufox/addons:size=1g
+      - /home/camofox:size=1g
     expose:
       - 6080
       - 9377

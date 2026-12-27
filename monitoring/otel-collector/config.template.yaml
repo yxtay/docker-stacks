@@ -30,6 +30,13 @@ receivers:
     config:
       scrape_configs:
         - job_name: otel-collector
+          # target_info would override the receiver's resource attrs with the
+          # collector's own service.name=otelcol-contrib and a per-restart
+          # random service.instance.id; drop it so job/instance stay stable
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: target_info
+              action: drop
           static_configs:
             - targets:
                 - localhost:8888

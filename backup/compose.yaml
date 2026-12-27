@@ -1,6 +1,6 @@
 services:
   resticprofile:
-    image: creativeprojects/resticprofile:0.35.0@sha256:682ae9765697317e40553ac92c3097160ff4bfa07b77db783a18490223e41722
+    image: creativeprojects/resticprofile:0.35.0@sha256:92ede017dad3428a0be88051422b80334c0916cfcac7c188f603cd4c178de4de
     entrypoint: [sh]
     command: >-
       -c "mkdir -p /etc/crontabs && touch /etc/crontabs/root && resticprofile schedule --all && exec crond -f -L /dev/stdout"

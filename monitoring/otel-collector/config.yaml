@@ -1,8 +1,8 @@
 # OpenTelemetry Collector gateway for the monitoring stack.
 # Emits host, Docker container and Prometheus metrics to VictoriaMetrics over
-# OTLP/HTTP. Shared scrape targets are static; targets that only exist on one
-# host use dns_sd_configs, so the same file works on both hosts: a missing
-# DNS name yields no targets instead of failing startup.
+# OTLP/HTTP. In-stack targets are static; targets in other stacks (crowdsec and
+# the host-specific services) use dns_sd_configs, so the same file works on
+# both hosts: a missing DNS name yields no targets instead of failing startup.
 
 receivers:
   otlp:
@@ -45,12 +45,17 @@ receivers:
           static_configs:
             - targets:
                 - victoriametrics:8428
-        - job_name: crowdsec
-          static_configs:
-            - targets:
-                - crowdsec:6060
         # dns_sd resolves the container IP; relabel instance back to name:port so it
         # stays stable when a container is recreated with a new IP
+        - job_name: crowdsec
+          dns_sd_configs:
+            - names: [crowdsec]
+              type: A
+              port: 6060
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:6060"
         - job_name: tei-embeddings
           dns_sd_configs:
             - names: [tei-embeddings]

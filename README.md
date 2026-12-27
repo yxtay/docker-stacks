@@ -62,8 +62,8 @@ Container and host monitoring.
 - **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)
 - **otel-collector** — OpenTelemetry Collector gateway exposing OTLP and scraping
-  host, Docker container, and Prometheus metrics; shared scrape targets are
-  static and host-specific ones use DNS service discovery, keeping scrape
+  host, Docker container, and Prometheus metrics; in-stack scrape targets are
+  static and other stacks' targets use DNS service discovery, keeping scrape
   `job` and `instance` labels
 - **victoriametrics** — Metrics store with 31-day default retention,
   Prometheus-compatible names and labels, and built-in vmui UI

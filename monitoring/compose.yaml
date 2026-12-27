@@ -147,6 +147,12 @@ services:
     image: victoriametrics/victoria-metrics:v1.159.0
     command:
       - -storageDataPath=/data
+      # Store Prometheus-compatible names: system.cpu.time -> system_cpu_time
+      - -usePromCompatibleNaming
+      # job/instance carry scraped target identity; drop the OTel resource attrs behind them
+      - -opentelemetry.ignoreResourceAttributes=service.name,service.instance.id,server.address,server.port,url.scheme
+      # scope.version changes on every collector upgrade, minting new series per metric
+      - -opentelemetry.promoteScopeMetadata=false
     cap_drop:
       - ALL
     security_opt:

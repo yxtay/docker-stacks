@@ -1,6 +1,6 @@
 # OpenTelemetry Collector gateway for the monitoring stack.
 # Rendered by gomplate from config.template.yaml; scrape targets marked below
-# depend on OTEL_SCRAPE_PROFILE. Emits host, Docker container and Prometheus
+# depend on OTEL_PROFILE. Emits host, Docker container and Prometheus
 # metrics to VictoriaMetrics over OTLP/HTTP.
 
 receivers:
@@ -41,7 +41,7 @@ receivers:
           static_configs:
             - targets:
                 - crowdsec:6060
-        # {{ if eq .Env.OTEL_SCRAPE_PROFILE "homelab" }}
+        # {{ if eq .Env.OTEL_PROFILE "homelab" }}
         - job_name: tei-embeddings
           static_configs:
             - targets:
@@ -62,7 +62,7 @@ receivers:
           static_configs:
             - targets:
                 - lightpanda:9222
-        # {{ else if eq .Env.OTEL_SCRAPE_PROFILE "vps" }}
+        # {{ else if eq .Env.OTEL_PROFILE "vps" }}
         - job_name: gerbil
           static_configs:
             - targets:
@@ -72,7 +72,7 @@ receivers:
             - targets:
                 - trawl:8191
                 # {{ else }}
-                # {{ fail (printf "unknown OTEL_SCRAPE_PROFILE %q" .Env.OTEL_SCRAPE_PROFILE) }}
+                # {{ fail (printf "unknown OTEL_PROFILE %q" .Env.OTEL_PROFILE) }}
                 # {{ end }}
 
 processors:

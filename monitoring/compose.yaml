@@ -15,7 +15,9 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - ./:/input:ro
+      # subdirectories only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
+      - ./dozzle:/input/dozzle:ro
+      - ./otel-collector:/input/otel-collector:ro
       - /apps/dozzle:/output
       - /apps/otel-collector:/otel
     deploy:

@@ -2,18 +2,24 @@ services:
   gomplate:
     image: ghcr.io/hairyhenderson/gomplate:latest@sha256:aea2ae8cf09f5be277c08f21826055deac6ea07d2c52a2970ccedbdd1a8650f6
     command:
-      - --file=/input/notifications.template.yml
+      - --file=/input/dozzle/notifications.template.yml
       - --out=/output/notifications.yml
+      - --file=/input/otel-collector/config.template.yaml
+      - --out=/otel/config.yaml
     environment:
       NTFY_TOPIC_PREFIX: ${NTFY_TOPIC_PREFIX:?}
+      OTEL_PROFILE: ${OTEL_PROFILE:?}
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - ./dozzle:/input:ro
+      # subdirectories only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
+      - ./dozzle:/input/dozzle:ro
+      - ./otel-collector:/input/otel-collector:ro
       - /apps/dozzle:/output
+      - /apps/otel-collector:/otel
     deploy:
       resources:
         limits:
@@ -109,6 +115,8 @@ services:
   otel-collector:
     image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
     depends_on:
+      gomplate:
+        condition: service_completed_successfully
       victoriametrics:
         condition: service_healthy
     cap_drop:
@@ -117,7 +125,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - ./otel-collector:/etc/otelcol-contrib:ro
+      - /apps/otel-collector:/etc/otelcol-contrib:ro
       - /:/hostfs:ro
     expose:
       - 4317
@@ -141,6 +149,12 @@ services:
     image: victoriametrics/victoria-metrics:v1.159.0
     command:
       - -storageDataPath=/data
+      # Store Prometheus-compatible names: system.cpu.time -> system_cpu_time
+      - -usePromCompatibleNaming
+      # job/instance carry scraped target identity; drop the OTel resource attrs behind them
+      - -opentelemetry.ignoreResourceAttributes=service.name,service.instance.id,server.address,server.port,url.scheme
+      # scope.version changes on every collector upgrade, minting new series per metric
+      - -opentelemetry.promoteScopeMetadata=false
     cap_drop:
       - ALL
     security_opt:

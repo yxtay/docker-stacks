@@ -57,14 +57,15 @@ Core infrastructure and shared utilities.
 
 Container and host monitoring.
 
-- **gomplate** — One-shot job rendering notification config
+- **gomplate** — One-shot job rendering dozzle and OpenTelemetry Collector configs
 - **dozzle** — Real-time container log viewer with container actions
 - **beszel** — Server monitoring hub with history, container stats and alerts
 - **beszel-agent** — Host agent feeding the hub (host network)
 - **otel-collector** — OpenTelemetry Collector gateway exposing OTLP and scraping
-  host, Docker container, and Prometheus metrics
-- **victoriametrics** — Metrics store with 31-day default retention and built-in
-  vmui UI
+  host, Docker container, and Prometheus metrics, keeping scrape `job` and
+  `instance` labels
+- **victoriametrics** — Metrics store with 31-day default retention,
+  Prometheus-compatible names and labels, and built-in vmui UI
 
 ### Backup Stack (`backup/`)
 

@@ -1,0 +1,135 @@
+# OpenTelemetry Collector gateway for the monitoring stack.
+# Rendered by gomplate from config.template.yaml; scrape targets marked below
+# depend on OTEL_PROFILE. Emits host, Docker container and Prometheus
+# metrics to VictoriaMetrics over OTLP/HTTP.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  host_metrics:
+    root_path: /hostfs
+    scrapers:
+      cpu: {}
+      disk: {}
+      filesystem: {}
+      load: {}
+      memory: {}
+      network: {}
+      paging: {}
+      processes: {}
+
+  docker_stats:
+    endpoint: tcp://socket-proxy:2375
+
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: otel-collector
+          # target_info would override the receiver's resource attrs with the
+          # collector's own service.name=otelcol-contrib and a per-restart
+          # random service.instance.id; drop it so job/instance stay stable
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: target_info
+              action: drop
+          static_configs:
+            - targets:
+                - localhost:8888
+        - job_name: victoriametrics
+          static_configs:
+            - targets:
+                - victoriametrics:8428
+        - job_name: crowdsec
+          static_configs:
+            - targets:
+                - crowdsec:6060
+        # {{ if eq .Env.OTEL_PROFILE "homelab" }}
+        - job_name: tei-embeddings
+          static_configs:
+            - targets:
+                - tei-embeddings:8080
+        - job_name: tei-reranker
+          static_configs:
+            - targets:
+                - tei-reranker:8080
+        - job_name: hindsight
+          static_configs:
+            - targets:
+                - hindsight:8888
+        - job_name: fastcrw
+          static_configs:
+            - targets:
+                - fastcrw:3000
+        - job_name: lightpanda
+          static_configs:
+            - targets:
+                - lightpanda:9222
+        # {{ else if eq .Env.OTEL_PROFILE "vps" }}
+        - job_name: gerbil
+          static_configs:
+            - targets:
+                - gerbil:3004
+        - job_name: trawl
+          static_configs:
+            - targets:
+                - trawl:8191
+                # {{ else }}
+                # {{ fail (printf "unknown OTEL_PROFILE %q" .Env.OTEL_PROFILE) }}
+                # {{ end }}
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 1024
+    spike_limit_mib: 64
+
+  # The prometheus receiver maps job_name/target to the OTel resource attributes
+  # service.name/service.instance.id. Copy them back to job/instance so scraped
+  # series keep their Prometheus identity. docker_stats puts per-container
+  # identity in resource attributes and would mint a new series on every
+  # recreate; drop the instance-bound ones and keep container.name.
+  transform/labels:
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(datapoint.attributes["job"], resource.attributes["service.name"]) where datapoint.attributes["job"] == nil and resource.attributes["service.name"] != nil
+          - set(datapoint.attributes["instance"], resource.attributes["service.instance.id"]) where datapoint.attributes["instance"] == nil and resource.attributes["service.instance.id"] != nil
+      - context: resource
+        statements:
+          - delete_key(resource.attributes, "container.id") where resource.attributes["container.id"] != nil
+          - delete_key(resource.attributes, "container.hostname") where resource.attributes["container.hostname"] != nil
+          - delete_key(resource.attributes, "container.image.name") where resource.attributes["container.image.name"] != nil
+          - delete_key(resource.attributes, "container.runtime") where resource.attributes["container.runtime"] != nil
+
+exporters:
+  otlp_http/victoriametrics:
+    metrics_endpoint: http://victoriametrics:8428/opentelemetry/v1/metrics
+    sending_queue:
+      enabled: true
+      batch:
+        enabled: true
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions:
+    - health_check
+  pipelines:
+    metrics:
+      receivers:
+        - otlp
+        - host_metrics
+        - docker_stats
+        - prometheus
+      processors:
+        - memory_limiter
+        - transform/labels
+      exporters:
+        - otlp_http/victoriametrics

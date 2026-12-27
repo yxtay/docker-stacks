@@ -19,6 +19,18 @@
 		trusted_proxies static private_ranges
 		trusted_proxies_strict
 	}
+
+	metrics
+}
+
+# internal-only Prometheus metrics listener for the otel-collector scrape job
+:9180 {
+	handle /metrics {
+		metrics
+	}
+	handle {
+		respond 404
+	}
 }
 
 # rate_limit {

@@ -2,6 +2,9 @@ api:
   insecure: true
   dashboard: true
 
+metrics:
+  prometheus: {}
+
 providers:
   http:
     endpoint: http://pangolin:3001/api/v1/traefik-config

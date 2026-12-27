@@ -1,7 +1,8 @@
 # OpenTelemetry Collector gateway for the monitoring stack.
-# Rendered by gomplate from config.template.yaml; scrape targets marked below
-# depend on OTEL_PROFILE. Emits host, Docker container and Prometheus
-# metrics to VictoriaMetrics over OTLP/HTTP.
+# Emits host, Docker container and Prometheus metrics to VictoriaMetrics over
+# OTLP/HTTP. In-stack targets are static; targets in other stacks (crowdsec and
+# the host-specific services) use dns_sd_configs, so the same file works on
+# both hosts: a missing DNS name yields no targets instead of failing startup.
 
 receivers:
   otlp:
@@ -44,43 +45,97 @@ receivers:
           static_configs:
             - targets:
                 - victoriametrics:8428
+        # dns_sd resolves the container IP; relabel instance back to name:port so it
+        # stays stable when a container is recreated with a new IP
         - job_name: crowdsec
-          static_configs:
-            - targets:
-                - crowdsec:6060
-        # {{ if eq .Env.OTEL_PROFILE "homelab" }}
+          dns_sd_configs:
+            - names: [crowdsec]
+              type: A
+              port: 6060
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:6060"
+        - job_name: caddy
+          dns_sd_configs:
+            - names: [caddy]
+              type: A
+              port: 9180
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:9180"
+        - job_name: traefik
+          dns_sd_configs:
+            - names: [gerbil]
+              type: A
+              port: 8080
+          relabel_configs:
+            - target_label: instance
+              replacement: traefik:8080
         - job_name: tei-embeddings
-          static_configs:
-            - targets:
-                - tei-embeddings:8080
+          dns_sd_configs:
+            - names: [tei-embeddings]
+              type: A
+              port: 8080
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:8080"
         - job_name: tei-reranker
-          static_configs:
-            - targets:
-                - tei-reranker:8080
+          dns_sd_configs:
+            - names: [tei-reranker]
+              type: A
+              port: 8080
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:8080"
         - job_name: hindsight
-          static_configs:
-            - targets:
-                - hindsight:8888
+          dns_sd_configs:
+            - names: [hindsight]
+              type: A
+              port: 8888
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:8888"
         - job_name: fastcrw
-          static_configs:
-            - targets:
-                - fastcrw:3000
+          dns_sd_configs:
+            - names: [fastcrw]
+              type: A
+              port: 3000
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:3000"
         - job_name: lightpanda
-          static_configs:
-            - targets:
-                - lightpanda:9222
-        # {{ else if eq .Env.OTEL_PROFILE "vps" }}
+          dns_sd_configs:
+            - names: [lightpanda]
+              type: A
+              port: 9222
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:9222"
         - job_name: gerbil
-          static_configs:
-            - targets:
-                - gerbil:3004
+          dns_sd_configs:
+            - names: [gerbil]
+              type: A
+              port: 3004
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:3004"
         - job_name: trawl
-          static_configs:
-            - targets:
-                - trawl:8191
-                # {{ else }}
-                # {{ fail (printf "unknown OTEL_PROFILE %q" .Env.OTEL_PROFILE) }}
-                # {{ end }}
+          dns_sd_configs:
+            - names: [trawl]
+              type: A
+              port: 8191
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:8191"
 
 processors:
   memory_limiter:

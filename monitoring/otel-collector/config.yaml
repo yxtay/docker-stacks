@@ -56,6 +56,23 @@ receivers:
             - source_labels: [__meta_dns_name]
               target_label: instance
               replacement: "$1:6060"
+        - job_name: caddy
+          dns_sd_configs:
+            - names: [caddy]
+              type: A
+              port: 9180
+          relabel_configs:
+            - source_labels: [__meta_dns_name]
+              target_label: instance
+              replacement: "$1:9180"
+        - job_name: traefik
+          dns_sd_configs:
+            - names: [gerbil]
+              type: A
+              port: 8080
+          relabel_configs:
+            - target_label: instance
+              replacement: traefik:8080
         - job_name: tei-embeddings
           dns_sd_configs:
             - names: [tei-embeddings]

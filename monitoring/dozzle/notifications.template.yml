@@ -1,54 +1,11 @@
 subscriptions:
   - id: 1
-    name: High CPU
-    enabled: true
-    dispatcherId: 1
-    logExpression: ""
-    containerExpression: "true"
-    metricExpression: cpu > 90
-    cooldown: 300
-    sampleWindow: 60
-  - id: 2
-    name: High Memory
-    enabled: true
-    dispatcherId: 1
-    logExpression: ""
-    containerExpression: "true"
-    metricExpression: memory > 80
-    cooldown: 300
-    sampleWindow: 60
-  - id: 3
-    name: Container Died
-    enabled: true
-    dispatcherId: 2
-    logExpression: ""
-    containerExpression: "true"
-    eventExpression: name in ["die"] && !(attributes["exitCode"] in ["0", "130", "143", "137"])
-    cooldown: 300
-  - id: 4
-    name: Container Unhealthy
-    enabled: true
-    dispatcherId: 1
-    logExpression: ""
-    containerExpression: "true"
-    eventExpression: name == "health_status" && attributes["healthStatus"] == "unhealthy"
-    cooldown: 300
-  - id: 5
-    name: Error
-    enabled: true
-    dispatcherId: 2
-    logExpression: >-
-      level in ["error","fatal"] &&
-      message matches "(?i)(failed to authenticate|authentication failed|invalid (credentials?|password|token)|unauthori[sz]ed|permission denied|timed out|connection refused|out of memory|cannot allocate memory|no such host|is unavailable|service unavailable)"
-    containerExpression: "true"
-    cooldown: 1800
-  - id: 6
-    name: Warning
+    name: Error and Warning
     enabled: true
     dispatcherId: 1
     logExpression: >-
       level in ["warn","error","fatal"] &&
-      message matches "(?i)(failed to authenticate|authentication failed|unauthori[sz]ed|403[. ]?forbidden|permission denied|timed out|connection refused|out of memory|no such host|is unavailable|service unavailable)"
+      message matches "(?i)(failed to authenticate|authentication failed|invalid (credentials?|password|token)|unauthori[sz]ed|403[. ]?forbidden|permission denied|timed out|connection refused|out of memory|cannot allocate memory|no such host|is unavailable|service unavailable)"
     containerExpression: "true"
     cooldown: 1800
 dispatchers:
@@ -62,15 +19,3 @@ dispatchers:
       alert: {{ "{{ .Subscription.Name }}" }}
 
       {{ "{{ .Detail }}" }}
-  - id: 2
-    name: ntfy.sh high
-    type: webhook
-    url: https://ntfy.sh/{{ .Env.NTFY_TOPIC_PREFIX }}-dozzle
-    template: |-
-      host: {{ "{{ .Container.HostName }}" }}
-      container: {{ "{{ .Container.Name }}" }}
-      alert: {{ "{{ .Subscription.Name }}" }}
-
-      {{ "{{ .Detail }}" }}
-    headers:
-      Priority: high

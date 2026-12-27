@@ -72,20 +72,21 @@ services:
 
   decypharr:
     image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
-    # Bypass entrypoint: adduser writes /etc with read_only, and id -un fails for uid 911
-    entrypoint: [/usr/bin/decypharr]
-    command: [--config, /app]
-    user: 911:911
     environment:
-      HOME: /app
-      USER: appuser
+      PUID: 911
+      PGID: 911
     cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
       - SYS_ADMIN
     cap_drop:
       - ALL
     security_opt:
       - apparmor:unconfined
-    read_only: true
+    # no read_only: entrypoint creates uid 911 in /etc
     devices:
       - /dev/fuse:/dev/fuse:rwm
     volumes:

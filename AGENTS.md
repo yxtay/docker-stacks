@@ -123,6 +123,11 @@ submitting changes.
   - LinuxServer.io images: `PUID`/`PGID` has no effect under
     `read_only: true` (container runs as UID 911). Images handle
     ownership of volumes mounted to `/config` automatically.
+  - When decypharr (`65534:65534`) shares `/mnt/torrent/downloads` with
+    LinuxServer `*arr` services (`911:911`), set `UMASK: "000"` on
+    decypharr and the `*arr` services so download symlink dirs are
+    `0777` and import/delete works without ACLs; `chmod -R a+rwX` the
+    existing download dirs once.
   - Where an app writes a file under a read-only rootfs, bind-mount a
     pre-created host file over it (e.g.
     `/apps/streamnzb/ffprobe:/app/ffprobe`); a missing bind source is

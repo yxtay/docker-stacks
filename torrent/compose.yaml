@@ -76,6 +76,8 @@ services:
       # 65534 exists in image; entrypoint skips /etc writes under read_only
       PUID: 65534
       PGID: 65534
+      # decypharr creates download dirs 0777; arr services import/delete them
+      UMASK: "000"
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -119,6 +121,8 @@ services:
 
   radarr:
     image: ghcr.io/linuxserver/radarr:7.1.2@sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d
+    environment:
+      UMASK: "000"
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -160,6 +164,8 @@ services:
 
   sonarr:
     image: ghcr.io/linuxserver/sonarr:4.0.20@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
+    environment:
+      UMASK: "000"
     cap_add:
       - CHOWN
       - DAC_OVERRIDE

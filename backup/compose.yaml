@@ -14,7 +14,6 @@ services:
     cap_add:
       - DAC_OVERRIDE
       - SETGID
-      - SETUID
     cap_drop:
       - ALL
     security_opt:

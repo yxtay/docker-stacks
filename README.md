@@ -208,7 +208,8 @@ Torrent streaming and indexing.
 - **prowlarr** — Indexer manager shared by the \*arr apps, for Usenet and
   torrents
 - **decypharr** — Debrid and Usenet gateway: mock torrent and NZB client APIs
-  for the \*arr apps, with remote content mounted locally
+  for the \*arr apps, with remote content mounted locally; runs as `65534`
+  with `UMASK=000` so its download folders are writable by the \*arr apps
 - **radarr** — Movie manager
 - **sonarr** — TV show manager
 - **profilarr** — Version-controls, tests and syncs quality profiles and

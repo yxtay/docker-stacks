@@ -1,27 +1,23 @@
 services:
   homeassistant:
-    image: lscr.io/linuxserver/homeassistant:2026.12.3@sha256:7d0ba607727132abef9c2c8b5292885d9a1c0b382d6543aff0b019e00d26d9f4
-    environment:
-      PUID: ${PUID:-1000}
-      PGID: ${PGID:-1000}
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
+    user: 1000:1000
     cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
       - NET_ADMIN
       - NET_RAW
-      - SETGID
-      - SETUID
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    # no read_only: LinuxServer init renames python3.14.bak and runs usermod
+    read_only: true
     # devices:
     #   - /dev/ttyUSB0:/dev/ttyUSB0
     #   - /dev/ttyACM0:/dev/ttyACM0
     volumes:
       - /apps/homeassistant:/config
       - /run/dbus:/run/dbus:ro
+    tmpfs:
+      - /run:exec,size=1g,uid=1000,gid=1000,mode=755
     network_mode: host
     healthcheck:
       test: [CMD, curl, -fsSL, "http://localhost:8123"]

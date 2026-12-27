@@ -77,6 +77,24 @@ processors:
     limit_mib: 1024
     spike_limit_mib: 64
 
+  # The prometheus receiver maps job_name/target to the OTel resource attributes
+  # service.name/service.instance.id. Copy them back to job/instance so scraped
+  # series keep their Prometheus identity. docker_stats puts per-container
+  # identity in resource attributes and would mint a new series on every
+  # recreate; drop the instance-bound ones and keep container.name.
+  transform/labels:
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(datapoint.attributes["job"], resource.attributes["service.name"]) where datapoint.attributes["job"] == nil and resource.attributes["service.name"] != nil
+          - set(datapoint.attributes["instance"], resource.attributes["service.instance.id"]) where datapoint.attributes["instance"] == nil and resource.attributes["service.instance.id"] != nil
+      - context: resource
+        statements:
+          - delete_key(resource.attributes, "container.id") where resource.attributes["container.id"] != nil
+          - delete_key(resource.attributes, "container.hostname") where resource.attributes["container.hostname"] != nil
+          - delete_key(resource.attributes, "container.image.name") where resource.attributes["container.image.name"] != nil
+          - delete_key(resource.attributes, "container.runtime") where resource.attributes["container.runtime"] != nil
+
 exporters:
   otlp_http/victoriametrics:
     metrics_endpoint: http://victoriametrics:8428/opentelemetry/v1/metrics
@@ -101,5 +119,6 @@ service:
         - prometheus
       processors:
         - memory_limiter
+        - transform/labels
       exporters:
         - otlp_http/victoriametrics

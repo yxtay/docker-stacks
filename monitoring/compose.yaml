@@ -4,22 +4,17 @@ services:
     command:
       - --file=/input/dozzle/notifications.template.yml
       - --out=/output/notifications.yml
-      - --file=/input/otel-collector/config.template.yaml
-      - --out=/otel/config.yaml
     environment:
       NTFY_TOPIC_PREFIX: ${NTFY_TOPIC_PREFIX:?}
-      OTEL_PROFILE: ${OTEL_PROFILE:?}
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     read_only: true
     volumes:
-      # subdirectories only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
+      # subdirs only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
       - ./dozzle:/input/dozzle:ro
-      - ./otel-collector:/input/otel-collector:ro
       - /apps/dozzle:/output
-      - /apps/otel-collector:/otel
     deploy:
       resources:
         limits:
@@ -115,8 +110,6 @@ services:
   otel-collector:
     image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
     depends_on:
-      gomplate:
-        condition: service_completed_successfully
       victoriametrics:
         condition: service_healthy
     cap_drop:
@@ -125,7 +118,7 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
-      - /apps/otel-collector:/etc/otelcol-contrib:ro
+      - ./otel-collector/config.yaml:/etc/otelcol-contrib/config.yaml:ro
       - /:/hostfs:ro
     expose:
       - 4317

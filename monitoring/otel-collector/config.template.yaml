@@ -58,6 +58,10 @@ receivers:
           static_configs:
             - targets:
                 - fastcrw:3000
+        - job_name: lightpanda
+          static_configs:
+            - targets:
+                - lightpanda:9222
         # {{ else if eq .Env.OTEL_SCRAPE_PROFILE "vps" }}
         - job_name: gerbil
           static_configs:

@@ -73,8 +73,9 @@ services:
   decypharr:
     image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
     environment:
-      PUID: 911
-      PGID: 911
+      # 65534 exists in image; entrypoint skips /etc writes under read_only
+      PUID: 65534
+      PGID: 65534
     cap_add:
       - CHOWN
       - DAC_OVERRIDE
@@ -86,9 +87,9 @@ services:
       - ALL
     security_opt:
       - apparmor:unconfined
-    # no read_only: entrypoint creates uid 911 in /etc
     devices:
       - /dev/fuse:/dev/fuse:rwm
+    read_only: true
     volumes:
       - /apps/decypharr:/app
       - /apps/decypharr/cache:/cache

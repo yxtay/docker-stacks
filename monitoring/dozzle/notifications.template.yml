@@ -5,7 +5,7 @@ subscriptions:
     dispatcherId: 1
     logExpression: >-
       level in ["warn","error","fatal"] &&
-      message matches "(?i)(failed to authenticate|authentication failed|invalid (credentials?|password|token)|unauthori[sz]ed|403[. ]?forbidden|permission denied|timed out|connection refused|out of memory|cannot allocate memory|no such host|is unavailable|service unavailable)"
+      message matches "(?i)(failed to authenticate|authentication failed|invalid (credentials?|password|token)|unauthori[sz]ed|403[. ]?forbidden|permission denied|timed out|connection refused|out of memory|cannot allocate memory|no such host|service unavailable)"
     containerExpression: "true"
     cooldown: 1800
 dispatchers:

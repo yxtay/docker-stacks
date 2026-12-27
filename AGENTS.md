@@ -63,17 +63,46 @@ submitting changes.
     published for `linux/amd64` only.
 
 - Security hardening (apply to all services where possible):
-  - Add `security_opt: [no-new-privileges:true]` to every service.
-  - Add `cap_drop: [ALL]` and explicitly `cap_add` only required
-    capabilities:
-    - LinuxServer.io images: `CHOWN, DAC_OVERRIDE, SETGID, SETUID`
-    - PostgreSQL: `CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID`
+  - Add `security_opt: [no-new-privileges:true]` to every service except
+    where a setuid helper must gain a capability (e.g. FUSE
+    `fusermount3`); verify before enabling.
+  - Add `cap_drop: [ALL]` and explicitly `cap_add` only what the image
+    entrypoint or runtime actually uses:
+    - Verify each capability by removing it in a disposable replica
+      (`docker run --read-only --cap-drop ALL ...`); do not infer from
+      the image family alone.
+    - A non-root `user:` gets no effective container capabilities unless a
+      setuid helper regains them; only keep the helper's capability in
+      the bounding set.
+    - Do not bypass an image entrypoint to keep `read_only: true` unless
+      the runtime uid exists in `/etc/passwd`, owns its writable paths,
+      and needs no root chown or privilege drop.
+    - LinuxServer.io s6-overlay images: `CHOWN, DAC_OVERRIDE, SETGID,
+      SETUID` (some images, e.g. `linuxserver/socket-proxy`, need none).
+    - PostgreSQL: `CHOWN, DAC_OVERRIDE, SETGID, SETUID`; `FOWNER` is
+      optional and only avoids a `chmod` warning.
     - Valkey: `CHOWN, SETGID, SETUID`
+    - Privilege-dropping entrypoints (`s6-applyuidgid`, `su-exec`,
+      `gosu`): `SETGID, SETUID`; busybox `crond` needs `SETGID` even for
+      root jobs.
+    - `CHOWN` only when the entrypoint or app calls `chown`; prefer
+      pre-owned host bind dirs.
+    - `DAC_OVERRIDE` only when the process must write paths owned by
+      other uids (e.g. streamnzb, rsync).
+    - `FOWNER` only for `chmod`/`utimes` on files owned by another uid
+      (e.g. rsync `--times`); not needed for Arcane.
     - Network services (ports < 1024): `NET_BIND_SERVICE`
-    - VPN/firewall: `NET_ADMIN, NET_RAW`
-    - FUSE mounts: `CHOWN, DAC_OVERRIDE, SYS_ADMIN` with
+    - VPN/firewall: `NET_ADMIN`; add `NET_RAW` only for raw sockets/ICMP
+      (e.g. crowdsec bouncer). Userspace Tailscale
+      (`TS_USERSPACE=true`) does not need `NET_RAW`; `NET_ADMIN` is still
+      required for kernel mode and `TS_ROUTES`.
+    - FUSE mounts: `SYS_ADMIN` with
       `security_opt: [apparmor:unconfined]` and
-      `devices: [/dev/fuse:/dev/fuse:rwm]`
+      `devices: [/dev/fuse:/dev/fuse:rwm]`; non-root apps using setuid
+      `fusermount3` need only `SYS_ADMIN` in the bounding set. Add
+      `CHOWN, DAC_OVERRIDE` only when a root entrypoint prepares paths.
+      Leave `no-new-privileges` off when the setuid helper must gain
+      `SYS_ADMIN`.
   - Add `read_only: true`. Size every tmpfs mount to `size=1g` (unsized
     mounts default to 50% of host RAM); mount persistent writable paths
     as volumes.

@@ -2,9 +2,6 @@ services:
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
     user: 1000:1000
-    cap_add:
-      - NET_ADMIN
-      - NET_RAW
     cap_drop:
       - ALL
     security_opt:
@@ -72,8 +69,6 @@ services:
     # Additional caps needed to mount smb folders within the container:
     # cap_add: [SYS_ADMIN, DAC_READ_SEARCH]
     # security_opt: [apparmor:unconfined]
-    cap_add:
-      - NET_RAW
     cap_drop:
       - ALL
     security_opt:

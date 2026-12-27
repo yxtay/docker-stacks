@@ -79,7 +79,6 @@ services:
       TS_ENABLE_HEALTH_CHECK: true
     cap_add:
       - NET_ADMIN
-      - NET_RAW
     cap_drop:
       - ALL
     security_opt:

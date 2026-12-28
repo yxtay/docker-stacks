@@ -134,7 +134,7 @@ services:
           pids: 512
 
   gphotos2immich:
-    image: ghcr.io/warreth/gphotos2immich:v1.14.6@sha256:0a27c0434b83a45dbd19037c752aac8d04b83d2ad8a717ef23707d61b4340811
+    image: ghcr.io/warreth/gphotos2immich:v1.14.8@sha256:2f284b4653b45d3bbd06b836d81f0370e5cdc1ebb7455a7e96a86009316388b0
     depends_on:
       immich-server:
         condition: service_healthy

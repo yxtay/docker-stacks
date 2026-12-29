@@ -161,6 +161,20 @@ submitting changes.
   - API path bypass (tinyauth):
     `tinyauth.apps.<name>.path.allow: \/api`
 
+- Pangolin labels:
+  - Use `pangolin.public-resources.<resource-key>.*` labels; the resource key
+    is the Pangolin resource identifier, unique across the whole Pangolin
+    instance.
+  - Stacks deployed on both hosts: keep `compose.yaml` free of Pangolin labels;
+    `compose.main.yaml` and `compose.home.yaml` each include `compose.yaml` and
+    add only that host's keys (`<service>` vs `<service>-home`). Never put both
+    hosts' keys on one container: compose `include` merges maps, so a container
+    would re-apply the other host's resource key and take over its target.
+    Never use the same resource key on both hosts.
+  - A resource's complete definition lives in labels; each apply replaces its
+    whole `rules` list, so do not split a resource between labels and the
+    Pangolin dashboard.
+
 - Network patterns:
   - All web services join external `caddy` network.
   - Services needing Docker API access use a dedicated `socket-proxy`

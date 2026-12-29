@@ -86,7 +86,6 @@ services:
       HINDSIGHT_API_RERANKER_TEI_BATCH_SIZE: 8
       HINDSIGHT_API_RERANKER_TEI_URL: http://tei-reranker:8080
       HINDSIGHT_API_SESSION_DROP_SAVED_TURNS: true
-      HINDSIGHT_API_SESSION_THOUGHTS: true
       HINDSIGHT_API_WORKER_ID: hindsight
     cap_drop:
       - ALL

@@ -1,0 +1,7 @@
+pangolin.public-resources.whoami-home.name=whoami-home
+pangolin.public-resources.whoami-home.mode=http
+pangolin.public-resources.whoami-home.full-domain=whoami-home.yxtay.duckdns.org
+pangolin.public-resources.whoami-home.auth.sso-enabled=true
+pangolin.public-resources.whoami-home.targets[0].hostname=whoami
+pangolin.public-resources.whoami-home.targets[0].port=80
+pangolin.public-resources.whoami-home.targets[0].method=http

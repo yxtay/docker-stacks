@@ -1,0 +1,7 @@
+pangolin.public-resources.omni-tools.name=omni-tools
+pangolin.public-resources.omni-tools.mode=http
+pangolin.public-resources.omni-tools.full-domain=omni-tools.yxtay.duckdns.org
+pangolin.public-resources.omni-tools.auth.sso-enabled=true
+pangolin.public-resources.omni-tools.targets[0].hostname=omni-tools
+pangolin.public-resources.omni-tools.targets[0].port=80
+pangolin.public-resources.omni-tools.targets[0].method=http

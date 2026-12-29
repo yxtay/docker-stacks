@@ -29,6 +29,16 @@ Web services join a shared external network. Most stacks carry proxy labels for
 both hosts, so the same stack can be deployed behind either; services that only
 make sense locally carry local labels alone.
 
+Stacks deployed on both hosts pick Pangolin resource labels at deploy time with
+`label_file`: each exposed service loads `labels/<service>.<site>.labels`,
+choosing the site with `PANGOLIN_SITE` (`vps` or `home`, set in that host's
+stack `.env`), so a service carries only one host's resource keys. The `vps`
+files use the base resource keys and the `home` files the same keys with a
+`-home` suffix; Pangolin matches resources across the instance by the label
+resource key, so a single key cannot be used on two hosts. Label file values
+are not interpolated from the environment, so these files set `full-domain`
+literally.
+
 Every service sets deploy resource limits. The baseline is modest, with
 individual services raising CPU or memory where the workload needs it.
 

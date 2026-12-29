@@ -1,0 +1,7 @@
+pangolin.public-resources.arcane.name=arcane
+pangolin.public-resources.arcane.mode=http
+pangolin.public-resources.arcane.full-domain=arcane.yxtay.duckdns.org
+pangolin.public-resources.arcane.auth.sso-enabled=true
+pangolin.public-resources.arcane.targets[0].hostname=arcane
+pangolin.public-resources.arcane.targets[0].port=3552
+pangolin.public-resources.arcane.targets[0].method=http

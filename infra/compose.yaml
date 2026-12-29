@@ -142,6 +142,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/whoami.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth whoami whoami:80
@@ -171,6 +173,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/it-tools.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth it-tools it-tools:80
@@ -200,6 +204,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/omni-tools.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth omni-tools omni-tools:80

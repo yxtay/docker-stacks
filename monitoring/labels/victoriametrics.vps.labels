@@ -1,0 +1,7 @@
+pangolin.public-resources.victoriametrics.name=victoriametrics
+pangolin.public-resources.victoriametrics.mode=http
+pangolin.public-resources.victoriametrics.full-domain=victoriametrics.yxtay.duckdns.org
+pangolin.public-resources.victoriametrics.auth.sso-enabled=true
+pangolin.public-resources.victoriametrics.targets[0].hostname=victoriametrics
+pangolin.public-resources.victoriametrics.targets[0].port=8428
+pangolin.public-resources.victoriametrics.targets[0].method=http

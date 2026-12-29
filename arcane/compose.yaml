@@ -36,6 +36,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/arcane.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth arcane arcane:3552

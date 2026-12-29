@@ -1,0 +1,7 @@
+pangolin.public-resources.dozzle-home.name=dozzle-home
+pangolin.public-resources.dozzle-home.mode=http
+pangolin.public-resources.dozzle-home.full-domain=dozzle-home.yxtay.duckdns.org
+pangolin.public-resources.dozzle-home.auth.sso-enabled=true
+pangolin.public-resources.dozzle-home.targets[0].hostname=dozzle
+pangolin.public-resources.dozzle-home.targets[0].port=8080
+pangolin.public-resources.dozzle-home.targets[0].method=http

@@ -1,0 +1,7 @@
+pangolin.public-resources.beszel.name=beszel
+pangolin.public-resources.beszel.mode=http
+pangolin.public-resources.beszel.full-domain=beszel.yxtay.duckdns.org
+pangolin.public-resources.beszel.auth.sso-enabled=true
+pangolin.public-resources.beszel.targets[0].hostname=beszel
+pangolin.public-resources.beszel.targets[0].port=8090
+pangolin.public-resources.beszel.targets[0].method=http

@@ -51,6 +51,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/dozzle.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth dozzle dozzle:8080
@@ -77,6 +79,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/beszel.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth beszel beszel:8090
@@ -166,6 +170,8 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    label_file:
+      - ./labels/victoriametrics.${PANGOLIN_SITE:?}.labels
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth victoriametrics victoriametrics:8428

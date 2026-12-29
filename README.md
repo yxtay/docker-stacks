@@ -54,8 +54,9 @@ Core infrastructure and shared utilities.
 
 - **socket-proxy** — Docker API proxy exposing a restricted subset of endpoints
   to trusted services
-- **tailscale** — Tailscale node for mesh access, optionally advertising
-  subnet routes
+- **tailscale** — Tailscale node for mesh access in kernel mode on host
+  networking, optionally advertising subnet routes; LXC services resolve
+  MagicDNS names via the node's `100.100.100.100` resolver
 - **geoipupdate** — MaxMind GeoIP database refresh, shared with the proxies
 - **whoami** — Request echo (debugging)
 - **it-tools** — Developer and conversion utilities

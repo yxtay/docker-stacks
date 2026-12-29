@@ -73,12 +73,13 @@ services:
       TS_AUTHKEY: ${TS_AUTHKEY:?}
       TS_AUTH_ONCE: true
       TS_STATE_DIR: /var/lib/tailscale
-      TS_USERSPACE: ${TS_USERSPACE:-true}
+      TS_USERSPACE: ${TS_USERSPACE:-false}
       TS_ROUTES: ${TS_ROUTES:-}
       TS_EXTRA_ARGS: ${TS_EXTRA_ARGS:-}
       TS_ENABLE_HEALTH_CHECK: true
     cap_add:
       - NET_ADMIN
+      - NET_RAW
     cap_drop:
       - ALL
     security_opt:
@@ -92,6 +93,7 @@ services:
     tmpfs:
       - /run:size=1g
       - /tmp:size=1g
+    network_mode: host
     healthcheck:
       test: [CMD, wget, -nv, -O-, "http://localhost:9002/healthz"]
     restart: unless-stopped

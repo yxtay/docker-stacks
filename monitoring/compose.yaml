@@ -139,7 +139,7 @@ services:
           pids: 512
 
   victoriametrics:
-    image: victoriametrics/victoria-metrics:v1.159.0
+    image: victoriametrics/victoria-metrics:v1.159.0@sha256:96d3d5b7f49e031b9fab57f4972ac792486fa0efa562bcc3b3113dffb6e1ea14
     command:
       - -storageDataPath=/data
       # Store Prometheus-compatible names: system.cpu.time -> system_cpu_time

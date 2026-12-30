@@ -52,6 +52,20 @@
     action: insert
   loop: "{{ oci_firewall_udp_ports }}"
 
+- name: Allow Tailscale forwarding
+  ansible.builtin.iptables:
+    chain: FORWARD
+    in_interface: tailscale0
+    jump: ACCEPT
+    action: insert
+
+- name: Allow Tailscale return forwarding
+  ansible.builtin.iptables:
+    chain: FORWARD
+    out_interface: tailscale0
+    jump: ACCEPT
+    action: insert
+
 - name: Save iptables rules
   community.general.iptables_state:
     path: /etc/iptables/rules.v4

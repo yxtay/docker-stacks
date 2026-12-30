@@ -1,0 +1,31 @@
+- name: Configure kernel forwarding for Tailscale
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-tailscale.conf
+    content: |
+      net.ipv4.ip_forward = 1
+      net.ipv6.conf.all.forwarding = 1
+    mode: "0644"
+  notify: Reload sysctl
+
+- name: Check for systemd-resolved
+  ansible.builtin.stat:
+    path: /usr/lib/systemd/systemd-resolved
+  register: resolved
+
+- name: Create systemd-resolved drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+    mode: "0755"
+  when: resolved.stat.exists
+
+- name: Configure MagicDNS via systemd-resolved
+  ansible.builtin.copy:
+    dest: /etc/systemd/resolved.conf.d/tailscale.conf
+    content: |
+      [Resolve]
+      DNS=100.100.100.100
+      Domains=~{{ tailscale_dns_domain }} {{ tailscale_dns_domain }}
+    mode: "0644"
+  when: resolved.stat.exists
+  notify: Restart systemd-resolved

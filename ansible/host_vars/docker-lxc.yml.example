@@ -1,2 +1,3 @@
 pve_api_host: 192.168.1.100
 lxc_vmid: 100
+tailscale_dns_domain: tailxxxx.ts.net

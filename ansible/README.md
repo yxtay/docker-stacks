@@ -14,8 +14,10 @@ Provisions and hardens Docker hosts across Proxmox LXC and OCI VPS targets.
 
 - `bootstrap` — timezone, default user, SSH key for user
 - `lxc` — create Proxmox LXC container (unprivileged, nesting, ID mapping,
-  root SSH key)
+  device passthrough, MagicDNS resolver, root SSH key)
 - `oci_firewall` — iptables rules (insert, preserves OCI defaults)
+- `tailscale_host` — kernel forwarding sysctls and systemd-resolved
+  MagicDNS drop-in for the Tailscale node
 
 ## Prerequisites
 
@@ -26,7 +28,7 @@ ansible-galaxy install -r requirements.yml
 
 ## Configure
 
-Copy example host vars and fill in IPs:
+Copy example host vars and fill in IPs and the Tailscale DNS settings:
 
 ```bash
 cp host_vars/pve.yml.example host_vars/pve.yml

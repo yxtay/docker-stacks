@@ -46,12 +46,26 @@
     netif:
       net0: "name=eth0,bridge={{ lxc_bridge }},ip={{ lxc_ip }},gw={{ lxc_gateway }}"
     features: "{{ lxc_features }}"
+    nameserver: "{{ lxc_nameserver }}"
+    searchdomain: "{{ lxc_searchdomain }}"
+    timezone: "{{ timezone }}"
     pubkey: "{{ ssh_public_key }}"
     unprivileged: true
     onboot: true
     cmode: tty
     state: present
   delegate_to: localhost
+  register: lxc_config
+
+- name: Configure LXC device passthrough
+  ansible.builtin.lineinfile:
+    path: "/etc/pve/lxc/{{ lxc_vmid }}.conf"
+    line: "{{ item }}"
+    state: present
+  loop:
+    - "lxc.cgroup2.devices.allow: c 10:200 rwm"
+    - "lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file"
+  register: dev_config
 
 - name: Configure ID mapping in LXC config
   vars:
@@ -92,7 +106,7 @@
   loop: "{{ (_uid_lines | from_json) + (_gid_lines | from_json) }}"
   register: idmap_config
 
-- name: Stop LXC container for ID mapping change
+- name: Stop LXC container for config change
   community.proxmox.proxmox:
     api_host: "{{ pve_api_host }}"
     api_user: "{{ pve_api_user }}"
@@ -102,7 +116,7 @@
     state: stopped
     force: true
   delegate_to: localhost
-  when: idmap_config is changed
+  when: lxc_config is changed or dev_config is changed or idmap_config is changed
 
 - name: Start LXC container
   community.proxmox.proxmox:

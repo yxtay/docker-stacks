@@ -4,6 +4,7 @@ lxc_swap: 1024
 lxc_disk: local-lvm:32
 lxc_bridge: vmbr0
 lxc_gateway: 192.168.1.1
+lxc_nameserver: 9.9.9.9 1.1.1.1
 lxc_template: debian-13-standard_13.1-2_amd64.tar.zst
 lxc_template_storage: local
 lxc_features: fuse=1,keyctl=1,nesting=1

@@ -10,4 +10,5 @@
     - oci_firewall
     - geerlingguy.security
     - geerlingguy.docker
+    - tailscale_host
     - robertdebock.update

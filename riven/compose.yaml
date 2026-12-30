@@ -7,7 +7,7 @@ services:
       redis:
         condition: service_healthy
     environment:
-      RIVEN_SETTING__databaseUrl: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      RIVEN_SETTING__databaseUrl: postgres+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       RIVEN_SETTING__redisUrl: redis://redis:6379
       RIVEN_FRONTEND_SETTING__origin: https://riven.${DOMAIN:?}
       RIVEN_FRONTEND_SETTING__passkeyRpId: riven.${DOMAIN:?}
@@ -24,6 +24,7 @@ services:
     read_only: true
     volumes:
       - /apps/riven/logs:/app/logs
+      - /apps/riven/data:/app/data
       - /mnt/remote:/mnt/remote:rshared
     tmpfs:
       - /app/frontend/apps/frontend/.next/cache:uid=1000,gid=1000,mode=755,size=1g

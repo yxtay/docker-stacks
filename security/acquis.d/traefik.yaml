@@ -1,5 +1,5 @@
 source: docker
 container_name_regexp:
-  - (^|-)traefik-[0-9]+$
+  - traefik
 labels:
   type: traefik

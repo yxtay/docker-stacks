@@ -1,5 +1,5 @@
 source: docker
 container_name_regexp:
-  - (^|-)caddy-[0-9]+$
+  - caddy
 labels:
   type: caddy

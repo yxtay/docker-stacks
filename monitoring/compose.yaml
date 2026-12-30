@@ -56,7 +56,7 @@ services:
       caddy.import: reverse_proxy_auth dozzle dozzle:8080
 
   beszel:
-    image: ghcr.io/henrygd/beszel/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2
+    image: ghcr.io/henrygd/beszel/beszel:0.22.0@sha256:656c76dd6673ad5ae6455b1eb467f681145822bcaa9269bf7c6841e6241a9fe4
     cap_drop:
       - ALL
     security_opt:
@@ -82,7 +82,7 @@ services:
       caddy.import: reverse_proxy_auth beszel beszel:8090
 
   beszel-agent:
-    image: ghcr.io/henrygd/beszel/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a
+    image: ghcr.io/henrygd/beszel/beszel-agent:0.22.0@sha256:9f53c40dc1582e70e756a116b05de91a2fea0e0d418c79795230bb2e047af2f7
     cap_drop:
       - ALL
     security_opt:

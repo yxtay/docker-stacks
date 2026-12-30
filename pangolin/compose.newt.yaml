@@ -1,6 +1,6 @@
 services:
   newt:
-    image: ghcr.io/fosrl/newt:1.15.0@sha256:d69d047c816ca7721eae90d5f3cd3be53b615b3d498678be21488d666538ee5c
+    image: ghcr.io/fosrl/newt:1.23.0@sha256:15e689ad40b9cfea2794430303805b6019ffe946e8be836945b5adb5082dbc56
     environment:
       DOCKER_SOCKET: tcp://socket-proxy:2375
       NEWT_ID: ${NEWT_ID:?}

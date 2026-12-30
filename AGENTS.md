@@ -31,7 +31,9 @@ submitting changes.
 
 - For Docker Compose files (managed via Arcane):
   - Do not set `container_name`.
-  - Use `expose` instead of `ports` for port configuration.
+  - Prefer `expose` over `ports`. Use `ports` only when the service must be
+    reachable from the host (e.g. by host-network containers, host services,
+    or edge proxies); otherwise use `expose`.
   - Avoid unnecessary quoting in `compose.yaml`; use double quotes only when
     strictly required (e.g., URLs with colons).
   - Every long-running service should have a `healthcheck`. Only add one if

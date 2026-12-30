@@ -34,9 +34,9 @@ submitting changes.
   - Use `expose` instead of `ports` for port configuration.
   - Avoid unnecessary quoting in `compose.yaml`; use double quotes only when
     strictly required (e.g., URLs with colons).
-  - Every service should have a `healthcheck`. Only add one if the container
-    image does not already define a healthcheck. Specify only the `test`
-    command, leaving `interval`, `timeout`, `retries` as defaults.
+  - Every long-running service should have a `healthcheck`. Only add one if
+    the container image does not already define a healthcheck. Specify only
+    the `test` command, leaving `interval`, `timeout`, `retries` as defaults.
   - Prefer the service's built-in health check command when available
     (e.g., `valkey-cli ping`, `pg_isready`, `/dozzle healthcheck`,
     `/beszel health`). Fall back to `curl -fsSL` or `wget -qO-` for
@@ -44,8 +44,8 @@ submitting changes.
   - Prefer `ghcr.io` over `docker.io` registry.
   - Use host bind mounts under `/apps/<service-name>/` instead of named
     volumes.
-  - All stacks join the `caddy` external network for Caddy
-    integration.
+  - Web services join the external `proxy` network shared by Caddy and
+    Traefik/Pangolin.
   - Caddy reverse proxy labels follow this pattern:
 
     ```yaml
@@ -56,9 +56,9 @@ submitting changes.
 
   - Use `depends_on` with `condition: service_healthy` or
     `condition: service_started` when a service requires another to be ready.
-  - Images must support `linux/arm64`. Prefer version tags if they are
-    still maintained (release within 3 months compared to `latest` tag).
-    Otherwise, use `latest` tag. Digests will be added by Renovate bot.
+  - Prefer version tags if they are still maintained (release within
+    3 months compared to `latest` tag). Otherwise, use `latest` tag.
+    Digests will be added by Renovate bot.
 
 - Security hardening (apply to all services where possible):
   - Add `security_opt: [no-new-privileges:true]` to every service except
@@ -142,8 +142,6 @@ submitting changes.
     ```
 
 - Environment variables:
-  - Use YAML anchors (`&envs`) for shared `PUID`/`PGID`/`TZ` in stacks
-    with multiple LinuxServer.io containers.
   - Mark required variables with `${VAR:?}` (fail-fast if unset).
   - Mark optional variables with `${VAR:-default}`.
 
@@ -176,11 +174,11 @@ submitting changes.
 - Network patterns:
   - Host-level prerequisites (sysctls, LXC device passthrough, LXC DNS) live
     in `ansible/`; change them there, not directly on the hosts.
-  - All web services join external `caddy` network.
   - Services needing Docker API access use a dedicated `socket-proxy`
-    internal network (never mount docker.sock directly in app containers).
+    network (never mount docker.sock directly in app containers).
   - Use `network_mode: host` only for services requiring host network
-    access (home automation, firewall bouncers, system monitors).
+    access (home automation, mesh VPN, firewall bouncers, system
+    monitors).
 
 - Key ordering in compose files:
   - Top-level: `services`, `volumes`, `networks`, `secrets`, `configs`.

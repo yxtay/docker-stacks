@@ -25,8 +25,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     tmpfs:
       - /tmp:size=1g
-    expose:
-      - 3552
+    # Direct access for debugging when Pangolin/Traefik/Caddy is misbehaving.
+    ports:
+      - 3552:3552
     healthcheck:
       test: [CMD, /app/arcane, health]
     restart: unless-stopped

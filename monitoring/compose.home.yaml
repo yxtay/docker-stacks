@@ -1,0 +1,33 @@
+include:
+  - ./compose.yaml
+
+services:
+  dozzle:
+    labels:
+      pangolin.public-resources.dozzle-home.name: dozzle-home
+      pangolin.public-resources.dozzle-home.mode: http
+      pangolin.public-resources.dozzle-home.full-domain: "dozzle-home.${DOMAIN:?}"
+      pangolin.public-resources.dozzle-home.auth.sso-enabled: true
+      pangolin.public-resources.dozzle-home.targets[0].hostname: dozzle
+      pangolin.public-resources.dozzle-home.targets[0].port: 8080
+      pangolin.public-resources.dozzle-home.targets[0].method: http
+
+  beszel:
+    labels:
+      pangolin.public-resources.beszel-home.name: beszel-home
+      pangolin.public-resources.beszel-home.mode: http
+      pangolin.public-resources.beszel-home.full-domain: "beszel-home.${DOMAIN:?}"
+      pangolin.public-resources.beszel-home.auth.sso-enabled: true
+      pangolin.public-resources.beszel-home.targets[0].hostname: beszel
+      pangolin.public-resources.beszel-home.targets[0].port: 8090
+      pangolin.public-resources.beszel-home.targets[0].method: http
+
+  victoriametrics:
+    labels:
+      pangolin.public-resources.victoriametrics-home.name: victoriametrics-home
+      pangolin.public-resources.victoriametrics-home.mode: http
+      pangolin.public-resources.victoriametrics-home.full-domain: "victoriametrics-home.${DOMAIN:?}"
+      pangolin.public-resources.victoriametrics-home.auth.sso-enabled: true
+      pangolin.public-resources.victoriametrics-home.targets[0].hostname: victoriametrics
+      pangolin.public-resources.victoriametrics-home.targets[0].port: 8428
+      pangolin.public-resources.victoriametrics-home.targets[0].method: http

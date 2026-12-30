@@ -1,0 +1,33 @@
+include:
+  - ./compose.yaml
+
+services:
+  whoami:
+    labels:
+      pangolin.public-resources.whoami-home.name: whoami-home
+      pangolin.public-resources.whoami-home.mode: http
+      pangolin.public-resources.whoami-home.full-domain: "whoami-home.${DOMAIN:?}"
+      pangolin.public-resources.whoami-home.auth.sso-enabled: true
+      pangolin.public-resources.whoami-home.targets[0].hostname: whoami
+      pangolin.public-resources.whoami-home.targets[0].port: 80
+      pangolin.public-resources.whoami-home.targets[0].method: http
+
+  it-tools:
+    labels:
+      pangolin.public-resources.it-tools-home.name: it-tools-home
+      pangolin.public-resources.it-tools-home.mode: http
+      pangolin.public-resources.it-tools-home.full-domain: "it-tools-home.${DOMAIN:?}"
+      pangolin.public-resources.it-tools-home.auth.sso-enabled: true
+      pangolin.public-resources.it-tools-home.targets[0].hostname: it-tools
+      pangolin.public-resources.it-tools-home.targets[0].port: 80
+      pangolin.public-resources.it-tools-home.targets[0].method: http
+
+  omni-tools:
+    labels:
+      pangolin.public-resources.omni-tools-home.name: omni-tools-home
+      pangolin.public-resources.omni-tools-home.mode: http
+      pangolin.public-resources.omni-tools-home.full-domain: "omni-tools-home.${DOMAIN:?}"
+      pangolin.public-resources.omni-tools-home.auth.sso-enabled: true
+      pangolin.public-resources.omni-tools-home.targets[0].hostname: omni-tools
+      pangolin.public-resources.omni-tools-home.targets[0].port: 80
+      pangolin.public-resources.omni-tools-home.targets[0].method: http

@@ -29,6 +29,14 @@ Web services join a shared external network. Most stacks carry proxy labels for
 both hosts, so the same stack can be deployed behind either; services that only
 make sense locally carry local labels alone.
 
+Stacks deployed on both hosts carry Pangolin resource labels in per-host
+overlays: `compose.main.yaml` holds the VPS resource keys and
+`compose.home.yaml` the home-host keys (same key with a `-home` suffix); each
+overlay includes `compose.yaml` and carries only its own host's keys. Pangolin
+matches resources across the instance by the label resource key, so a single
+key cannot be used on two hosts. Each host's Arcane gitops sync points at its
+own overlay.
+
 Every service sets deploy resource limits. The baseline is modest, with
 individual services raising CPU or memory where the workload needs it.
 

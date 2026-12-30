@@ -48,6 +48,7 @@
     features: "{{ lxc_features }}"
     nameserver: "{{ lxc_nameserver }}"
     searchdomain: "{{ lxc_searchdomain }}"
+    timezone: "{{ timezone }}"
     pubkey: "{{ ssh_public_key }}"
     unprivileged: true
     onboot: true

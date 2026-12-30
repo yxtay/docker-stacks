@@ -286,6 +286,8 @@ services:
 
   gomplate:
     image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
+    # /apps/searxng is owned by the SearXNG image UID (977)
+    user: "977:977"
     command:
       - --file=/input/settings.template.yml
       - --out=/output/settings.yml

@@ -192,8 +192,8 @@ services:
       - /apps/immich-kiosk:/config
     tmpfs:
       - /tmp:size=1g
-    ports:
-      - 3000:3000
+    expose:
+      - 3000
     networks:
       - proxy
     healthcheck:

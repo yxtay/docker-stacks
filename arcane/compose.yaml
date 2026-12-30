@@ -25,8 +25,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     tmpfs:
       - /tmp:size=1g
-    ports:
-      - 3552:3552
+    expose:
+      - 3552
     healthcheck:
       test: [CMD, /app/arcane, health]
     restart: unless-stopped

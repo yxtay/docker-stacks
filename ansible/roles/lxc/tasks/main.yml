@@ -61,6 +61,13 @@
     name: tun
     state: present
 
+- name: Load tun kernel module on boot
+  ansible.builtin.lineinfile:
+    path: /etc/modules-load.d/tailscale.conf
+    line: tun
+    create: true
+    mode: "0644"
+
 - name: Pass through /dev/net/tun to LXC
   ansible.builtin.lineinfile:
     path: "/etc/pve/lxc/{{ lxc_vmid }}.conf"

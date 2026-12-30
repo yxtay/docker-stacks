@@ -1,5 +1,5 @@
 source: docker
-container_name:
+container_name_regexp:
   - caddy
 labels:
   type: caddy

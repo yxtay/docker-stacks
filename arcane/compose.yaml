@@ -25,6 +25,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     tmpfs:
       - /tmp:size=1g
+    # Direct access for debugging when Pangolin/Traefik/Caddy is misbehaving.
     ports:
       - 3552:3552
     healthcheck:

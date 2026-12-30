@@ -25,6 +25,7 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    stop_grace_period: 60s
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy homeassistant ${IP_ADDRESS:-host.docker.internal}:8123
@@ -49,13 +50,13 @@ services:
     read_only: true
     volumes:
       - /apps/mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - /apps/mosquitto/data:/mosquitto/data
       - /apps/mosquitto/log:/mosquitto/log
-      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
     ports:
       - 1883:1883
     healthcheck:
-      test: [CMD, mosquitto_sub, -p, "1884", -t, $$SYS/#, -C, "1", -i, healthcheck, -W, "3"]
+      test: [CMD, nc, -z, -w, "3", localhost, "1883"]
     restart: unless-stopped
     deploy:
       resources:

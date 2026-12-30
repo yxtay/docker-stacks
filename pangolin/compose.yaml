@@ -1,6 +1,6 @@
 services:
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:897bb59f90ea921c07fb41d017eec81d36bdacf24ce59cf0bb5a168a81cda992
+    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
     command:
       - --file=/input/pangolin/config.template.yml
       - --out=/pangolin/config.yml
@@ -96,7 +96,6 @@ services:
 
   traefik:
     image: ghcr.io/traefik/traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7
-    container_name: traefik
     depends_on:
       gomplate:
         condition: service_completed_successfully

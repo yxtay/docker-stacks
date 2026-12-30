@@ -1,28 +1,4 @@
 services:
-  gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
-    command:
-      - --file=/input/mosquitto/dynamic_security.template.json
-      - --out=/output/dynamic_security.json
-      - --chmod=0600
-    user: 1883:1883
-    environment:
-      MOSQUITTO_PASSWORD_HASH: ${MOSQUITTO_PASSWORD_HASH:?}
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      - ./mosquitto:/input/mosquitto:ro
-      - /apps/mosquitto/data:/output
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4G
-          pids: 512
-
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:2026.12.4@sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea
     user: 1000:1000
@@ -63,9 +39,6 @@ services:
 
   mosquitto:
     image: eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
-    depends_on:
-      gomplate:
-        condition: service_completed_successfully
     cap_add:
       - CHOWN
       - SETGID
@@ -77,6 +50,7 @@ services:
     read_only: true
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - /apps/mosquitto/config/password.txt:/mosquitto/config/password.txt:ro
       - /apps/mosquitto/data:/mosquitto/data
       - /apps/mosquitto/log:/mosquitto/log
     ports:

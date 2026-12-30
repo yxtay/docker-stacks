@@ -1,2 +1,4 @@
 - name: Reload sysctl
-  ansible.builtin.command: sysctl -p /etc/sysctl.d/99-tailscale.conf
+  ansible.builtin.shell: |
+    echo 1 > /proc/sys/net/ipv4/ip_forward
+    echo 1 > /proc/sys/net/ipv6/conf/all/forwarding

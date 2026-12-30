@@ -44,10 +44,6 @@
       "versioning": "regex:^(?<major>\\d+)-vectorchord(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)(?:-(?<compatibility>.+))?$"
     },
     {
-      "matchDepNames": ["ghcr.io/sirrobot01/decypharr"],
-      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
-    },
-    {
       "matchDepNames": ["gitleaks/gitleaks"],
       "allowedVersions": ">8.30.1"
     }

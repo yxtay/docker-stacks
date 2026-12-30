@@ -285,7 +285,7 @@ services:
       caddy.import: "reverse_proxy_auth fastcrw fastcrw:3000"
 
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:5699ef5fe53d27291cc4a13fd43cc0dbdad9e4949765f8b07af01b88b3f5fabb
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:897bb59f90ea921c07fb41d017eec81d36bdacf24ce59cf0bb5a168a81cda992
     command:
       - --file=/input/settings.template.yml
       - --out=/output/settings.yml

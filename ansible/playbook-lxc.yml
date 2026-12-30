@@ -12,6 +12,7 @@
     - ansible.builtin.setup:
   roles:
     - bootstrap
+    - tailscale_host
     - geerlingguy.security
     - geerlingguy.docker
     - robertdebock.update

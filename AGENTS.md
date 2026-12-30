@@ -176,6 +176,8 @@ submitting changes.
     Pangolin dashboard.
 
 - Network patterns:
+  - Host-level prerequisites (sysctls, LXC device passthrough, LXC DNS) live
+    in `ansible/`; change them there, not directly on the hosts.
   - All web services join external `caddy` network.
   - Services needing Docker API access use a dedicated `socket-proxy`
     internal network (never mount docker.sock directly in app containers).

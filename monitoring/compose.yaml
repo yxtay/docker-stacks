@@ -1,6 +1,6 @@
 services:
   gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:1bbed2c19c7a442571ca54b9456d59c87f56817a3bc44f03bac23ed709efc924
+    image: ghcr.io/hairyhenderson/gomplate:latest@sha256:5699ef5fe53d27291cc4a13fd43cc0dbdad9e4949765f8b07af01b88b3f5fabb
     command:
       - --file=/input/dozzle/notifications.template.yml
       - --out=/output/notifications.yml

@@ -8,6 +8,9 @@ use_default_settings:
       # re-hits the origin every query instead of backing off
       - duckduckgo
 
+general:
+  contact_url: https://searxng.{{ .Env.DOMAIN }}
+
 engines:
   - name: braveapi
     api_key: "{{ .Env.BRAVE_SEARCH_API_KEY }}"
@@ -39,6 +42,6 @@ server:
   image_proxy: true
 
 outgoing:
-  useragent_suffix: +https://github.com/yxtay
+  useragent_suffix: +https://searxng.{{ .Env.DOMAIN }}
   max_request_timeout: 8.0
   retries: 0

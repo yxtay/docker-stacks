@@ -292,6 +292,7 @@ services:
     environment:
       BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:?}
       EXA_API_KEY: ${EXA_API_KEY:?}
+      DOMAIN: ${DOMAIN:?}
     cap_drop:
       - ALL
     security_opt:

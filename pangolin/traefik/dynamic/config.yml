@@ -27,6 +27,9 @@ http:
         crowdsec:
           enabled: true
           CrowdsecMode: stream
+          # Blocks 403 once the decisions stream fails this many 60s polls;
+          # -1 would never block
+          updateMaxFailure: 5
           crowdsecAppsecEnabled: true
           crowdsecLapiKey: '{{env "CROWDSEC_TRAEFIK_BOUNCER_KEY"}}'
           clientTrustedIPs:

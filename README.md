@@ -134,7 +134,8 @@ Intrusion prevention and web application firewall.
 CrowdSec reads proxy container logs, syslog, auth and kernel logs, with
 acquisition configs kept alongside the stack. The AppSec engine inspects
 requests inline, and the public proxy enforces decisions through a bouncer
-plugin. Hub data files in `/apps/crowdsec/data` must be real files, not
+plugin, which fails closed once CrowdSec stays unreachable past a grace
+period. Hub data files in `/apps/crowdsec/data` must be real files, not
 `/staging` symlinks, so startup hub upgrades can update them under a
 read-only root filesystem.
 

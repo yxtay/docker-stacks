@@ -6,3 +6,4 @@ oci_firewall_tcp_ports:
   - "443"
 oci_firewall_udp_ports:
   - "443"
+tailscale_dns_domain: tailxxxx.ts.net

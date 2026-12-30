@@ -76,13 +76,13 @@ services:
       - no-new-privileges:true
     read_only: true
     volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
       - /apps/mosquitto/data:/mosquitto/data
       - /apps/mosquitto/log:/mosquitto/log
-      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
     ports:
       - 1883:1883
     healthcheck:
-      test: [CMD, mosquitto_sub, -p, "1884", -t, $$SYS/#, -C, "1", -i, healthcheck, -W, "3"]
+      test: [CMD, nc, -z, -w, "3", 127.0.0.1, "1883"]
     restart: unless-stopped
     deploy:
       resources:

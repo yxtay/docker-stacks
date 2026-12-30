@@ -16,16 +16,6 @@
       ]
     }
   ],
-  "groups": [
-    {
-      "groupname": "unauthenticated",
-      "roles": [
-        {
-          "rolename": "sys-observe"
-        }
-      ]
-    }
-  ],
   "roles": [
     {
       "rolename": "client",
@@ -41,17 +31,6 @@
           "allow": true
         }
       ]
-    },
-    {
-      "rolename": "sys-observe",
-      "acls": [
-        {
-          "acltype": "subscribePattern",
-          "topic": "$SYS/#",
-          "allow": true
-        }
-      ]
     }
-  ],
-  "anonymousGroup": "unauthenticated"
+  ]
 }

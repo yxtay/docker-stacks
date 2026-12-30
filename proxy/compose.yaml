@@ -1,7 +1,6 @@
 services:
   caddy:
     image: ghcr.io/serfriz/caddy-duckdns-ddns-crowdsec-geoip-security-dockerproxy:2.11.9@sha256:64bf63d9cd6efff7fe180fe7946979aaf1b5ed88e3045a4c8c84c222b7a4e739
-    container_name: caddy
     working_dir: /etc/caddy
     environment:
       CADDY_DOCKER_CADDYFILE_PATH: /etc/caddy/Caddyfile

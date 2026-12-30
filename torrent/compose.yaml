@@ -71,7 +71,7 @@ services:
       pangolin.public-resources.prowlarr.rules[1].enabled: true
 
   decypharr:
-    image: ghcr.io/sirrobot01/decypharr:v2.7@sha256:92f70e53530e4686d1346cd8a42dd97a41dd359ce5e378ebcb0858cfa2abc2df
+    image: ghcr.io/sirrobot01/decypharr:v2.7.2@sha256:1fb75ea43e4f47b3f8c387178e880d79b1d73c7aab4ba6f7e1f4fa484711e450
     environment:
       # 65534 exists in image; entrypoint skips /etc writes under read_only
       PUID: 65534

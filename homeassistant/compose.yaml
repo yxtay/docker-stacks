@@ -25,6 +25,7 @@ services:
           cpus: 1
           memory: 4g
           pids: 512
+    stop_grace_period: 60s
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy homeassistant ${IP_ADDRESS:-host.docker.internal}:8123

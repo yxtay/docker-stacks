@@ -23,8 +23,8 @@ services:
       - /dev/fuse:/dev/fuse:rwm
     read_only: true
     volumes:
-      - /apps/riven/logs:/app/logs
       - /apps/riven/data:/app/data
+      - /apps/riven/logs:/app/logs
       - /mnt/remote:/mnt/remote:rshared
     tmpfs:
       - /app/frontend/apps/frontend/.next/cache:uid=1000,gid=1000,mode=755,size=1g

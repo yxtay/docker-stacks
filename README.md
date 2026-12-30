@@ -169,7 +169,7 @@ Home automation. Most services here need host networking for device discovery
 or to reach a broker on the host.
 
 - **homeassistant** — Home automation platform
-- **mosquitto** — MQTT broker with password authentication
+- **mosquitto** — MQTT broker with dynamic security authentication
 - **music-assistant** — Music server with player and provider integrations,
   optionally mounting network shares
 - **tesserae** — Dashboard server for e-ink displays: compose tiles in a

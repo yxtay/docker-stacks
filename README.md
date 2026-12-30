@@ -168,6 +168,7 @@ An autonomous AI agent and the services it relies on.
 Home automation. Most services here need host networking for device discovery
 or to reach a broker on the host.
 
+- **gomplate** — One-shot job rendering the Mosquitto dynamic security config
 - **homeassistant** — Home automation platform
 - **mosquitto** — MQTT broker with dynamic security authentication
 - **music-assistant** — Music server with player and provider integrations,

@@ -11,5 +11,5 @@ lxc_vmid: 100
 lxc_hostname: docker
 lxc_ip: 192.168.1.2/24
 lxc_gateway: 192.168.1.1
-lxc_nameserver: 100.100.100.100 9.9.9.9
+lxc_nameserver: 100.100.100.100 1.1.1.1 9.9.9.9
 lxc_searchdomain: tailxxxx.ts.net

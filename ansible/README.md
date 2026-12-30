@@ -14,7 +14,7 @@ Provisions and hardens Docker hosts across Proxmox LXC and OCI VPS targets.
 
 - `bootstrap` — timezone, default user, SSH key for user
 - `lxc` — create Proxmox LXC container (unprivileged, nesting, ID mapping,
-  `/dev/net/tun` passthrough, MagicDNS resolver, root SSH key)
+  device passthrough, MagicDNS resolver, root SSH key)
 - `oci_firewall` — iptables rules (insert, preserves OCI defaults)
 - `tailscale_host` — kernel forwarding sysctls and systemd-resolved
   MagicDNS drop-in for the Tailscale node

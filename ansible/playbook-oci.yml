@@ -8,7 +8,7 @@
   roles:
     - bootstrap
     - oci_firewall
-    - tailscale_host
     - geerlingguy.security
     - geerlingguy.docker
+    - tailscale_host
     - robertdebock.update

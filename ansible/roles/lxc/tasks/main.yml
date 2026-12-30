@@ -56,24 +56,6 @@
   delegate_to: localhost
   register: lxc_config
 
-- name: Check /dev/net/tun on Proxmox host
-  ansible.builtin.stat:
-    path: /dev/net/tun
-  register: tun_device
-
-- name: Load tun kernel module
-  community.general.modprobe:
-    name: tun
-    state: present
-  when: not tun_device.stat.exists
-
-- name: Load tun kernel module on boot
-  ansible.builtin.lineinfile:
-    path: /etc/modules-load.d/tailscale.conf
-    line: tun
-    create: true
-    mode: "0644"
-
 - name: Pass through /dev/net/tun to LXC
   ansible.builtin.lineinfile:
     path: "/etc/pve/lxc/{{ lxc_vmid }}.conf"

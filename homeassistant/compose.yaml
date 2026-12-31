@@ -4,6 +4,7 @@ services:
     # Runs as root (image default): custom integrations uv-install requirements into
     # /usr/local/lib/python3.14/site-packages, and upstream supports the container only as root
     # (ADR 0013)
+    # no read_only: custom integrations uv-install requirements into site-packages at runtime
     cap_drop:
       - ALL
     security_opt:

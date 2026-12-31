@@ -16,4 +16,4 @@
       net.ipv6.conf.eth0.accept_ra = 2
       net.ipv6.conf.eth0.accept_ra_rt_info_max_plen = 64
     mode: "0644"
-  notify: Reload sysctl
+  notify: Reload homelab sysctl

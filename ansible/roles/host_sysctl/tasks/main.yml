@@ -1,0 +1,19 @@
+- name: Configure host sysctls
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-homelab.conf
+    content: |
+      # ARP flux prevention for host-network ARP scanning
+      net.ipv4.conf.all.arp_ignore = 1
+      net.ipv4.conf.all.arp_announce = 2
+
+      # Kernel forwarding for host-network services
+      net.ipv4.ip_forward = 1
+      net.ipv6.conf.all.forwarding = 1
+
+      # Matter over Thread: honor a Thread border router's router advertisements.
+      # Forwarding makes the kernel ignore RAs at accept_ra=1, and
+      # accept_ra_rt_info_max_plen=0 drops the OMR route carried in the RIO.
+      net.ipv6.conf.eth0.accept_ra = 2
+      net.ipv6.conf.eth0.accept_ra_rt_info_max_plen = 64
+    mode: "0644"
+  notify: Reload sysctl

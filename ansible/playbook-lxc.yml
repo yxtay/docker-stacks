@@ -15,4 +15,5 @@
     - geerlingguy.security
     - geerlingguy.docker
     - tailscale_host
+    - host_sysctl
     - robertdebock.update

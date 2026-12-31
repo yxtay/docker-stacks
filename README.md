@@ -169,6 +169,8 @@ Home automation. Most services here need host networking for device discovery
 or to reach a broker on the host.
 
 - **homeassistant** — Home automation platform
+- **matter-server** — Matter controller (Matter.js server) for the Home Assistant
+  Matter integration, listening on loopback WebSocket
 - **mosquitto** — MQTT broker with password authentication
 - **music-assistant** — Music server with player and provider integrations,
   optionally mounting network shares

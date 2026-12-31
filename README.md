@@ -176,6 +176,8 @@ or to reach a broker on the host.
 - **mosquitto** — MQTT broker with password authentication
 - **music-assistant** — Music server with player and provider integrations,
   optionally mounting network shares
+- **otbr** — OpenThread border router for Matter-over-Thread devices, using a
+  ZBDongle-E RCP radio passed into the LXC
 - **tesserae** — Dashboard server for e-ink displays: compose tiles in a
   browser, render headless, push frames to panels over a local protocol
 

@@ -76,8 +76,8 @@
   loop:
     - regexp: "^lxc\\.cgroup2\\.devices\\.allow: c 188:\\* rwm$"
       line: "lxc.cgroup2.devices.allow: c 188:* rwm"
-    - regexp: "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,create=file$"
-      line: "lxc.mount.entry: {{ lxc_usb_serial_source | default('') }} dev/ttyUSB0 none bind,create=file"
+    - regexp: "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,optional,create=file$"
+      line: "lxc.mount.entry: {{ lxc_usb_serial_source | default('') }} dev/ttyUSB0 none bind,optional,create=file"
   when: lxc_usb_serial_source | default('') | length > 0
   register: usb_config
 
@@ -88,7 +88,7 @@
     state: absent
   loop:
     - "^lxc\\.cgroup2\\.devices\\.allow: c 188:\\* rwm$"
-    - "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,create=file$"
+    - "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,optional,create=file$"
   when: lxc_usb_serial_source | default('') | length == 0
   register: usb_config_remove
 

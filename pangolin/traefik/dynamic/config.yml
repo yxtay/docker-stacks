@@ -31,6 +31,10 @@ http:
           # -1 would never block
           updateMaxFailure: 5
           crowdsecAppsecEnabled: true
+          # AppSec fails closed by default: a refused connection to
+          # crowdsec:7422 turns every request into a 403. Let requests through
+          # while AppSec is unreachable (e.g. the crowdsec container restarting)
+          crowdsecAppsecUnreachableBlock: false
           crowdsecLapiKey: '{{env "CROWDSEC_TRAEFIK_BOUNCER_KEY"}}'
           clientTrustedIPs:
             - 10.0.0.0/8

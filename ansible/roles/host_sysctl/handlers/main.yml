@@ -1,0 +1,10 @@
+- name: Reload sysctl
+  ansible.builtin.shell: |
+    echo 1 > /proc/sys/net/ipv4/ip_forward
+    echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
+    echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra
+    echo 64 > /proc/sys/net/ipv6/conf/eth0/accept_ra_rt_info_max_plen
+    for conf in /proc/sys/net/ipv4/conf/*; do
+      echo 1 > "$conf/arp_ignore"
+      echo 2 > "$conf/arp_announce"
+    done

@@ -15,6 +15,10 @@ Provisions and hardens Docker hosts across Proxmox LXC and OCI VPS targets.
 - `bootstrap` — timezone, default user, SSH key for user
 - `lxc` — create Proxmox LXC container (unprivileged, nesting, ID mapping,
   device passthrough, MagicDNS resolver, root SSH key)
+- `host_sysctl` — generic host sysctl drop-in (`/etc/sysctl.d/99-homelab.conf`):
+  kernel forwarding, ARP flux prevention for host-network ARP scanning, and IPv6
+  router advertisement acceptance with OMR route information so Matter controllers
+  can reach Thread devices behind a border router
 - `oci_firewall` — iptables INPUT port allows and Tailscale exit-node FORWARD
   accepts (insert, preserves OCI defaults)
 - `tailscale_host` — kernel forwarding sysctls and systemd-resolved

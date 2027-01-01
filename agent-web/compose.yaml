@@ -1,7 +1,7 @@
 services:
   # --- gateway ---
   fastcrw:
-    image: ghcr.io/us/crw:0.62.1@sha256:9da4c776ee7d56d67ff6f1ec2cad2d91861a934f3a812d4e65f0bbe710864e66
+    image: ghcr.io/us/crw:0.62.2@sha256:b57e86d4234c1552da8c37413ae3cf2629dde4816fc7320469cb70773dcd7271
     environment:
       CRW_CONFIG: config.docker
     cap_drop:
@@ -71,7 +71,7 @@ services:
 
   # --- render tiers ---
   lightpanda:
-    image: lightpanda/browser:1.0.10@sha256:a7b937a96cbfd0ded1cdd4cb8e93f69a244ce210c92113da96b8cdba3ed61e0b
+    image: lightpanda/browser:1.0.11@sha256:a289d34334a95307e8143d3925cd1d5fe80c55321d0daac00dafba535147bb8d
     command: [lightpanda, serve, --host, 0.0.0.0, --advertise-host, lightpanda]
     environment:
       XDG_DATA_HOME: /tmp

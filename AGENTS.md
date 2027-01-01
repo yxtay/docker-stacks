@@ -182,6 +182,18 @@ submitting changes.
     access (home automation, mesh VPN, firewall bouncers, system
     monitors).
 
+- Service block ordering in compose files (read order, top to bottom):
+  1. The stack's primary service — the service the stack exists for.
+  2. Services the primary depends on or calls, ordered by coupling:
+     direct dependencies before their own dependencies.
+  3. Auxiliary or optional tools.
+  4. One-shot config jobs (e.g. `gomplate`) last: they gate `compose up`
+     through `service_completed_successfully` but are not services the stack
+     is for.
+  - Stacks with more than five services separate the groups with
+    `# --- <role> ---` comments.
+  - README per-stack service bullets list services in the same order.
+
 - Key ordering in compose files:
   - Top-level: `services`, `volumes`, `networks`, `secrets`, `configs`.
   - Service-level (grouped by concern):

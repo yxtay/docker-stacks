@@ -40,31 +40,6 @@ services:
       pangolin.public-resources.homeassistant.targets[0].port: 8123
       pangolin.public-resources.homeassistant.targets[0].method: http
 
-  matter-server:
-    image: ghcr.io/matter-js/matterjs-server:1.6.2@sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb
-    environment:
-      # DCL's eu-west IP answers in ~5.5s from SG, past Matter.js's 5s DCL timeout; offline uses the bundled seed + stored certs
-      DCL_OFFLINE: true
-      LISTEN_ADDRESS: 127.0.0.1
-      PRIMARY_INTERFACE: eth0
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      - /apps/matter-server:/data
-    tmpfs:
-      - /tmp:size=1g
-    network_mode: host
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4g
-          pids: 512
-
   mosquitto:
     image: eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
     cap_add:
@@ -91,6 +66,31 @@ services:
         limits:
           cpus: 1
           memory: 1g
+          pids: 512
+
+  matter-server:
+    image: ghcr.io/matter-js/matterjs-server:1.6.2@sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb
+    environment:
+      # DCL's eu-west IP answers in ~5.5s from SG, past Matter.js's 5s DCL timeout; offline uses the bundled seed + stored certs
+      DCL_OFFLINE: true
+      LISTEN_ADDRESS: 127.0.0.1
+      PRIMARY_INTERFACE: eth0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/matter-server:/data
+    tmpfs:
+      - /tmp:size=1g
+    network_mode: host
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
           pids: 512
 
   music-assistant:

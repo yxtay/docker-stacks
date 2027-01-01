@@ -1,27 +1,5 @@
 services:
-  gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
-    command:
-      - --file=/input/dozzle/notifications.template.yml
-      - --out=/output/notifications.yml
-    environment:
-      NTFY_TOPIC_PREFIX: ${NTFY_TOPIC_PREFIX:?}
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      # subdirs only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
-      - ./dozzle:/input/dozzle:ro
-      - /apps/dozzle:/output
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4G
-          pids: 512
-
+  # --- logs ---
   dozzle:
     image: ghcr.io/amir20/dozzle:v11.6.7@sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9
     depends_on:
@@ -55,6 +33,7 @@ services:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth dozzle dozzle:8080
 
+  # --- host monitoring ---
   beszel:
     image: ghcr.io/henrygd/beszel/beszel:0.22.0@sha256:656c76dd6673ad5ae6455b1eb467f681145822bcaa9269bf7c6841e6241a9fe4
     cap_drop:
@@ -107,6 +86,7 @@ services:
           memory: 4g
           pids: 512
 
+  # --- metrics ---
   otel-collector:
     image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
     depends_on:
@@ -169,6 +149,30 @@ services:
     labels:
       caddy: "*.{$$DOMAIN}"
       caddy.import: reverse_proxy_auth victoriametrics victoriametrics:8428
+
+  # --- config job ---
+  gomplate:
+    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
+    command:
+      - --file=/input/dozzle/notifications.template.yml
+      - --out=/output/notifications.yml
+    environment:
+      NTFY_TOPIC_PREFIX: ${NTFY_TOPIC_PREFIX:?}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      # subdirs only: the Arcane project dir is 0700, unreadable by gomplate after cap_drop: ALL
+      - ./dozzle:/input/dozzle:ro
+      - /apps/dozzle:/output
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4G
+          pids: 512
 
 networks:
   default:

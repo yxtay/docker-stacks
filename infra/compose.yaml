@@ -1,4 +1,5 @@
 services:
+  # --- shared infrastructure ---
   socket-proxy:
     image: ghcr.io/linuxserver/socket-proxy:3.4.11@sha256:82cd81286ce9b7378d33ed21163fab119dbd36682d165a9e6eff4355ab5fde59
     environment:
@@ -128,6 +129,7 @@ services:
           memory: 4g
           pids: 512
 
+  # --- utilities ---
   whoami:
     image: ghcr.io/traefik/whoami:v1.12.0@sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44
     cap_drop:

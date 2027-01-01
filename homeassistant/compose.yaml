@@ -131,10 +131,10 @@ services:
 
   otbr:
     image: openthread/border-router:latest@sha256:410aa53708eff2e04d5098c05f56b5e89e3883bdf20623a905e11cc6e28c9f4d
-    # ZBDongle-E CP210x serial (ttyUSB0) mapped by the lxc role; 460800 baud, no flow control
+    # ZBDongle-E CP210x serial (ttyUSB1) mapped by the lxc role; 460800 baud, no flow control
     environment:
       OT_INFRA_IF: eth0
-      OT_RCP_DEVICE: spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=460800
+      OT_RCP_DEVICE: spinel+hdlc+uart:///dev/ttyUSB1?uart-baudrate=460800
       OT_THREAD_IF: wpan0
     cap_add:
       - NET_ADMIN
@@ -144,7 +144,7 @@ services:
       - no-new-privileges:true
     devices:
       - /dev/net/tun:/dev/net/tun
-      - /dev/ttyUSB0:/dev/ttyUSB0
+      - /dev/ttyUSB1:/dev/ttyUSB1
     read_only: true
     volumes:
       - /apps/otbr:/data

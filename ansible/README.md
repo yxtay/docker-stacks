@@ -49,7 +49,7 @@ Adjust group vars:
 
 `host_vars/pve.yml` also takes optional `lxc_usb_serial_source` — the Proxmox
 host's stable `/dev/serial/by-id/...` path to pass a USB serial device (e.g. a
-Thread RCP dongle) into the LXC as `/dev/ttyUSB0`.
+Thread RCP dongle) into the LXC as `/dev/ttyUSB1`.
 
 ## Run
 

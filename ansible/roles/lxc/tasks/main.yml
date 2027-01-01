@@ -67,6 +67,31 @@
     - "lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file"
   register: dev_config
 
+- name: Configure LXC USB serial passthrough
+  ansible.builtin.lineinfile:
+    path: "/etc/pve/lxc/{{ lxc_vmid }}.conf"
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+    state: present
+  loop:
+    - regexp: "^lxc\\.cgroup2\\.devices\\.allow: c 188:\\* rwm$"
+      line: "lxc.cgroup2.devices.allow: c 188:* rwm"
+    - regexp: "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,optional,create=file$"
+      line: "lxc.mount.entry: {{ lxc_usb_serial_source | default('') }} dev/ttyUSB0 none bind,optional,create=file"
+  when: lxc_usb_serial_source | default('') | length > 0
+  register: usb_config
+
+- name: Remove LXC USB serial passthrough when unset
+  ansible.builtin.lineinfile:
+    path: "/etc/pve/lxc/{{ lxc_vmid }}.conf"
+    regexp: "{{ item }}"
+    state: absent
+  loop:
+    - "^lxc\\.cgroup2\\.devices\\.allow: c 188:\\* rwm$"
+    - "^lxc\\.mount\\.entry: /dev/serial/by-id/.* dev/ttyUSB0 none bind,optional,create=file$"
+  when: lxc_usb_serial_source | default('') | length == 0
+  register: usb_config_remove
+
 - name: Configure ID mapping in LXC config
   vars:
     _uids: "{{ lxc_idmap_uids | map('int') | sort | list }}"
@@ -116,7 +141,10 @@
     state: stopped
     force: true
   delegate_to: localhost
-  when: lxc_config is changed or dev_config is changed or idmap_config is changed
+  when: >-
+    lxc_config is changed or dev_config is changed or idmap_config is changed or
+    (usb_config is defined and usb_config is changed) or
+    (usb_config_remove is defined and usb_config_remove is changed)
 
 - name: Start LXC container
   community.proxmox.proxmox:

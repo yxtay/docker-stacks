@@ -178,6 +178,8 @@ or to reach a broker on the host.
   optionally mounting network shares
 - **tesserae** — Dashboard server for e-ink displays: compose tiles in a
   browser, render headless, push frames to panels over a local protocol
+- **zigbee2mqtt** — Zigbee-to-MQTT bridge with web frontend, using a Zigbee
+  coordinator dongle passed into the LXC
 
 ### Immich Stack (`immich/`)
 

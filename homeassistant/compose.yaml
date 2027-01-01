@@ -129,6 +129,40 @@ services:
       pangolin.public-resources.music-assistant.targets[0].port: 8095
       pangolin.public-resources.music-assistant.targets[0].method: http
 
+  otbr:
+    image: openthread/border-router:latest@sha256:410aa53708eff2e04d5098c05f56b5e89e3883bdf20623a905e11cc6e28c9f4d
+    # ZBDongle-E CP210x serial (ttyUSB1) mapped by the lxc role; 460800 baud, no flow control
+    environment:
+      OT_INFRA_IF: eth0
+      OT_RCP_DEVICE: spinel+hdlc+uart:///dev/ttyUSB1?uart-baudrate=460800
+      OT_THREAD_IF: wpan0
+    cap_add:
+      - NET_ADMIN
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+      - /dev/ttyUSB1:/dev/ttyUSB1
+    read_only: true
+    volumes:
+      - /apps/otbr:/data
+    tmpfs:
+      - /run:exec,size=1g,mode=755
+      # s6 startup symlinks /var/lib/thread to /data/thread
+      - /var/lib:size=1g
+    network_mode: host
+    healthcheck:
+      test: [CMD, ot-ctl, state]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+
   tesserae:
     image: ghcr.io/dmellok/tesserae:0.586.0@sha256:d5790905e7c5d6709b7d2bd3306354a3d15e175f9a7582ed216c5bb5119a9a26
     environment:

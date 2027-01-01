@@ -13,3 +13,6 @@ lxc_ip: 192.168.1.2/24
 lxc_gateway: 192.168.1.1
 lxc_nameserver: 100.100.100.100 9.9.9.9 1.1.1.1
 lxc_searchdomain: tailxxxx.ts.net
+# USB serial device passed into the LXC (e.g. Thread RCP dongle); use the
+# stable /dev/serial/by-id path shown on the Proxmox host
+# lxc_usb_serial_source: /dev/serial/by-id/usb-<vendor>_<product>_<serial>-if00-port0

@@ -1,6 +1,6 @@
 services:
   streamnzb:
-    image: ghcr.io/gaisberg/streamnzb:v6.6.0@sha256:7f2bb7fa55301247df193ae6a8eceb6dfd3012b58f3e34e3e8ded0dc4e269527
+    image: ghcr.io/gaisberg/streamnzb:v6.7.0@sha256:74b72bea00b5048365ce42d686f1a012434f2795df079cee764580b5a83a5fc6
     cap_add:
       - DAC_OVERRIDE
     cap_drop:
@@ -51,7 +51,7 @@ services:
       pangolin.public-resources.streamnzb.rules[2].enabled: true
 
   aiostreams:
-    image: ghcr.io/viren070/aiostreams:v2.39.4@sha256:45351a8d0181162f549ee3728f2e3208e31ecad1d5011a573f446f0c9b40f3c5
+    image: ghcr.io/viren070/aiostreams:v2.39.5@sha256:124958a149298f4d7c4a3072947b782f18e50b74dcb73094d2c8d4d00b8f77cd
     environment:
       BASE_URL: "https://aiostreams.${DOMAIN:?}"
       SECRET_KEY: ${AIOSTREAMS_SECRET_KEY:?}

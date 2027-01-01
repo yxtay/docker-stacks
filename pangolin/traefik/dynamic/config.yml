@@ -21,7 +21,8 @@ http:
       rateLimit:
         average: 60
         period: 1m
-        burst: 120
+        # A dashboard page load is ~100 requests in 2s
+        burst: 300
     crowdsec:
       plugin:
         crowdsec:

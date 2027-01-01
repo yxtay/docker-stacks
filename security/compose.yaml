@@ -21,6 +21,7 @@ services:
       - /apps/crowdsec/config:/etc/crowdsec
       - /apps/crowdsec/data:/var/lib/crowdsec/data
       - ./acquis.d:/etc/crowdsec/acquis.d:ro
+      - ./appsec-configs/appsec-bot-challenge-overlay.yaml:/etc/crowdsec/appsec-configs/custom-bot-challenge-overlay.yaml:ro
       - /var/log:/var/log:ro
     tmpfs:
       - /tmp:size=1g

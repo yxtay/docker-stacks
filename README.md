@@ -105,7 +105,9 @@ Intrusion prevention and web application firewall.
 
 CrowdSec reads proxy container logs, syslog, auth and kernel logs. The AppSec
 engine inspects requests inline while it is reachable, and the public proxy
-enforces decisions through a bouncer plugin.
+enforces decisions through a bouncer plugin. The AppSec bot-challenge cookie
+lasts 7 days (`challenge.cookie_ttl`); the challenge master secret is
+ephemeral, so a CrowdSec restart invalidates outstanding cookies.
 
 ### Agent Stack (`agent/`)
 

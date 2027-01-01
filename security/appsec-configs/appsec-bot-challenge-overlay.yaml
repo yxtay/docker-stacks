@@ -1,0 +1,5 @@
+name: custom/appsec-bot-challenge-overlay
+# Cookies outlive the 12h default; the master secret stays ephemeral, so a
+# CrowdSec restart still invalidates outstanding challenge cookies.
+challenge:
+  cookie_ttl: 168h

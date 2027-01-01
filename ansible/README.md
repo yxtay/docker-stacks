@@ -47,6 +47,10 @@ Adjust group vars:
 - `group_vars/proxmox/lxc.yml` — LXC specs (cores, memory, disk)
 - `group_vars/oci/main.yml` — firewall ports
 
+`host_vars/pve.yml` also takes optional `lxc_usb_serial_source` — the Proxmox
+host's stable `/dev/serial/by-id/...` path to pass a USB serial device (e.g. a
+Zigbee coordinator) into the LXC as `/dev/ttyUSB0`.
+
 ## Run
 
 ```bash

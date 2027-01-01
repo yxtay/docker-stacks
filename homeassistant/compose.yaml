@@ -169,6 +169,56 @@ services:
       pangolin.public-resources.tesserae.targets[0].port: 8765
       pangolin.public-resources.tesserae.targets[0].method: http
 
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:2.14.4@sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a
+    # Zigbee coordinator on /dev/ttyUSB0; ZBDongle-E Zigbee firmware (ember, 115200)
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-UTC}
+      # onboarding server ignores frontend.port and defaults to 8080, held by CrowdSec AppSec
+      Z2M_ONBOARD_URL: "http://0.0.0.0:8082"
+      ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED: true
+      ZIGBEE2MQTT_CONFIG_FRONTEND_PORT: 8082
+      ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_ENABLED: true
+      ZIGBEE2MQTT_CONFIG_MQTT_SERVER: "mqtt://localhost:1883"
+      ZIGBEE2MQTT_CONFIG_MQTT_USER: ${ZIGBEE2MQTT_MQTT_USER:?}
+      ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD: ${ZIGBEE2MQTT_MQTT_PASSWORD:?}
+      ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER: ember
+      ZIGBEE2MQTT_CONFIG_SERIAL_BAUDRATE: 115200
+      ZIGBEE2MQTT_CONFIG_SERIAL_PORT: /dev/ttyUSB0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    read_only: true
+    volumes:
+      - /apps/zigbee2mqtt:/app/data
+    network_mode: host
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8082"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    stop_grace_period: 60s
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth zigbee2mqtt ${IP_ADDRESS:-host.docker.internal}:8082
+      pangolin.public-resources.zigbee2mqtt.name: zigbee2mqtt
+      pangolin.public-resources.zigbee2mqtt.mode: http
+      pangolin.public-resources.zigbee2mqtt.full-domain: "zigbee2mqtt.${DOMAIN:?}"
+      pangolin.public-resources.zigbee2mqtt.auth.sso-enabled: true
+      pangolin.public-resources.zigbee2mqtt.targets[0].hostname: ${IP_ADDRESS:-host.docker.internal}
+      pangolin.public-resources.zigbee2mqtt.targets[0].port: 8082
+      pangolin.public-resources.zigbee2mqtt.targets[0].method: http
+
 networks:
   default:
     name: proxy

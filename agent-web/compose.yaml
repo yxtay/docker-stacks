@@ -1,0 +1,209 @@
+services:
+  # --- gateway ---
+  fastcrw:
+    image: ghcr.io/us/crw:0.62.1@sha256:9da4c776ee7d56d67ff6f1ec2cad2d91861a934f3a812d4e65f0bbe710864e66
+    environment:
+      CRW_CONFIG: config.docker
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 3000
+    healthcheck:
+      test: [CMD, bash, -c, ":>/dev/tcp/localhost/3000"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: "reverse_proxy_auth fastcrw fastcrw:3000"
+
+  # --- search backend ---
+  searxng:
+    image: ghcr.io/searxng/searxng:2026.12.29-66aa12c6f@sha256:98cd9865379b7e9140baffe5f2f6682a707ace5360c1f8dc4b47ae94f3790fa8
+    depends_on:
+      gomplate:
+        condition: service_completed_successfully
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?}
+      SEARXNG_BASE_URL: ${SEARXNG_BASE_URL:-https://searxng.${DOMAIN:?}}
+    cap_add:
+      - CHOWN
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/searxng:/etc/searxng
+      - /apps/searxng/cache:/var/cache/searxng
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 8080
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://localhost:8080/healthz"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: "reverse_proxy_auth searxng searxng:8080"
+      pangolin.public-resources.searxng.name: searxng
+      pangolin.public-resources.searxng.mode: http
+      pangolin.public-resources.searxng.full-domain: "searxng.${DOMAIN:?}"
+      pangolin.public-resources.searxng.auth.sso-enabled: true
+      pangolin.public-resources.searxng.targets[0].hostname: searxng
+      pangolin.public-resources.searxng.targets[0].port: 8080
+      pangolin.public-resources.searxng.targets[0].method: http
+
+  # --- render tiers ---
+  lightpanda:
+    image: lightpanda/browser:1.0.10@sha256:a7b937a96cbfd0ded1cdd4cb8e93f69a244ce210c92113da96b8cdba3ed61e0b
+    command: [lightpanda, serve, --host, 0.0.0.0, --advertise-host, lightpanda]
+    environment:
+      XDG_DATA_HOME: /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 9222
+    healthcheck:
+      test: [CMD, bash, -c, ":>/dev/tcp/localhost/9222"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: "reverse_proxy_auth lightpanda lightpanda:9222"
+
+  chrome:
+    image: chromedp/headless-shell:latest@sha256:4e0b5aa7371da0f37d5aec4287254ee074753ad220a25206332a11459ae2e0b0
+    command:
+      - --remote-allow-origins=*
+      - --ignore-certificate-errors
+      - --disable-http2
+      - --disable-blink-features=AutomationControlled
+    environment:
+      XDG_CACHE_HOME: /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    shm_size: 4g
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 9222
+    healthcheck:
+      test: [CMD, bash, -c, ":>/dev/tcp/localhost/9222"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: "reverse_proxy_auth chrome chrome:9222"
+
+  # --- stealth browser ---
+  camofox:
+    image: ghcr.io/jo-inc/camofox-browser:1.21.0@sha256:b7681a6e1ab64f06a2a6895713d369bb99dbb5662e6dc12e6dc391deb35e5dc3
+    environment:
+      CAMOFOX_API_KEY: ${CAMOFOX_API_KEY:?}
+      ENABLE_VNC: 1
+      VNC_BIND: 0.0.0.0
+      VNC_PASSWORD: ${CAMOFOX_VNC_PASSWORD:-}
+      # image default /opt/camoufox-cache is read-only under read_only: true
+      XDG_CACHE_HOME: /tmp
+      # Image CMD defaults to a 128 MB V8 heap, which aborts on restore of a
+      # large persisted storage-state. 4096 stays below the 8g cgroup limit.
+      MAX_OLD_SPACE_SIZE: 4096
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/camofox:/home/camofox/.camofox
+    # 1.20 runs as uid 1000 with HOME=/home/camofox; tmpfs HOME holds its runtime dirs
+    tmpfs:
+      - /tmp:size=1g
+      - /home/camofox:size=1g
+    expose:
+      - 6080
+      - 9377
+    healthcheck:
+      test: [CMD, curl, -fsSL, "http://localhost:9377/health"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 2
+          memory: 8g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: "reverse_proxy_auth camofox camofox:6080"
+      pangolin.public-resources.camofox.name: camofox
+      pangolin.public-resources.camofox.mode: http
+      pangolin.public-resources.camofox.full-domain: "camofox.${DOMAIN:?}"
+      pangolin.public-resources.camofox.auth.sso-enabled: true
+      pangolin.public-resources.camofox.targets[0].hostname: camofox
+      pangolin.public-resources.camofox.targets[0].port: 6080
+      pangolin.public-resources.camofox.targets[0].method: http
+
+  # --- config job ---
+  gomplate:
+    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
+    # /apps/searxng is owned by the SearXNG image UID (977)
+    user: "977:977"
+    command:
+      - --file=/input/settings.template.yml
+      - --out=/output/settings.yml
+    environment:
+      BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:?}
+      EXA_API_KEY: ${EXA_API_KEY:?}
+      DOMAIN: ${DOMAIN:?}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - ./searxng:/input:ro
+      - /apps/searxng:/output
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4G
+          pids: 512
+
+networks:
+  default:
+    name: proxy
+    external: true

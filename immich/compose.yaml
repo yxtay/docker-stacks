@@ -1,4 +1,5 @@
 services:
+  # --- app ---
   immich-server:
     image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
     # extends:
@@ -77,29 +78,7 @@ services:
           memory: 4g
           pids: 512
 
-  redis:
-    image: ghcr.io/valkey-io/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
-    cap_add:
-      - CHOWN
-      - SETGID
-      - SETUID
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      - /apps/immich/cache:/data
-    healthcheck:
-      test: [CMD, valkey-cli, ping]
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4g
-          pids: 512
-
+  # --- data ---
   database:
     image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
     environment:
@@ -135,6 +114,30 @@ services:
           memory: 4g
           pids: 512
 
+  redis:
+    image: ghcr.io/valkey-io/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/immich/cache:/data
+    healthcheck:
+      test: [CMD, valkey-cli, ping]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+
+  # --- add-ons ---
   gphotos2immich:
     image: ghcr.io/warreth/gphotos2immich:v1.14.8@sha256:2f284b4653b45d3bbd06b836d81f0370e5cdc1ebb7455a7e96a86009316388b0
     depends_on:

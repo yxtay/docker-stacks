@@ -1,30 +1,4 @@
 services:
-  gomplate:
-    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
-    command:
-      - --file=/input/pangolin/config.template.yml
-      - --out=/pangolin/config.yml
-      - --file=/input/traefik/traefik.template.yml
-      - --out=/traefik/traefik.yml
-    environment:
-      DOMAIN: ${DOMAIN:?}
-      PANGOLIN_DOMAIN: ${PANGOLIN_DOMAIN:-pangolin.${DOMAIN}}
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
-    volumes:
-      - ./:/input:ro
-      - /apps/pangolin:/pangolin
-      - ./traefik:/traefik
-    deploy:
-      resources:
-        limits:
-          cpus: 1
-          memory: 4G
-          pids: 512
-
   pangolin:
     image: ghcr.io/fosrl/pangolin:1.29.1@sha256:4e6e293a9a55f7822c382268e0fec41a0ded844dd80be52f152734a7c2845cfd
     depends_on:
@@ -139,6 +113,32 @@ services:
       pangolin.public-resources.traefik.targets[0].hostname: gerbil
       pangolin.public-resources.traefik.targets[0].port: 8080
       pangolin.public-resources.traefik.targets[0].method: http
+
+  gomplate:
+    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
+    command:
+      - --file=/input/pangolin/config.template.yml
+      - --out=/pangolin/config.yml
+      - --file=/input/traefik/traefik.template.yml
+      - --out=/traefik/traefik.yml
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      PANGOLIN_DOMAIN: ${PANGOLIN_DOMAIN:-pangolin.${DOMAIN}}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - ./:/input:ro
+      - /apps/pangolin:/pangolin
+      - ./traefik:/traefik
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4G
+          pids: 512
 
 networks:
   default:

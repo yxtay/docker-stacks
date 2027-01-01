@@ -5,7 +5,7 @@
       net.ipv4.ip_forward = 1
       net.ipv6.conf.all.forwarding = 1
     mode: "0644"
-  notify: Reload sysctl
+  notify: Reload tailscale sysctl
 
 - name: Check for systemd-resolved
   ansible.builtin.stat:

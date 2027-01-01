@@ -1,9 +1,10 @@
-- name: Reload sysctl
+- name: Reload homelab sysctl
   ansible.builtin.shell: |
+    set -eu
     echo 1 > /proc/sys/net/ipv4/ip_forward
     echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
-    echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra
     echo 64 > /proc/sys/net/ipv6/conf/eth0/accept_ra_rt_info_max_plen
+    echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra
     for conf in /proc/sys/net/ipv4/conf/*; do
       echo 1 > "$conf/arp_ignore"
       echo 2 > "$conf/arp_announce"

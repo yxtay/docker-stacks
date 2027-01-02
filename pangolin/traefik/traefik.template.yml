@@ -48,7 +48,8 @@ entryPoints:
     asDefault: true
     transport:
       respondingTimeouts:
-        readTimeout: 30m
+        # long-lived gRPC/WebSocket streams (NetBird signal and relay)
+        readTimeout: 0
     http3:
       advertisedPort: 443
     http:

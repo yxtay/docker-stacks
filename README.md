@@ -76,6 +76,15 @@ redundancy.
 
 - **netalertx** — Network device discovery and change alerting
 
+### NetBird Stack (`netbird/`)
+
+Self-hosted mesh VPN control plane, with an embedded identity provider.
+
+- **netbird-server** — Management, signal, relay and STUN server
+- **netbird-dashboard** — Web dashboard for managing networks, peers and
+  policies
+- **gomplate** — Renders the server config and the Traefik routes
+
 ### Proxy Stack (`proxy/`)
 
 Reverse proxy and authentication gateway for the home host.

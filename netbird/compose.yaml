@@ -1,0 +1,102 @@
+services:
+  netbird-server:
+    image: ghcr.io/netbirdio/netbird-server:0.86.1@sha256:f120af4a588bd4e7eb7531af9a92c510b8e98f18eda168bbf3d01e2818186479
+    depends_on:
+      gomplate:
+        condition: service_completed_successfully
+    environment:
+      NB_AUTH_SECRET: ${NB_AUTH_SECRET:?}
+      NB_STORE_ENCRYPTION_KEY: ${NB_STORE_ENCRYPTION_KEY:?}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/netbird/data:/var/lib/netbird
+      - /apps/netbird/config.yaml:/etc/netbird/config.yaml:ro
+    tmpfs:
+      - /tmp:size=1g
+    ports:
+      # STUN cannot be proxied
+      - 3478:3478/udp
+    expose:
+      - 80
+    healthcheck:
+      test: [CMD, bash, -c, ":>/dev/tcp/localhost/9000"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+
+  netbird-dashboard:
+    image: netbirdio/dashboard:latest@sha256:45b05550f40e9c77843fd5c9d17f33a64274f0e89072296a078b9ebb6655b26c
+    environment:
+      NETBIRD_MGMT_API_ENDPOINT: https://netbird.${DOMAIN:?}
+      NETBIRD_MGMT_GRPC_API_ENDPOINT: https://netbird.${DOMAIN:?}
+      AUTH_AUDIENCE: netbird-dashboard
+      AUTH_CLIENT_ID: netbird-dashboard
+      AUTH_CLIENT_SECRET: ""
+      AUTH_AUTHORITY: https://netbird.${DOMAIN:?}/oauth2
+      USE_AUTH0: false
+      AUTH_SUPPORTED_SCOPES: openid profile email groups
+      AUTH_REDIRECT_URI: /nb-auth
+      AUTH_SILENT_REDIRECT_URI: /nb-silent-auth
+      NGINX_SSL_PORT: 443
+      LETSENCRYPT_DOMAIN: none
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # no read_only: startup rewrites /etc/nginx/http.d/default.conf and /usr/share/nginx/html
+    expose:
+      - 80
+    healthcheck:
+      test: [CMD, curl, -fsSL, "http://localhost/"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+
+  gomplate:
+    image: ghcr.io/hairyhenderson/gomplate:v5.3.3@sha256:f1c803d28b9b5952d566b38d8cc3e6a6ebcbbe04d1523b5146e3fdde857c9b57
+    command:
+      - --file=/input/config.template.yaml
+      - --out=/output/config.yaml
+      - --file=/input/traefik.template.yml
+      - --out=/pangolin-dynamic/netbird.yml
+      - --chmod=0600
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - ./templates:/input:ro
+      - /apps/netbird:/output
+      # Traefik file provider watches this dir via the pangolin stack
+      - /apps/arcane/data/projects/pangolin/traefik/dynamic:/pangolin-dynamic
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+
+networks:
+  default:
+    name: proxy
+    external: true

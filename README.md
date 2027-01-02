@@ -193,6 +193,17 @@ Torrent streaming and indexing.
 - **profilarr** — Version-controls, tests and syncs quality profiles and
   custom formats to Radarr and Sonarr, built from community databases
 
+### Ebooks Stack (`ebooks/`)
+
+Ebook library and acquisition.
+
+- **calibre-web-automated** — Calibre library manager with automated ingest,
+  conversion and metadata; serves the OPDS catalogue and reader progress sync
+- **shelfmark** — Book search and download frontend that imports finished
+  books into calibre-web-automated, downloading through Soulseek
+- **slskd** — Soulseek client that downloads the books requested through
+  Shelfmark
+
 ## Systemd Timers
 
 Scheduled tasks via systemd user timers (`systemd/`). Install with

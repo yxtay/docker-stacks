@@ -1,7 +1,7 @@
 services:
   # --- gateway ---
   fastcrw:
-    image: ghcr.io/us/crw:0.62.2@sha256:b57e86d4234c1552da8c37413ae3cf2629dde4816fc7320469cb70773dcd7271
+    image: ghcr.io/us/crw:0.62.3@sha256:3c104d7f7ae702245d2e67c364753df9afed8ed4a9d9dd18a485988b3f4f515b
     environment:
       CRW_CONFIG: config.docker
     cap_drop:

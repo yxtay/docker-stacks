@@ -1,0 +1,136 @@
+services:
+  calibre-web-automated:
+    image: ghcr.io/crocodilestick/calibre-web-automated:v5.0.0@sha256:96b653d693a644ef3d6daae5705b363df7db859ba0cc9c486467ee0c96262dec
+    environment:
+      TZ: ${TZ:-UTC}
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/calibre-web-automated/config:/config
+      - /apps/calibre-web-automated/ingest:/cwa-book-ingest
+      - /apps/calibre-web-automated/originals:/cwa-originals
+      - /apps/calibre-web-automated/library:/calibre-library
+    tmpfs:
+      - /run:exec,size=1g
+      - /tmp:size=1g
+    expose:
+      - 8083
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth calibre-web-automated calibre-web-automated:8083
+      pangolin.public-resources.calibre-web-automated.name: calibre-web-automated
+      pangolin.public-resources.calibre-web-automated.mode: http
+      pangolin.public-resources.calibre-web-automated.full-domain: "calibre-web-automated.${DOMAIN:?}"
+      pangolin.public-resources.calibre-web-automated.auth.sso-enabled: true
+      pangolin.public-resources.calibre-web-automated.targets[0].hostname: calibre-web-automated
+      pangolin.public-resources.calibre-web-automated.targets[0].port: 8083
+      pangolin.public-resources.calibre-web-automated.targets[0].method: http
+
+  shelfmark:
+    image: ghcr.io/calibrain/shelfmark:1.9.2@sha256:c6f900b9170754a5c50abca3ef33c0ba5cf08378640ac7daa6e9bc66719b3f91
+    # CWA chowns the ingest folder to its app user 911, so Shelfmark shares that uid to write into /books
+    user: "911:911"
+    environment:
+      # file logging needs a writable path on the read-only rootfs
+      LOG_ROOT: /tmp/log
+      SHELFMARK_API_KEY: ${SHELFMARK_API_KEY:?}
+      SLSKD_ENABLED: true
+      SLSKD_URL: http://slskd:5030
+      SLSKD_API_KEY: ${SLSKD_API_KEY:?}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/shelfmark/config:/config
+      - /apps/calibre-web-automated/ingest:/books
+      - /apps/slskd/downloads:/downloads:ro
+    tmpfs:
+      - /tmp:size=1g
+    expose:
+      - 8084
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth shelfmark shelfmark:8084
+      pangolin.public-resources.shelfmark.name: shelfmark
+      pangolin.public-resources.shelfmark.mode: http
+      pangolin.public-resources.shelfmark.full-domain: "shelfmark.${DOMAIN:?}"
+      pangolin.public-resources.shelfmark.auth.sso-enabled: true
+      pangolin.public-resources.shelfmark.targets[0].hostname: shelfmark
+      pangolin.public-resources.shelfmark.targets[0].port: 8084
+      pangolin.public-resources.shelfmark.targets[0].method: http
+
+  slskd:
+    image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
+    user: "1000:1000"
+    environment:
+      # the single-file bundle extracts native libraries under the home directory, which must sit on an exec tmpfs
+      HOME: /tmp
+      DOTNET_BUNDLE_EXTRACT_BASE_DIR: /tmp/net
+      SLSKD_REMOTE_CONFIGURATION: true
+      SLSKD_API_KEY: ${SLSKD_API_KEY:?}
+      SLSKD_USERNAME: ${SLSKD_USERNAME:-slskd}
+      SLSKD_PASSWORD: ${SLSKD_PASSWORD:?}
+      SLSKD_SLSK_USERNAME: ${SLSKD_SLSK_USERNAME:?}
+      SLSKD_SLSK_PASSWORD: ${SLSKD_SLSK_PASSWORD:?}
+      SLSKD_DOWNLOADS_DIR: /downloads
+      SLSKD_INCOMPLETE_DIR: /downloads/incomplete
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    volumes:
+      - /apps/slskd/app:/app
+      - /apps/slskd/downloads:/downloads
+    tmpfs:
+      - /tmp:exec,size=1g
+    ports:
+      - 50300:50300
+    expose:
+      - 5030
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: 4g
+          pids: 512
+    labels:
+      caddy: "*.{$$DOMAIN}"
+      caddy.import: reverse_proxy_auth slskd slskd:5030
+      pangolin.public-resources.slskd.name: slskd
+      pangolin.public-resources.slskd.mode: http
+      pangolin.public-resources.slskd.full-domain: "slskd.${DOMAIN:?}"
+      pangolin.public-resources.slskd.auth.sso-enabled: true
+      pangolin.public-resources.slskd.targets[0].hostname: slskd
+      pangolin.public-resources.slskd.targets[0].port: 5030
+      pangolin.public-resources.slskd.targets[0].method: http
+
+networks:
+  default:
+    name: proxy
+    external: true
